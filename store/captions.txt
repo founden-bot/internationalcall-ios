@@ -1,0 +1,8 @@
+es|1-dialer|Llama a México desde cualquier país|Al SAT, al IMSS, a tu banco o a tu familia
+es|2-mexico|Los números que necesitas, con su horario|Bancos y oficinas de gobierno de México
+es|3-eeuu|Llama a los números 800 de EE. UU.|Bancos, el IRS y migración desde el extranjero
+es|4-colombia|Llama a casa a más de 200 países|Fijos y celulares. El saldo nunca vence.
+pt-BR|1-dialer|Ligue para o Brasil de qualquer país|Banco, Receita, INSS ou a sua família
+pt-BR|2-brasil|Os números certos, com o horário|Bancos e órgãos do governo do Brasil
+pt-BR|3-portugal|Ligue para Portugal também|Fixos e celulares, preço antes de chamar
+pt-BR|4-eua|Ligue para números 800 dos EUA|Bancos e órgãos dos EUA, do exterior

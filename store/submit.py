@@ -16,9 +16,9 @@ from listing import asc  # noqa: E402
 DISPLAY = "APP_IPHONE_67"
 
 
-def upload_screenshots(version_id: str, folder: str) -> None:
+def upload_screenshots(version_id: str, folder: str, locale: str = "en-US") -> None:
     loc = next(l for l in asc("GET", f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")["data"]
-               if l["attributes"]["locale"] == "en-US")
+               if l["attributes"]["locale"] == locale)
     sets = asc("GET", f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]
     shot_set = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == DISPLAY), None)
     if shot_set:
@@ -56,24 +56,38 @@ def main(app_id: str) -> None:
                    if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED"))
     if "--screenshots" in sys.argv:
         upload_screenshots(version["id"], sys.argv[sys.argv.index("--screenshots") + 1])
+    # The version goes into a review submission first; Apple takes an app's first consumables only while a version is
+    # being submitted ("FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION"), so the packs are submitted after it is in the
+    # submission and before the submission is sent.
+    submission = {}
+    for _ in range(12):
+        submission = asc("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
+            "attributes": {"platform": "IOS"}, "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}},
+            ok_codes=(409,))
+        if "_status" not in submission:
+            break
+        open_ones = asc("GET", f"/v1/reviewSubmissions?filter[app]={app_id}&filter[state]=READY_FOR_REVIEW")["data"]
+        if open_ones:
+            submission = {"data": open_ones[0]}
+            break
+        time.sleep(10)  # an earlier submission still being cancelled
+    sid = submission["data"]["id"]
+    asc("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
+        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}}, ok_codes=(409,))
     for iap in asc("GET", f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50")["data"]:
         state = iap["attributes"].get("state")
         if state in ("READY_TO_SUBMIT", "DEVELOPER_ACTION_NEEDED", "REJECTED"):
             answer = asc("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
                 "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap["id"]}}}}}, ok_codes=(409, 422))
-            print("pack", iap["attributes"]["productId"], state, "->", answer.get("_detail", "submitted")[:300])
+            print("pack", iap["attributes"]["productId"], state, "->", answer.get("_detail", "submitted")[:400])
+            if "_status" in answer:
+                # FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION: an app's first consumables can only be attached to its
+                # version on the version page in App Store Connect (the public API has no way), so stop here rather than
+                # send a version whose credit screen would have nothing to sell.
+                raise SystemExit("credit packs not accepted for review: attach them on the version page, then submit there")
         else:
             print("pack", iap["attributes"]["productId"], state)
-    submission = asc("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
-        "attributes": {"platform": "IOS"}, "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}},
-        ok_codes=(409,))
-    if "_status" in submission:
-        open_ones = asc("GET", f"/v1/reviewSubmissions?filter[app]={app_id}&filter[state]=READY_FOR_REVIEW")["data"]
-        submission = {"data": open_ones[0]}
-    sid = submission["data"]["id"]
-    asc("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
-        "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
-        "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}}, ok_codes=(409,))
     done = asc("PATCH", f"/v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid,
         "attributes": {"submitted": True}}})
     print("review submission", sid, done["data"]["attributes"].get("state"))

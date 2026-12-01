@@ -40,9 +40,9 @@ REVIEW_NOTES = """1. What the app does: InternationalCall places phone calls fro
 
 2. Signing in: Account tab > Sign in with the demo account above. A new account can also be made in the app with any email address (Call tab: enter a number, tap Call, then create the account); no email confirmation is needed.
 
-3. In-app purchase (four consumable credit packs: $5, $10, $20 and $50 of calling credit): signed in, tap Call on a number when the balance does not cover it, or Add credit in the Account tab. The credit screen lists the packs with their App Store prices; buying one adds its credit to the account at once (our server checks Apple's signed transaction before crediting it). In the app, credit is sold only through in-app purchase; no other way to pay is shown or linked.
+3. In-app purchase (four consumable credit packs: $5, $10, $20 and $50 of calling credit): signed in, tap the balance button at the top of the Account tab ("$1.00 +" on the demo account), or tap Call on a number the balance does not cover. The credit screen lists the packs with their App Store prices; buying one adds its credit to the account at once (our server checks Apple's signed transaction before crediting it). In the app, credit is sold only through in-app purchase; no other way to pay is shown or linked.
 
-4. A test call: on the Call tab enter +1 303 499 7111 (the US National Institute of Standards and Technology's time announcement, which answers every call) and tap Call. iOS asks once for the microphone. The price per minute shows before it rings, and only answered time is charged.
+4. A test call (the demo account holds $1.00 of credit, about 30 minutes to a US number): on the Call tab enter +1 303 499 7111 (the US National Institute of Standards and Technology's time announcement, which answers every call) and tap Call. iOS asks once for the microphone. The price per minute shows before it rings, and only answered time is charged.
 
 5. Contacts: "Pick from Contacts" under the dialer opens Apple's contact picker (CNContactPickerViewController); the app receives only the number tapped and asks for no Contacts permission.
 
