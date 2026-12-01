@@ -1,3 +1,4 @@
+import StoreKit
 import UIKit
 import WebKit
 
@@ -14,11 +15,12 @@ import WebKit
 /// - storefront                       -> the App Store country (e.g. "USA")
 /// - pickContact                      -> { number, name } from Contacts, or null
 /// - share { text?, url? }            -> true when the share sheet opened
+/// - requestReview                    -> asks Apple to show its rating prompt (Apple decides whether and when)
 @MainActor
 final class Bridge: NSObject {
     /// Runs before the page's own scripts on every page: how the page knows it is in the app, and what it may ask.
     static let pageScript =
-        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\"store\", \"contacts\", \"share\"] });"
+        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\"store\", \"contacts\", \"share\", \"review\"] });"
 
     weak var host: WebHost?
 
@@ -46,6 +48,11 @@ final class Bridge: NSObject {
             return NSNull()
         case "share":
             return share(text: body["text"] as? String, url: (body["url"] as? String).flatMap(URL.init(string:)))
+        case "requestReview":
+            let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else { return false }
+            AppStore.requestReview(in: scene)
+            return true
         default:
             throw BridgeError("unknown_action")
         }
