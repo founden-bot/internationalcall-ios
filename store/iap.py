@@ -21,6 +21,13 @@ PACKS = [
     ("co.internationalcall.credit_20", 20, "29.99", "$20 calling credit", "Adds $20 of calling credit to your account"),
     ("co.internationalcall.credit_50", 50, "74.99", "$50 calling credit", "Adds $50 of calling credit to your account"),
 ]
+# The pack's name and description on Apple's purchase sheet in the buyer's language (<= 30 and <= 45 characters).
+OTHER_LANGUAGES = {
+    "es-MX": ("${n} de saldo para llamar", "Agrega ${n} de saldo para llamar a tu cuenta"),
+    "es-ES": ("${n} de saldo para llamar", "Añade ${n} de saldo para llamar a tu cuenta"),
+    "pt-BR": ("${n} de crédito para ligar", "Adiciona ${n} de crédito à sua conta"),
+    "fr-FR": ("${n} de crédit d'appel", "Ajoute ${n} de crédit d'appel à votre compte"),
+}
 REVIEW_NOTE = ("Consumable calling credit. Signed in (demo account in the app's review notes), tap Call on a number the "
                "balance does not cover, or Add credit in the Account tab: the credit screen lists the four packs. Buying "
                "one adds its credit to the account at once, shown as the balance, and calls spend it per minute.")
@@ -55,6 +62,17 @@ def ensure(app_id: str, pid: str, credit: int, price: str, name: str, desc: str,
         asc("POST", "/v1/inAppPurchaseLocalizations", {"data": {"type": "inAppPurchaseLocalizations",
             "attributes": {"locale": "en-US", "name": name, "description": desc},
             "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap_id}}}}})
+    for locale, (lname, ldesc) in OTHER_LANGUAGES.items():
+        lname, ldesc = lname.replace("${n}", f"${credit}"), ldesc.replace("${n}", f"${credit}")
+        assert len(lname) <= 30 and len(ldesc) <= 45, (locale, lname, ldesc)
+        mine = next((l for l in locs if l["attributes"]["locale"] == locale), None)
+        if mine:
+            asc("PATCH", f"/v1/inAppPurchaseLocalizations/{mine['id']}", {"data": {"type": "inAppPurchaseLocalizations",
+                "id": mine["id"], "attributes": {"name": lname, "description": ldesc}}})
+        else:
+            asc("POST", "/v1/inAppPurchaseLocalizations", {"data": {"type": "inAppPurchaseLocalizations",
+                "attributes": {"locale": locale, "name": lname, "description": ldesc},
+                "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap_id}}}}})
     # The US price; Apple derives every other storefront's.
     points = asc("GET", f"/v2/inAppPurchases/{iap_id}/pricePoints?filter[territory]=USA&limit=800")["data"]
     point = next(p for p in points if p["attributes"]["customerPrice"] == price)

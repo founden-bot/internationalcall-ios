@@ -7,6 +7,12 @@ on:
       device:
         description: Simulator to shoot on
         default: iPhone 16 Pro Max
+      shots:
+        description: The list of shots (name|tab|path per line)
+        default: ci/shots.txt
+      lang:
+        description: The Simulator's language (empty for English)
+        default: ""
 permissions:
   contents: write
 jobs:
@@ -23,6 +29,8 @@ jobs:
       - name: Shoot
         env:
           DEVICE: ${{ inputs.device }}
+          SHOTS: ${{ inputs.shots }}
+          LANG_CODE: ${{ inputs.lang }}
         run: ci/screenshots.sh 2>&1 | tee shots.log
       - name: Publish
         if: always()

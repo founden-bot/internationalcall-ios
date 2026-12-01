@@ -1,0 +1,4 @@
+dialer|call|/pt?to=BR
+brasil|call|/pt/ligar/brasil
+portugal|call|/pt/ligar/portugal
+eua|call|/pt/ligar/estados-unidos

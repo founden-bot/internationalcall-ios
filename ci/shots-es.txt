@@ -1,0 +1,4 @@
+dialer|call|/es?to=MX&n=525562722728
+mexico|call|/es/llamar/mexico
+eeuu|call|/es/llamar/estados-unidos
+colombia|call|/es/llamar/colombia

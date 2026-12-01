@@ -18,6 +18,14 @@ pick=exact[0] if exact else sorted([(rt,x) for rt,x in devs if 'Pro Max' in x['n
 print(pick['udid'])" "$DEVICE")
 xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b
+# Another language (LANG_CODE=es, pt-BR...): the Simulator restarts in it, so the app's own words are that language's.
+if [ -n "${LANG_CODE:-}" ]; then
+  xcrun simctl spawn "$UDID" defaults write "Apple Global Domain" AppleLanguages -array "$LANG_CODE"
+  xcrun simctl spawn "$UDID" defaults write "Apple Global Domain" AppleLocale -string "${LANG_CODE/-/_}"
+  xcrun simctl shutdown "$UDID"
+  xcrun simctl boot "$UDID"
+  xcrun simctl bootstatus "$UDID" -b
+fi
 xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
 xcrun simctl install "$UDID" "$APP"
 mkdir -p out/shots
@@ -28,5 +36,5 @@ while IFS='|' read -r name tab path; do
   xcrun simctl launch --terminate-running-process "$UDID" co.internationalcall.app -tab "$tab" -path "$path"
   sleep "${WAIT:-14}"
   xcrun simctl io "$UDID" screenshot "out/shots/$n-$name.png"
-done < ci/shots.txt
+done < "${SHOTS:-ci/shots.txt}"
 ls -la out/shots
