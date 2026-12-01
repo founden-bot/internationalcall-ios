@@ -1,0 +1,5 @@
+dialer|call|/?to=US&n=18008693557
+banks|call|/call/bank-from-abroad
+agencies|call|/call/us-agencies-from-abroad
+prices|prices|/
+guide|call|/call/united-states

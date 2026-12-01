@@ -52,11 +52,28 @@ struct WebTab: UIViewRepresentable {
 final class Tabs: ObservableObject {
     enum Kind: String, Hashable { case call, prices, account }
 
-    @Published var selected: Kind = .call
+    @Published var selected: Kind
     // utm_source names the app as the visit's source on the site's own analytics, beside the Android app's.
-    let call = WebHost(start: Site.url("/", query: [("app", "ios"), ("utm_source", "ios-app")]))
+    let call: WebHost
     let prices = WebHost(start: Site.url("/pricing", query: [("app", "ios")]))
     let account = WebHost(start: Site.url("/app", query: [("app", "ios")]))
+
+    /// Launch arguments `-tab <call|prices|account>` and `-path </page?query>` open a given tab and Call-tab page: how the
+    /// App Store screenshots are taken in the Simulator (ci/screenshots.sh). A normal launch has neither.
+    init() {
+        let args = ProcessInfo.processInfo.arguments
+        func value(_ flag: String) -> String? {
+            guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
+            return args[i + 1]
+        }
+        var start = Site.url("/", query: [("app", "ios"), ("utm_source", "ios-app")])
+        if let path = value("-path"), var components = URLComponents(string: "https://\(Site.host)\(path)") {
+            components.queryItems = (components.queryItems ?? []) + [URLQueryItem(name: "app", value: "ios")]
+            start = components.url ?? start
+        }
+        call = WebHost(start: start)
+        selected = value("-tab").flatMap(Kind.init(rawValue:)) ?? .call
+    }
 
     func host(_ kind: Kind) -> WebHost {
         switch kind {
