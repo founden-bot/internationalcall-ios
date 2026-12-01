@@ -6,12 +6,16 @@ cd "$(dirname "$0")/.."
 DEVICE="${DEVICE:-iPhone 16 Pro Max}"
 xcodegen generate --spec project.yml
 xcodebuild -project InternationalCall.xcodeproj -scheme InternationalCall -configuration Release \
-  -sdk iphonesimulator -destination "platform=iOS Simulator,name=$DEVICE" -derivedDataPath out/sim \
+  -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath out/sim \
   CODE_SIGNING_ALLOWED=NO build
 APP=$(find out/sim/Build/Products -name InternationalCall.app -maxdepth 3 | head -1)
+# The named iPhone, or else the newest "Pro Max" the runner has (the 6.9-inch screen the App Store asks for).
 UDID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys; d=json.load(sys.stdin)['devices']
-print(next(x['udid'] for r in d.values() for x in r if x['name']==sys.argv[1]))" "$DEVICE")
+devs=[(rt,x) for rt,r in d.items() if 'iOS' in rt for x in r]
+exact=[x for rt,x in devs if x['name']==sys.argv[1]]
+pick=exact[0] if exact else sorted([(rt,x) for rt,x in devs if 'Pro Max' in x['name']], key=lambda t: (t[0], t[1]['name']))[-1][1]
+print(pick['udid'])" "$DEVICE")
 xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b
 xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100
