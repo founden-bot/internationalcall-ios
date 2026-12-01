@@ -4,8 +4,8 @@
   submit.py <app-apple-id> [--screenshots <dir>]
 
 --screenshots uploads every PNG in <dir> (sorted by name) as the English page's 6.9-inch iPhone screenshots first,
-replacing any there. Then each credit pack is submitted (the first in-app purchases ride with the version), and a
-review submission carrying version 1.0 is created and submitted. Apple's answer comes by email to the team and shows in
+replacing any there. Then one review submission is made holding the version and every credit pack that is ready
+(each pack by its in-app purchase version), and it is sent. Apple's answer comes by email to the team and shows in
 App Store Connect; `asc GET /v1/apps/<id>/appStoreVersions` reads the version's state.
 """
 import hashlib, os, sys, time, urllib.request
@@ -56,9 +56,7 @@ def main(app_id: str) -> None:
                    if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED"))
     if "--screenshots" in sys.argv:
         upload_screenshots(version["id"], sys.argv[sys.argv.index("--screenshots") + 1])
-    # The version goes into a review submission first; Apple takes an app's first consumables only while a version is
-    # being submitted ("FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION"), so the packs are submitted after it is in the
-    # submission and before the submission is sent.
+    # One review submission (an open draft is reused), the version in it first, then the packs, then it is sent.
     submission = {}
     for _ in range(12):
         submission = asc("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions",
@@ -75,19 +73,20 @@ def main(app_id: str) -> None:
     asc("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
         "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
         "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}}, ok_codes=(409,))
+    # Each pack goes in as an item of the same submission, by its in-app purchase VERSION (reviewSubmissionItems'
+    # inAppPurchaseVersion relationship). That is how an app's first consumables ride with its version: the older
+    # inAppPurchaseSubmissions answers FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION, and the version page in App Store
+    # Connect did not show its in-app purchase section for this app (1 Dec 2026).
     for iap in asc("GET", f"/v1/apps/{app_id}/inAppPurchasesV2?limit=50")["data"]:
         state = iap["attributes"].get("state")
-        if state in ("READY_TO_SUBMIT", "DEVELOPER_ACTION_NEEDED", "REJECTED"):
-            answer = asc("POST", "/v1/inAppPurchaseSubmissions", {"data": {"type": "inAppPurchaseSubmissions",
-                "relationships": {"inAppPurchaseV2": {"data": {"type": "inAppPurchases", "id": iap["id"]}}}}}, ok_codes=(409, 422))
-            print("pack", iap["attributes"]["productId"], state, "->", answer.get("_detail", "submitted")[:400])
-            if "_status" in answer:
-                # FIRST_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION: an app's first consumables can only be attached to its
-                # version on the version page in App Store Connect (the public API has no way), so stop here rather than
-                # send a version whose credit screen would have nothing to sell.
-                raise SystemExit("credit packs not accepted for review: attach them on the version page, then submit there")
-        else:
+        if state not in ("READY_TO_SUBMIT", "DEVELOPER_ACTION_NEEDED", "REJECTED"):
             print("pack", iap["attributes"]["productId"], state)
+            continue
+        version_of_pack = asc("GET", f"/v2/inAppPurchases/{iap['id']}/versions")["data"][0]["id"]
+        asc("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": sid}},
+            "inAppPurchaseVersion": {"data": {"type": "inAppPurchaseVersions", "id": version_of_pack}}}}})
+        print("pack", iap["attributes"]["productId"], "added to the submission")
     done = asc("PATCH", f"/v1/reviewSubmissions/{sid}", {"data": {"type": "reviewSubmissions", "id": sid,
         "attributes": {"submitted": True}}})
     print("review submission", sid, done["data"]["attributes"].get("state"))
