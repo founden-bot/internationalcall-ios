@@ -1,0 +1,34 @@
+# Compiles InternationalCall for iPhone on every push and publishes the unsigned app (and its build log) as a
+# release of this repository. Signing and the App Store upload happen on the company's own Mac (README.md).
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i ios
+      - run: brew install xcodegen
+      - name: Build
+        run: ci/build.sh "${{ github.run_number }}" 2>&1 | tee build.log
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -E "error:|warning: .*(Bridge|StoreBridge|WebHost|App|ContactPicker)\.swift|BUILD FAILED|ARCHIVE (SUCCEEDED|FAILED)" build.log | head -200 > errors.txt || true
+          tail -c 150000 build.log > build-log.txt || true
+          FILES="errors.txt build-log.txt"
+          if [ -f out/InternationalCall.app.zip ]; then FILES="$FILES out/InternationalCall.app.zip"; fi
+          gh release create "build-${{ github.run_number }}" $FILES --title "Build ${{ github.run_number }}" --notes "${{ job.status }} at ${{ github.sha }}" --prerelease
