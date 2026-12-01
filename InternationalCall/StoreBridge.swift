@@ -76,6 +76,26 @@ final class StoreBridge {
         return false
     }
 
+    /// A pack the person chose on the App Store itself (a promoted in-app purchase on the app's page or in search),
+    /// waiting for the credit screen to buy it for their account.
+    private var intendedProduct: String?
+    static let purchaseIntent = Notification.Name("icPurchaseIntent")
+
+    /// Purchases started on the App Store (StoreKit's PurchaseIntent, iOS 16.4): the app opens the credit screen, which
+    /// asks for the pack (takeIntendedProduct) and buys it for the signed-in person, as if they had tapped it there.
+    func watchPurchaseIntents() async {
+        guard #available(iOS 16.4, *) else { return }
+        for await intent in PurchaseIntent.intents {
+            intendedProduct = intent.product.id
+            NotificationCenter.default.post(name: StoreBridge.purchaseIntent, object: nil)
+        }
+    }
+
+    func takeIntendedProduct() -> String? {
+        defer { intendedProduct = nil }
+        return intendedProduct
+    }
+
     func storefront() async -> String? {
         await Storefront.current?.countryCode
     }

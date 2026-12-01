@@ -16,11 +16,12 @@ import WebKit
 /// - pickContact                      -> { number, name } from Contacts, or null
 /// - share { text?, url? }            -> true when the share sheet opened
 /// - requestReview                    -> asks Apple to show its rating prompt (Apple decides whether and when)
+/// - purchaseIntent                   -> the pack chosen on the App Store itself (a promoted purchase), once, or null
 @MainActor
 final class Bridge: NSObject {
     /// Runs before the page's own scripts on every page: how the page knows it is in the app, and what it may ask.
     static let pageScript =
-        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\"store\", \"contacts\", \"share\", \"review\"] });"
+        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\"store\", \"contacts\", \"share\", \"review\", \"intents\"] });"
 
     weak var host: WebHost?
 
@@ -40,6 +41,9 @@ final class Bridge: NSObject {
             return await StoreBridge.shared.unfinished()
         case "finish":
             return await StoreBridge.shared.finish(body["transactionId"] as? String ?? "")
+        case "purchaseIntent":
+            if let product = StoreBridge.shared.takeIntendedProduct() { return product }
+            return NSNull()
         case "storefront":
             if let country = await StoreBridge.shared.storefront() { return country }
             return NSNull()

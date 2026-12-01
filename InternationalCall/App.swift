@@ -17,6 +17,8 @@ struct InternationalCallApp: App {
                     if let url = activity.webpageURL { tabs.open(url) }
                 }
                 .task { await StoreBridge.shared.watchTransactions() }
+                .task { await StoreBridge.shared.watchPurchaseIntents() }
+                .onReceive(NotificationCenter.default.publisher(for: StoreBridge.purchaseIntent)) { _ in tabs.openCreditScreen() }
         }
     }
 }
@@ -81,6 +83,12 @@ final class Tabs: ObservableObject {
         case .prices: return prices
         case .account: return account
         }
+    }
+
+    /// The Account tab's credit screen (/app?credit=add): a pack chosen on the App Store is bought there.
+    func openCreditScreen() {
+        selected = .account
+        account.load(Site.url("/app", query: [("app", "ios"), ("credit", "add")]))
     }
 
     func open(_ url: URL) {
