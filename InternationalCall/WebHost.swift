@@ -84,6 +84,14 @@ extension WebHost: @preconcurrency WKNavigationDelegate {
         guard let url = navigationAction.request.url else { return decisionHandler(.cancel) }
         let scheme = url.scheme?.lowercased() ?? ""
         if ["about", "blob", "data"].contains(scheme) || Site.isOurs(url) { return decisionHandler(.allow) }
+        // A phone link on our pages goes into our own dialer: the phone's own would bill an international call.
+        if scheme == "tel" {
+            let digits = String(url.absoluteString.dropFirst(4)).removingPercentEncoding?.filter { $0.isNumber || $0 == "+" } ?? ""
+            var query: [(String, String)] = [("app", "ios")]
+            if digits.hasPrefix("+") { query.append(("n", String(digits.dropFirst()))) }
+            webView.load(URLRequest(url: Site.url("/", query: query)))
+            return decisionHandler(.cancel)
+        }
         if let frame = navigationAction.targetFrame, !frame.isMainFrame { return decisionHandler(.allow) }
         UIApplication.shared.open(url)
         decisionHandler(.cancel)
