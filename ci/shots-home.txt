@@ -1,0 +1,13 @@
+home|call|/?to=US&n=12125550142
+family|call|/call/united-states
+rates|prices|/
+directory|call|/call/bank-from-abroad
+us-office|call|/call/us-agencies-from-abroad
+spain|call|/es/llamar/espana
+mexico|call|/es/llamar/mexico
+us-es|call|/es/llamar/estados-unidos
+help-es|call|/es/llamar/1-800-desde-mexico
+brasil|call|/pt/ligar/brasil
+portugal|call|/pt/ligar/portugal
+us-pt|call|/pt/ligar/estados-unidos
+france|call|/fr/appeler-depuis-etranger
