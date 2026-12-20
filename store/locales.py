@@ -24,7 +24,7 @@ Pensada para quienes viven, estudian, trabajan o viajan en el extranjero:
 - Encuentra el número correcto en el directorio de bancos, dependencias y oficinas, y llama con un toque
 - Elige un número de tus Contactos
 
-Paga solo lo que hablas. Compra saldo en la app, desde 5 USD; nunca vence y no hay suscripción. El precio por minuto de cada número se ve antes de que suene, y una llamada que nadie contesta no cuesta nada.
+Antes de comprar, verás el saldo en dólares estadounidenses y el precio que te cobrará el App Store. El saldo no caduca y no hay suscripción. El precio por minuto de cada número se ve antes de que suene, y una llamada que nadie contesta no cuesta nada.
 
 Sin contrato, sin SIM y sin número propio. Tu saldo y tus llamadas quedan en tu cuenta de InternationalCall.co, que también funciona en internationalcall.co desde cualquier navegador.
 
@@ -41,7 +41,7 @@ Feito para quem mora, estuda, trabalha ou viaja no exterior:
 - Encontre o número certo no diretório de bancos, órgãos e escritórios e ligue com um toque
 - Escolha um número dos seus Contatos
 
-Pague só o que falar. Compre crédito no app, a partir de 5 dólares; ele nunca expira e não há assinatura. O preço por minuto de cada número aparece antes de chamar, e uma ligação que ninguém atende não custa nada.
+Antes de comprar, confira o crédito em dólares americanos e o valor que a App Store vai cobrar. O crédito não expira e não há assinatura. O preço por minuto de cada número aparece antes de chamar, e uma ligação que ninguém atende não custa nada.
 
 Sem contrato, sem chip e sem número próprio. Seu crédito e suas ligações ficam na sua conta InternationalCall.co, que também funciona em internationalcall.co em qualquer navegador.
 
@@ -58,7 +58,7 @@ Pensé pour celles et ceux qui vivent, étudient, travaillent ou voyagent à l'�
 - Trouvez le bon numéro dans l'annuaire des banques, administrations et services, puis appelez d'un geste
 - Choisissez un numéro dans vos Contacts
 
-Ne payez que ce que vous parlez. Achetez du crédit dans l'app, à partir de 5 dollars ; il n'expire jamais et il n'y a pas d'abonnement. Le prix à la minute de chaque numéro s'affiche avant que ça sonne, et un appel sans réponse ne coûte rien.
+Avant d’acheter, vérifiez le montant du crédit en dollars américains et le prix facturé par l’App Store. Votre crédit n’expire jamais et il n’y a pas d’abonnement. Le prix à la minute de chaque numéro s'affiche avant que ça sonne, et un appel sans réponse ne coûte rien.
 
 Sans contrat, sans carte SIM, sans numéro à vous. Votre crédit et vos appels restent sur votre compte InternationalCall.co, qui fonctionne aussi sur internationalcall.co dans n'importe quel navigateur.
 
@@ -69,28 +69,28 @@ LOCALES = {
         "name": "InternationalCall: Llamadas",
         "subtitle": "Llama a casa, bancos y al 800",
         "keywords": "llamar,extranjero,llamadas internacionales,banco,fijo,barato,eeuu,mexico,consulado,familia,voip",
-        "promo": "Llama a bancos, oficinas de gobierno, números 800 y fijos de tu familia desde cualquier país. Ves el precio antes de que suene.",
+        "promo": "Llama a casa en Navidad y Año Nuevo por wifi o con tu eSIM de viaje. Elige un contacto y revisa la tarifa. Tu familia contesta en su fijo o celular sin instalar nada.",
         "description": ES_DESCRIPTION,
     },
     "es-ES": {
         "name": "InternationalCall: Llamadas",
         "subtitle": "Llama a casa, bancos y al 800",
         "keywords": "llamar,extranjero,llamadas internacionales,banco,fijo,barato,eeuu,españa,consulado,familia,voip",
-        "promo": "Llama a bancos, oficinas públicas, números 800 y fijos de tu familia desde cualquier país. Ves el precio antes de que suene.",
+        "promo": "Llama a casa en Navidad y Año Nuevo por wifi o con una eSIM. Elige un contacto y consulta la tarifa. Tu familia responde en su fijo o móvil sin instalar nada.",
         "description": ES_DESCRIPTION.replace("celulares", "móviles").replace("celular", "móvil"),
     },
     "pt-BR": {
         "name": "InternationalCall: Ligações",
         "subtitle": "Ligue para casa e para o banco",
         "keywords": "ligar,exterior,ligação internacional,banco,0800,fixo,barato,eua,brasil,consulado,família,voip",
-        "promo": "Ligue para bancos, órgãos do governo, números 0800 e fixos da sua família de qualquer país. Veja o preço antes de chamar.",
+        "promo": "Ligue para casa no Natal e no Ano Novo pelo Wi-Fi ou com um eSIM. Escolha um contato e confira a tarifa. Sua família atende no fixo ou celular, sem instalar nada.",
         "description": PT_DESCRIPTION,
     },
     "fr-FR": {
         "name": "InternationalCall: Appels",
         "subtitle": "Appelez chez vous, la banque",
         "keywords": "appeler,étranger,appel international,banque,numéro vert,fixe,pas cher,usa,expatrié,consulat,voip",
-        "promo": "Appelez banques, administrations, numéros 800 et le fixe de votre famille depuis n'importe quel pays. Le prix s'affiche avant.",
+        "promo": "Pour Noël et le Nouvel An, appelez vos proches en Wi-Fi ou avec une eSIM. Vérifiez le tarif avant d’appeler. Ils répondent sur leur fixe ou mobile, sans appli.",
         "description": FR_DESCRIPTION,
     },
 }

@@ -12,4 +12,4 @@ government offices and landlines, paid with calling credit.
 - **Build:** `ci/build.sh` compiles it unsigned on GitHub's Mac runner (`.github/workflows/build.yml`, on every push);
   each run publishes `InternationalCall.app.zip` and its log as a release here.
 - **Ship:** the company's Mac signs the app with the team's iOS Distribution certificate and App Store profile and
-  uploads it through the App Store Connect API (`sign-and-upload.py` in the company's workspace, beside this folder).
+  uploads it through the platform's App Store build door (`sign-and-upload.py` in the company's workspace, beside this folder).

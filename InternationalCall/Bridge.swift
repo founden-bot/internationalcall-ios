@@ -20,8 +20,10 @@ import WebKit
 @MainActor
 final class Bridge: NSObject {
     /// Runs before the page's own scripts on every page: how the page knows it is in the app, and what it may ask.
+    /// "background-calls": this build keeps a live call running with the screen locked or another app in front
+    /// (LiveCall.swift), so the page need not ask the caller to keep the app open.
     static let pageScript =
-        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\"store\", \"contacts\", \"share\", \"review\", \"intents\"] });"
+        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\"store\", \"contacts\", \"share\", \"review\", \"intents\", \"background-calls\"] });"
 
     weak var host: WebHost?
 

@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
 """Sign one GitHub build of the iPhone app and upload it to App Store Connect, from the company's Mac.
 
-  sign-and-upload.py <build-number>                 # sign and package only (writes the .ipa, prints its path)
-  sign-and-upload.py <build-number> --upload <app>  # ... and upload it to the App Store app <app> (its Apple ID)
+  sign-and-upload.py <build-number>           # sign and package only (writes the .ipa, prints its path)
+  sign-and-upload.py <build-number> --upload  # ... and upload it to App Store Connect through the platform's build door
 
 Why here: GitHub's Mac runner compiles the app unsigned (ci/build.sh), so nothing secret is ever on GitHub. Signing
 needs the team's iOS Distribution certificate (made for this app through the App Store Connect API on 1 Dec 2026, its
-key in .attachments/private/ios) and the App Store profile; the upload needs the team's App Store Connect key, which
-stays in this Mac's ~/.appstoreconnect/private_keys. Signing reads the key and certificate files directly (rcodesign),
-so the Mac's own keychains are never touched.
+key in .attachments/private/ios) and the App Store profile. Signing reads the key and certificate files directly
+(rcodesign), so the Mac's own keychains are never touched. The upload goes through the platform's App Store build door
+(the team's App Store Connect key is the platform's, never this company's): it takes the signed .ipa, finds our app by
+its bundle id and answers Apple's processing state. Run the upload inside a builder turn, where FOUNDEN_BACKEND_URL,
+FOUNDEN_COMPANY_ID and FOUNDEN_API_TOKEN are set.
 
-Needs: .attachments/private/ios/{dist.key,dist.cer,app.mobileprovision,AppleWWDRCAG3.cer}; PyJWT + cryptography for the
-upload (a venv is fine: run it with that venv's python).
+Needs: .attachments/private/ios/{dist.key,dist.cer,app.mobileprovision,AppleWWDRCAG3.cer}.
 """
-import hashlib, json, os, plistlib, shutil, subprocess, sys, tempfile, time, urllib.request, urllib.error
+import json, os, plistlib, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRIVATE = os.path.join(HERE, "..", ".attachments", "private", "ios")
 RELEASES = "https://github.com/founden-bot/internationalcall-ios/releases/download"
 TEAM = "ZX9KHY6763"
 BUNDLE = "co.internationalcall.app"
-ASC_KEY_ID = "G8R3388Y9L"
-ASC_ISSUER = "1450ad09-3624-4e9b-8b96-20cba1117c45"
 # rcodesign (apple-codesign 0.29.0, github.com/indygreg/apple-platform-rs): its path, or RCODESIGN in the environment.
 RCODESIGN = os.environ.get("RCODESIGN", "rcodesign")
 
@@ -65,62 +64,43 @@ def sign(build: str, work: str) -> str:
     return ipa
 
 
-def asc_token() -> str:
-    import jwt  # PyJWT
-    key = open(os.path.expanduser(f"~/.appstoreconnect/private_keys/AuthKey_{ASC_KEY_ID}.p8")).read()
-    now = int(time.time())
-    return jwt.encode({"iss": ASC_ISSUER, "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}, key,
-                      algorithm="ES256", headers={"kid": ASC_KEY_ID, "typ": "JWT"})
+def builds_door(query: str) -> str:
+    return (f"{os.environ['FOUNDEN_BACKEND_URL']}/enterprise/companies/{os.environ['FOUNDEN_COMPANY_ID']}"
+            f"/app-store/builds?{query}")
 
 
-def asc(method: str, path: str, body=None):
-    req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, method=method,
-                                 data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Authorization": "Bearer " + asc_token(), "Content-Type": "application/json"})
+def door_call(method: str, url: str, data: bytes | None = None, content_type: str = "application/json", timeout: int = 120):
+    req = urllib.request.Request(url, method=method, data=data,
+                                 headers={"Authorization": "Bearer " + os.environ["FOUNDEN_API_TOKEN"],
+                                          "Content-Type": content_type})
     try:
-        with urllib.request.urlopen(req, timeout=120) as r:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
             text = r.read().decode()
             return json.loads(text) if text else {}
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"{method} {path} -> {e.code} {e.read().decode()[:1500]}")
+        raise SystemExit(f"{method} {url.split('/app-store/')[-1]} -> {e.code} {e.read().decode()[:1500]}")
 
 
-def upload(ipa: str, app_id: str, build: str) -> None:
-    with tempfile.TemporaryDirectory() as tmp:
-        run("unzip", "-q", ipa, "Payload/InternationalCall.app/Info.plist", "-d", tmp)
-        with open(os.path.join(tmp, "Payload/InternationalCall.app/Info.plist"), "rb") as f:
-            info = plistlib.load(f)
-    data = open(ipa, "rb").read()
-    created = asc("POST", "/v1/buildUploads", {"data": {
-        "type": "buildUploads",
-        "attributes": {"cfBundleShortVersionString": info["CFBundleShortVersionString"],
-                       "cfBundleVersion": info["CFBundleVersion"], "platform": "IOS"},
-        "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})
-    upload_id = created["data"]["id"]
-    file = asc("POST", "/v1/buildUploadFiles", {"data": {
-        "type": "buildUploadFiles",
-        "attributes": {"assetType": "ASSET", "fileName": os.path.basename(ipa), "fileSize": len(data),
-                       "uti": "com.apple.ipa"},
-        "relationships": {"buildUpload": {"data": {"type": "buildUploads", "id": upload_id}}}}})
-    file_id = file["data"]["id"]
-    for op in file["data"]["attributes"].get("uploadOperations") or []:
-        chunk = data[op["offset"]:op["offset"] + op["length"]]
-        headers = {h["name"]: h["value"] for h in op.get("requestHeaders") or []}
-        req = urllib.request.Request(op["url"], data=chunk, method=op.get("method", "PUT"), headers=headers)
-        with urllib.request.urlopen(req, timeout=600) as r:
-            if r.status >= 300:
-                raise SystemExit(f"upload part at {op['offset']} -> {r.status}")
-    asc("PATCH", f"/v1/buildUploadFiles/{file_id}", {"data": {
-        "type": "buildUploadFiles", "id": file_id,
-        "attributes": {"uploaded": True,
-                       "sourceFileChecksums": {"file": {"hash": hashlib.md5(data).hexdigest(), "algorithm": "MD5"}}}}})
-    print("uploaded", build, "as build upload", upload_id)
+def upload(ipa: str, build: str) -> None:
+    name = os.path.basename(ipa)
+    with open(ipa, "rb") as f:
+        data = f.read()
+    answer = door_call("POST", builds_door(urllib.parse.urlencode({"name": name})), data,
+                       content_type="application/octet-stream", timeout=900)
+    print("uploaded", build, json.dumps(answer)[:2000])
+    # The door answers Apple's processing state of this upload; GET ...?bundle_id= lists every upload of the app
+    # ({"uploads": [{"upload_id", "version", "build", "state", "errors", "warnings"}, ...]}), so follow this one by id
+    # (or by its build number) until Apple has processed it.
+    mine = answer.get("upload_id") or ((answer.get("uploads") or [{}])[0].get("upload_id"))
     for _ in range(60):
-        state = asc("GET", f"/v1/buildUploads/{upload_id}")["data"]["attributes"]["state"]
-        print(json.dumps(state))
-        if state.get("state") in ("COMPLETE", "FAILED"):
+        uploads = answer.get("uploads") or [answer]
+        this = next((u for u in uploads if (mine and u.get("upload_id") == mine)
+                     or (not mine and str(u.get("build")) == str(build))), None)
+        if this and this.get("state") in ("COMPLETE", "FAILED"):
+            print(build, this["state"], json.dumps({k: this.get(k) for k in ("errors", "warnings")})[:2000])
             return
         time.sleep(20)
+        answer = door_call("GET", builds_door(urllib.parse.urlencode({"bundle_id": BUNDLE})))
 
 
 if __name__ == "__main__":
@@ -128,4 +108,4 @@ if __name__ == "__main__":
     work = tempfile.mkdtemp(prefix=f"ic-ios-{build}-", dir=os.environ.get("TMPDIR"))
     ipa = sign(build, work)
     if "--upload" in sys.argv:
-        upload(ipa, sys.argv[sys.argv.index("--upload") + 1], build)
+        upload(ipa, build)

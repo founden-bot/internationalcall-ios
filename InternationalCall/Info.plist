@@ -33,6 +33,10 @@
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Your microphone carries your voice on the calls you place.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

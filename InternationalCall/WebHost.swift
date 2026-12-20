@@ -7,6 +7,7 @@ final class WebHost: NSObject {
     let start: URL
     private let container = UIView()
     private var webView: WKWebView?
+    private var microphoneWatch: NSKeyValueObservation?
     private let offline = OfflineView()
 
     init(start: URL) {
@@ -31,6 +32,9 @@ final class WebHost: NSObject {
         config.websiteDataStore = .default()
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
+        // A tab out of sight (another tab chosen, the phone locked, another app in front) keeps running its page: a
+        // live call's signalling and sound must go on there (LiveCall.swift). Without a call iOS suspends the app.
+        if #available(iOS 16.4, *) { config.preferences.inactiveSchedulingPolicy = .none }
         // Pages read this to know they run in the app (lib/ios-app.ts on the site); Safari's tokens keep them served as Safari.
         config.applicationNameForUserAgent = "Mobile/15E148 Safari/604.1 InternationalCalliOS/\(Bundle.main.appVersion)"
         let content = WKUserContentController()
@@ -49,6 +53,10 @@ final class WebHost: NSObject {
         refresh.addAction(UIAction { [weak self] _ in self?.reload() }, for: .valueChanged)
         web.scrollView.refreshControl = refresh
         container.addSubview(web)
+        // The page holds the microphone exactly while a call is live: the screen then stays awake (LiveCall.swift).
+        microphoneWatch = web.observe(\.microphoneCaptureState, options: [.initial, .new]) { web, _ in
+            Task { @MainActor in LiveCall.shared.microphone(web.microphoneCaptureState, in: web) }
+        }
 
         offline.frame = container.bounds
         offline.autoresizingMask = [.flexibleWidth, .flexibleHeight]

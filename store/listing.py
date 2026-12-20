@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The App Store listing of InternationalCall for iPhone, written through the App Store Connect API (team key on the
-company's Mac). Re-running it writes the same listing again (each call sets fields; nothing is duplicated).
+"""The App Store listing of InternationalCall for iPhone, written through the App Store Connect API (the platform's
+App Store door, scoped to this company's own apps; run it inside a builder turn, where FOUNDEN_BACKEND_URL,
+FOUNDEN_COMPANY_ID and FOUNDEN_API_TOKEN are set). Re-running it writes the same listing again (each call sets fields; nothing is duplicated).
 
   listing.py <app-apple-id>
 
@@ -9,62 +10,63 @@ promotional text and links (version 1.0's en-US page), copyright and release on 
 account and notes, the app free in every territory but China mainland, and the App Store Server Notifications URL
 (refunds, api/credit/apple-notifications). Its texts live here, so the listing is code like the rest of the company.
 """
-import json, os, sys, time, urllib.error, urllib.request
+import json, os, sys, urllib.error, urllib.request
 
-ASC_KEY_ID = "G8R3388Y9L"
-ASC_ISSUER = "1450ad09-3624-4e9b-8b96-20cba1117c45"
 SITE = "https://internationalcall.co"
 
 SUBTITLE = "Call home, banks, 1-800 lines"
-KEYWORDS = "bank,toll free,800,landline,overseas,expat,cheap,usa,irs,uscis,government,office,voip,dialer,family"
-PROMO = ("Call banks, government offices, 1-800 numbers and family landlines from anywhere. "
-         "See each number's price before it rings; a call nobody answers costs nothing.")
-DESCRIPTION = """Call home from anywhere in the world: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
+KEYWORDS = "cheap,wifi,esim,prepaid,credit,landline,mobile,1800,toll free,overseas,expat,irs,hmrc,uscis,holiday"
+PROMO = "Call home for Christmas and New Year over Wi-Fi or a travel eSIM. Pick a contact, check the rate and ring their usual phone. They don’t need an app."
+DESCRIPTION = """Call home from your iPhone over Wi-Fi or mobile data, including a travel eSIM. Choose a number from Contacts or enter it yourself. Your family can pick up on a regular landline or mobile without installing an app.
 
-InternationalCall places real phone calls to mobiles and landlines in more than 200 countries. The person or office you call answers on their ordinary phone and needs no app.
+InternationalCall connects calls to phones in more than 200 countries. You see the rate for the number before you call. You pay only for connected calls, including calls answered by voicemail or an automated menu.
 
-Made for people living, studying, working or travelling abroad:
-- Call your bank's customer service from abroad, including US toll-free 1-800, 888 and 877 numbers that most phones cannot reach from outside the country
-- Call offices at home: tax offices, immigration and passport lines, pension and student loan services
-- Call your family's landline or mobile at home
-- Find the right number in the directory of banks, agencies and offices, then call it with one tap
-- Pick a number from your Contacts
+- Call parents and grandparents on their usual phone for Christmas and New Year.
+- Reach your bank or airline from abroad. Use the keypad to follow phone menus.
+- Look up overseas numbers for government offices, banks and airlines in the directory.
+- Dial US and Canadian toll-free numbers from abroad at the rate shown in the app.
 
-Pay only for what you talk. Buy calling credit in the app, from $5 of credit; it never expires and there is no subscription. The price per minute of every number shows before it rings, and a call nobody answers costs nothing.
+Choose a prepaid pack in the app. You see the calling credit in US dollars and the price the App Store will charge before you buy. Credit never expires. There is no monthly subscription or connection fee.
 
-No contract, no SIM card, no phone number of your own needed. Your credit and calls are kept on your InternationalCall.co account, which also works at internationalcall.co in any browser.
+No SIM card or phone number of your own is required. Your balance and call history are linked to your InternationalCall.co account.
 
-InternationalCall cannot call emergency numbers (911, 112, 999). Always keep a normal phone for emergencies."""
+InternationalCall cannot call emergency numbers (911, 112, 999). Always keep a regular phone for emergencies."""
 
-REVIEW_NOTES = """1. What the app does: InternationalCall places phone calls from the iPhone to ordinary phones and landlines in more than 200 countries (banks, government offices, US toll-free numbers, family). The call's audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker for the number to call, the share sheet, and our emailed sign-in links opening in the app.
+REVIEW_NOTES = """0. Resolution of Guideline 2.3.2 (December 11 and 16 review messages): We removed all price and currency references ($5, $10, $20, $50) from all four promoted In-App Purchase images (credit_5.png, credit_10.png, credit_20.png, credit_50.png), as well as from their display names and descriptions across every localization. The four packs are now named Starter Calling Credit, Standard Calling Credit, Plus Calling Credit, and Max Calling Credit, with clean brand artwork containing no prices or currency symbols.
+
+1. What the app does: InternationalCall places phone calls from the iPhone to ordinary phones and landlines in more than 200 countries (banks, government offices, US toll-free numbers, family). The call's audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker for the number to call, the share sheet, and our emailed sign-in links opening in the app.
 
 2. Signing in: Account tab > Sign in with the demo account above. A new account can also be made in the app with any email address (Call tab: enter a number, tap Call, then create the account); no email confirmation is needed.
 
-3. In-app purchase (four consumable credit packs: $5, $10, $20 and $50 of calling credit): signed in, tap the balance button at the top of the Account tab ("$1.00 +" on the demo account), or tap Call on a number the balance does not cover. The credit screen lists the packs with their App Store prices; buying one adds its credit to the account at once (our server checks Apple's signed transaction before crediting it). In the app, credit is sold only through in-app purchase; no other way to pay is shown or linked.
+3. In-app purchase (four consumable credit packs: $5, $10, $20 and $50 of calling credit): signed in, tap the balance button at the top of the Account tab ("$6.00 +" on the demo account), or tap Call on a number the balance does not cover. The credit screen lists the packs with their App Store prices; buying one adds its credit to the account at once (our server checks Apple's signed transaction before crediting it). In the app, credit is sold only through in-app purchase; no other way to pay is shown or linked.
 
-4. A test call (the demo account holds $1.00 of credit, about 30 minutes to a US number): on the Call tab enter +1 303 499 7111 (the US National Institute of Standards and Technology's time announcement, which answers every call) and tap Call. iOS asks once for the microphone. The price per minute shows before it rings, and only answered time is charged.
+4. A test call (the demo account holds $6.00 of credit, about 200 minutes to a US number): on the Call tab enter +1 303 499 7111 (the US National Institute of Standards and Technology's time announcement, which answers every call) and tap Call. iOS asks once for the microphone. The price per minute shows before it rings, and only answered time is charged.
 
-5. Contacts: "Pick from Contacts" under the dialer opens Apple's contact picker (CNContactPickerViewController); the app receives only the number tapped and asks for no Contacts permission.
+5. Contacts: "Pick from Contacts" above the keypad opens Apple's contact picker (CNContactPickerViewController); the app receives only the number tapped and asks for no Contacts permission.
 
 6. Deleting the account: Account tab > Settings > Delete account (two steps); it erases the sign-in and the account.
 
 7. External services: our own website and API (internationalcall.co); Twilio, which connects the calls to the phone network; Apple's App Store for purchases. No advertising, no tracking, no third-party analytics.
 
-8. Regions: the app works the same everywhere. A few destination countries cannot be called, which the app says when such a number is typed. Not offered in China mainland."""
+8. Regions: the app works the same everywhere. A few destination countries cannot be called, which the app says when such a number is typed. Not offered in China mainland.
+
+9. New in this version (1.0.1):
+- Promoted in-app purchases: the four packs are also offered on the app's App Store page. Tapping one there opens the app on the credit screen, where the purchase sheet for that pack follows. A signed-out person is first shown the sign-in screen (use the demo account above); right after signing in, the same purchase continues.
+- Phone links: a phone number tapped on one of our pages (a bank's or an office's number) opens the app's own dialer with that number filled in, instead of leaving the app for the iPhone's Phone app."""
 
 
-def token() -> str:
-    import jwt
-    key = open(os.path.expanduser(f"~/.appstoreconnect/private_keys/AuthKey_{ASC_KEY_ID}.p8")).read()
-    now = int(time.time())
-    return jwt.encode({"iss": ASC_ISSUER, "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"}, key,
-                      algorithm="ES256", headers={"kid": ASC_KEY_ID, "typ": "JWT"})
+def door(path: str) -> str:
+    """Apple's https://api.appstoreconnect.apple.com<path>, through the platform's App Store door (the team key is the
+    platform's; the door answers only for this company's own apps and passes Apple's status and answer back)."""
+    return (f"{os.environ['FOUNDEN_BACKEND_URL']}/enterprise/companies/{os.environ['FOUNDEN_COMPANY_ID']}"
+            f"/app-store/api{path}")
 
 
 def asc(method, path, body=None, ok_codes=()):
-    req = urllib.request.Request("https://api.appstoreconnect.apple.com" + path, method=method,
+    req = urllib.request.Request(door(path), method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json"})
+                                 headers={"Authorization": "Bearer " + os.environ["FOUNDEN_API_TOKEN"],
+                                          "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             text = r.read().decode()

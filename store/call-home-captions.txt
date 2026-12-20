@@ -1,0 +1,40 @@
+holiday|en-US|home|Call home for the holidays|They pick up their usual phone.
+holiday|en-US|rates|Check the rate before you call|Pay only when someone answers.
+holiday|en-US|directory|Call your bank abroad too|Use the same prepaid balance.
+holiday|en-US|us-office|Call US 1‑800 numbers|Use Wi‑Fi or a travel eSIM.
+holiday|es-ES|spain|Llama a casa por Navidad|Tu familia no necesita ninguna app.
+holiday|es-ES|us-es|Marca un fijo o un móvil|Usa wifi o una eSIM de viaje.
+holiday|es-ES|rates|Consulta la tarifa antes de llamar|Tu saldo nunca caduca.
+holiday|es-ES|help-es|Llama al 1‑800 de EE. UU.|Usa el mismo saldo prepago.
+holiday|es-MX|mexico|Llama a México en estas fiestas|Tu familia contesta sin instalar nada.
+holiday|es-MX|us-es|Marca a un fijo o celular|Usa wifi o tu eSIM de viaje.
+holiday|es-MX|rates|Revisa la tarifa antes de llamar|Tu saldo nunca vence.
+holiday|es-MX|help-es|Llama al 1‑800 de EE. UU.|Usa el mismo saldo prepago.
+holiday|pt-BR|brasil|Ligue para casa neste Natal|Sua família atende sem instalar nada.
+holiday|pt-BR|portugal|Ligue para fixos e celulares|Use Wi‑Fi ou um eSIM de viagem.
+holiday|pt-BR|rates|Confira a tarifa antes de ligar|Seu crédito não expira.
+holiday|pt-BR|us-pt|Ligue para os EUA também|Use o mesmo saldo pré-pago.
+holiday|fr-FR|home|Appelez vos proches pour les fêtes|Ils décrochent sans installer d’appli.
+holiday|fr-FR|rates|Vérifiez le tarif avant l’appel|Votre crédit reste valable.
+holiday|fr-FR|france|Joignez aussi votre banque|En Wi‑Fi ou avec une eSIM.
+holiday|fr-FR|us-office|Appelez les 1‑800 américains|Avec le même crédit prépayé.
+bank|en-US|directory|Call your bank from abroad|Find the right international number.
+bank|en-US|us-office|Reach US offices and 1‑800 lines|Call over Wi‑Fi or a travel eSIM.
+bank|en-US|home|Use the keypad for phone menus|Enter extensions during a call.
+bank|en-US|rates|Check the rate before you call|Your prepaid credit never expires.
+bank|es-ES|help-es|Llama al 1‑800 de EE. UU.|Desde el extranjero por wifi o eSIM.
+bank|es-ES|directory|Encuentra el número de tu banco|Busca la línea para llamar desde fuera.
+bank|es-ES|spain|Llama a España desde otro país|Sin cuota mensual.
+bank|es-ES|rates|Comprueba la tarifa|Tu saldo nunca caduca.
+bank|es-MX|help-es|Llama al 1‑800 desde México|Bancos y oficinas de EE. UU.
+bank|es-MX|directory|Encuentra el teléfono de tu banco|Busca la línea para llamar desde fuera.
+bank|es-MX|mexico|Llama a México desde otro país|Por wifi o con tu eSIM de viaje.
+bank|es-MX|rates|Consulta la tarifa|Tu saldo nunca vence.
+bank|pt-BR|directory|Ligue para seu banco do exterior|Encontre o número internacional.
+bank|pt-BR|brasil|Ligue para o Brasil pelo Wi‑Fi|Fale com bancos e órgãos públicos.
+bank|pt-BR|us-pt|Ligue para números 1‑800 dos EUA|Sem assinatura mensal.
+bank|pt-BR|rates|Confira a tarifa antes de ligar|Seu crédito não expira.
+bank|fr-FR|france|Appelez la France de l’étranger|Banques, Ameli et caisses de retraite.
+bank|fr-FR|directory|Trouvez le numéro de votre banque|Pour les appels depuis l’étranger.
+bank|fr-FR|us-office|Joignez les services américains|Appelez les 1‑800 en Wi‑Fi.
+bank|fr-FR|rates|Vérifiez le tarif avant l’appel|Votre crédit reste valable.
