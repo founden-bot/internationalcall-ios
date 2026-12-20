@@ -34,7 +34,7 @@ final class WebHost: NSObject {
         config.mediaTypesRequiringUserActionForPlayback = []
         // A tab out of sight (another tab chosen, the phone locked, another app in front) keeps running its page: a
         // live call's signalling and sound must go on there (LiveCall.swift). Without a call iOS suspends the app.
-        if #available(iOS 16.4, *) { config.preferences.inactiveSchedulingPolicy = .none }
+        if #available(iOS 17.0, *) { config.preferences.inactiveSchedulingPolicy = .none }
         // Pages read this to know they run in the app (lib/ios-app.ts on the site); Safari's tokens keep them served as Safari.
         config.applicationNameForUserAgent = "Mobile/15E148 Safari/604.1 InternationalCalliOS/\(Bundle.main.appVersion)"
         let content = WKUserContentController()
