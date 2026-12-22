@@ -9,11 +9,14 @@ on:
       minutes:
         description: How long to wait for a next commit
         default: "1"
+      runner:
+        description: Which of GitHub's Macs (an Intel one often starts while the others queue)
+        default: macos-26
 permissions:
   contents: write
 jobs:
   test:
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
