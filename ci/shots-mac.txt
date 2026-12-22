@@ -2,3 +2,11 @@ number|call|/?n=442079460958
 banks|call|/call/bank-from-abroad
 tollfree|call|/?to=US&n=18008693557
 prices|prices|/pricing
+es-mx|call|/es?n=525562722728
+es-mexico|call|/es/llamar/mexico
+es-es|call|/es?n=34913335333
+es-espana|call|/es/llamar/espana
+es-800|call|/es/llamar/1-800-desde-mexico
+pt-br|call|/pt?n=551140044828
+pt-brasil|call|/pt/ligar/brasil
+pt-eua|call|/pt/ligar/estados-unidos
