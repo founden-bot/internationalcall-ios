@@ -5,7 +5,8 @@ government offices and landlines, paid with calling credit.
 
 - **What it is:** the site's own dialer in a web view per tab (Call, Prices, Account), so the app always runs the
   same calling the site runs. Native parts: calling credit bought through the App Store (`StoreBridge.swift`,
-  consumable packs), a number picked from Contacts (`ContactPicker.swift`), the share sheet, and sign-in links from
+  consumable packs), a number picked from Contacts (`ContactPicker.swift`), a live call kept running with the screen locked or
+  another app in front (`LiveCall.swift`, the audio background mode), the share sheet, and sign-in links from
   our emails opening in the app (associated domain `internationalcall.co`, paths in the site's
   `/.well-known/apple-app-site-association`). The page reaches them through `Bridge.swift`; the site's half is
   `apps/app/src/lib/ios-app.ts` in the company's workspace.
