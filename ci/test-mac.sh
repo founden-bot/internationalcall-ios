@@ -55,3 +55,7 @@ for f in out/store/*/*.png; do [ -f "$f" ] && cp "$f" "out/mac/store_$(basename 
 xcodebuild -project InternationalCall.xcodeproj -scheme InternationalCallMac -configuration Debug -destination 'platform=macOS' \
   -derivedDataPath out/mactest CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" CODE_SIGN_ENTITLEMENTS="$PWD/out/mac/test.entitlements" ENABLE_HARDENED_RUNTIME=NO test 2>&1 \
   | grep -E "error:|Test Case|TEST (SUCCEEDED|FAILED)|XCTAssert" | tee out/mac/storetest.txt
+
+# The iPhone app shares most of this code: does it still build?
+xcodebuild -project InternationalCall.xcodeproj -scheme InternationalCall -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath out/iphonetest CODE_SIGNING_ALLOWED=NO build 2>&1 | grep -E "error:|BUILD (SUCCEEDED|FAILED)" | tee out/mac/iphone-build.txt
