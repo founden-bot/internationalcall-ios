@@ -37,7 +37,7 @@ jobs:
             if [ "$head" = "$last" ]; then sleep 15; idle=$((idle + 1)); continue; fi
             last=$head; idle=0; n=$((n + 1))
             git checkout -q -f "$head"
-            rm -rf out/mac
+            rm -rf out/mac out/store
             ci/test-mac.sh 2>&1 | tee test.log || true
             mkdir -p out/mac && tail -c 150000 test.log > out/mac/test-log.txt
             find out/mac -type f -size 0 -delete

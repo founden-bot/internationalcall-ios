@@ -47,6 +47,11 @@ cp "$TMP"/*.png "$TMP"/*.txt out/mac/ 2>/dev/null || true
 system_profiler SPDisplaysDataType | grep -i -A3 resolution
 ls -la out/mac
 
+# The App Store pictures, drawn here: named store_<language>_<n>-<shot>.png, because a release holds no folders.
+(cd "$RUNNER_TEMP" && [ -d node_modules/playwright ] || (cd "$RUNNER_TEMP" && npm install --silent --no-save playwright && npx playwright install --only-shell chromium)) 2>&1 | tail -3
+PLAYWRIGHT="$RUNNER_TEMP/node_modules/playwright" node store/compose-mac.mjs out/mac out/store
+for f in out/store/*/*.png; do [ -f "$f" ] && cp "$f" "out/mac/store_$(basename "$(dirname "$f")")_$(basename "$f")"; done
+
 xcodebuild -project InternationalCall.xcodeproj -scheme InternationalCallMac -configuration Debug -destination 'platform=macOS' \
   -derivedDataPath out/mactest CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" CODE_SIGN_ENTITLEMENTS="$PWD/out/mac/test.entitlements" ENABLE_HARDENED_RUNTIME=NO test 2>&1 \
   | grep -E "error:|Test Case|TEST (SUCCEEDED|FAILED)|XCTAssert" | tee out/mac/storetest.txt
