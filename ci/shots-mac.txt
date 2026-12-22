@@ -1,11 +1,3 @@
-number|call|/?n=442079460958
-hours|call|/call/from-abroad/united-kingdom/hmrc
-tollfree|call|/?to=US&n=18008693557
-family|call|/?n=447700900123
-es-mx|call|/es?n=525562722728
-es-es|call|/es?n=34913335333
-es-tollfree|call|/es?n=18008693557
-es-family|call|/es?n=13055550123
-pt-br|call|/pt?n=551140044828
-pt-tollfree|call|/pt?n=18008693557
-pt-family|call|/pt?n=13055550123
+family|call|/?n=13055550123
+es-mx|call|/es?n=525555536266
+es-es|call|/es?n=34913302800
