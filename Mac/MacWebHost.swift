@@ -38,6 +38,15 @@ final class WebHost: NSObject, ObservableObject {
 
     func goBack() { webView?.goBack() }
 
+    /// Pages are drawn at 85%: the site's text then has the size of a Mac app's own, and the whole dialer, its Call
+    /// button included, fits the window as it opens. View > Zoom In and Zoom Out change it, for the tab in front.
+    static let usualZoom = 0.85
+
+    func zoom(by factor: Double?) {
+        guard let web = webView else { return }
+        web.pageZoom = factor.map { min(max(web.pageZoom * $0, 0.5), 3) } ?? Self.usualZoom
+    }
+
     func reload() {
         guard let web = webView else { return }
         offline.isHidden = true
@@ -63,6 +72,7 @@ final class WebHost: NSObject, ObservableObject {
         web.uiDelegate = self
         web.allowsBackForwardNavigationGestures = true
         web.allowsMagnification = true
+        web.pageZoom = Self.usualZoom
         web.underPageBackgroundColor = .windowBackgroundColor
         container.addSubview(web)
         watches = [

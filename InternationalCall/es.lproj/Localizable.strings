@@ -16,3 +16,6 @@
 "A call is in progress" = "Hay una llamada en curso";
 "Hang up first, then try again." = "Cuelga primero y vuelve a intentarlo.";
 "The selected text holds no phone number." = "El texto seleccionado no contiene ningún número de teléfono.";
+"Actual Size" = "Tamaño real";
+"Zoom In" = "Ampliar";
+"Zoom Out" = "Reducir";

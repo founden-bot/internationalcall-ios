@@ -15,7 +15,7 @@ struct InternationalCallMacApp: App {
         Window("InternationalCall", id: "main") {
             RootView()
                 .environmentObject(tabs)
-                .frame(minWidth: 420, idealWidth: 1180, minHeight: 600, idealHeight: 820)
+                .frame(minWidth: 420, idealWidth: 860, minHeight: 560, idealHeight: 800)
                 .onOpenURL { AppDelegate.openWhenFree($0) }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     if let url = activity.webpageURL { AppDelegate.openWhenFree(url) }
@@ -24,7 +24,7 @@ struct InternationalCallMacApp: App {
                 .task { await StoreBridge.shared.watchPurchaseIntents() }
                 .onReceive(NotificationCenter.default.publisher(for: StoreBridge.purchaseIntent)) { _ in tabs.openCreditScreen() }
         }
-        .defaultSize(width: 1180, height: 820)
+        .defaultSize(width: 860, height: 800)
         .windowToolbarStyle(.unified)
         .commands {
             CommandGroup(replacing: .newItem) {}
@@ -38,6 +38,13 @@ struct InternationalCallMacApp: App {
                     .keyboardShortcut("[", modifiers: .command)
                 Button(String(localized: "Reload")) { AppDelegate.reloadWhenFree() }
                     .keyboardShortcut("r", modifiers: .command)
+                Divider()
+                Button(String(localized: "Actual Size")) { tabs.host(tabs.selected).zoom(by: nil) }
+                    .keyboardShortcut("0", modifiers: .command)
+                Button(String(localized: "Zoom In")) { tabs.host(tabs.selected).zoom(by: 1.15) }
+                    .keyboardShortcut("+", modifiers: .command)
+                Button(String(localized: "Zoom Out")) { tabs.host(tabs.selected).zoom(by: 1 / 1.15) }
+                    .keyboardShortcut("-", modifiers: .command)
                 Divider()
             }
             CommandGroup(replacing: .help) {

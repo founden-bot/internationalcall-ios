@@ -9,7 +9,7 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Newest Xcode
@@ -33,7 +33,7 @@ jobs:
           if [ -f out/InternationalCall.app.zip ]; then FILES="$FILES out/InternationalCall.app.zip"; fi
           gh release create "build-${{ github.run_number }}" $FILES --title "Build ${{ github.run_number }}" --notes "${{ job.status }} at ${{ github.sha }}" --prerelease
   mac:
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Newest Xcode
