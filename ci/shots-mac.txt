@@ -1,3 +1,4 @@
-home|call|/
 number|call|/?n=442079460958
+banks|call|/call/bank-from-abroad
+tollfree|call|/?to=US&n=18008693557
 prices|prices|/pricing

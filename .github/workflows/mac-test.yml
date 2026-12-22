@@ -1,17 +1,20 @@
 # Opens the Mac app on the runner, against the live site, in the sandbox it ships with (ci/test-mac.sh): the page, the
 # microphone, a phone link from another app, buying a pack in Apple's local test store, and the App Store screenshots.
+# Run by hand. The runner is kept: it tests each later commit of main too ("[skip ci]" ones included) and lets go once
+# none has come for some minutes, so a round of fixes queues for a Mac once and not once per fix.
 name: mac-test
 on:
-  push:
-    branches: [main]
-    paths: ["Mac/**", "InternationalCall/**", "ci/test-mac.sh", "ci/shots-mac.txt", "project.yml", ".github/workflows/mac-test.yml"]
   workflow_dispatch:
+    inputs:
+      minutes:
+        description: How long to wait for a next commit
+        default: "1"
 permissions:
   contents: write
 jobs:
   test:
-    runs-on: macos-26-intel
-    timeout-minutes: 25
+    runs-on: macos-26
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - name: Newest Xcode
@@ -19,13 +22,21 @@ jobs:
           X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
           sudo xcode-select -s "$X"
       - run: brew install xcodegen
-      - name: Test
-        run: ci/test-mac.sh 2>&1 | tee test.log
-      - name: Publish
-        if: always()
+      - name: Test each commit until none comes
         env:
           GH_TOKEN: ${{ github.token }}
+          MINUTES: ${{ inputs.minutes }}
         run: |
-          mkdir -p out/mac && tail -c 150000 test.log > out/mac/test-log.txt
-          find out/mac -type f -size 0 -delete
-          gh release create "mactest-${{ github.run_number }}" $(find out/mac -type f \( -name '*.png' -o -name '*.txt' \)) --title "Mac test ${{ github.run_number }}" --notes "${{ job.status }} at ${{ github.sha }}" --prerelease
+          last=""; n=0; idle=0
+          while [ $((idle * 15)) -lt $((MINUTES * 60)) ]; do
+            git fetch -q origin main || true
+            head=$(git rev-parse origin/main)
+            if [ "$head" = "$last" ]; then sleep 15; idle=$((idle + 1)); continue; fi
+            last=$head; idle=0; n=$((n + 1))
+            git checkout -q -f "$head"
+            rm -rf out/mac
+            ci/test-mac.sh 2>&1 | tee test.log || true
+            mkdir -p out/mac && tail -c 150000 test.log > out/mac/test-log.txt
+            find out/mac -type f -size 0 -delete
+            gh release create "mactest-${{ github.run_number }}-$n" $(find out/mac -type f \( -name '*.png' -o -name '*.txt' \)) --title "Mac test ${{ github.run_number }}-$n" --notes "$head" --prerelease
+          done

@@ -1,6 +1,6 @@
-# InternationalCall.co for iPhone
+# InternationalCall.co for iPhone and Mac
 
-The App Store app of [InternationalCall.co](https://internationalcall.co): cheap calls from abroad to home, banks,
+The App Store apps of [InternationalCall.co](https://internationalcall.co): cheap calls from abroad to home, banks,
 government offices and landlines, paid with calling credit.
 
 - **What it is:** the site's own dialer in a web view per tab (Call, Prices, Account), so the app always runs the
@@ -14,3 +14,19 @@ government offices and landlines, paid with calling credit.
   each run publishes `InternationalCall.app.zip` and its log as a release here.
 - **Ship:** the company's Mac signs the app with the team's iOS Distribution certificate and App Store profile and
   uploads it through the platform's App Store build door (`sign-and-upload.py` in the company's workspace, beside this folder).
+
+## The Mac app
+
+- **What it is:** the same app on the Mac App Store (same bundle id, so the same credit packs and account), as a true
+  Mac app and not the iPhone one in a window. `Mac/` holds its window, menus and web view; the tabs, the page bridge,
+  the App Store purchases and the words come from `InternationalCall/` (`project.yml` lists which files). Native there:
+  phone links clicked in Mail, Contacts or a browser open in our dialer (the `tel:` scheme), "Call with
+  InternationalCall" in the Services menu for a number selected in any app, the Mac stays awake during a call, and
+  quitting asks first while a call is live. The page knows it is there by the bridge's "mac" feature.
+- **Build:** `ci/build-mac.sh` (the `mac` job of `build.yml`), release `mac-<n>`: Apple silicon and Intel in one.
+- **Test:** `ci/test-mac.sh` (`mac-test.yml`), release `mactest-<n>`: opens the app on GitHub's Mac in the sandbox it
+  ships with, against the live site, and checks the microphone, a phone link from another app, buying a pack in Apple's
+  local test store, and takes the App Store screenshots.
+- **Ship:** `sign-and-upload-mac.py <n> --upload` (Mac App Distribution certificate and profile in
+  `.attachments/private/ios/mac`); `store/mac_listing.py` writes the Mac page in every App Store language,
+  `store/compose-mac.mjs` makes its screenshots, and `store/mac_submit.py` sends them and the version to App Review.
