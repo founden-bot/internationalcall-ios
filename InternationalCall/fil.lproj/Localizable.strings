@@ -4,3 +4,15 @@
 "No connection" = "Walang koneksyon";
 "Calls need the internet. Check your Wi-Fi or mobile data and try again." = "Kailangan ng internet ang tawag. Tingnan ang Wi-Fi o mobile data at subukan ulit.";
 "Try again" = "Subukan ulit";
+/* The Mac app (Mac/). */
+"Back" = "Bumalik";
+"Reload" = "I-reload";
+"InternationalCall Help" = "Tulong sa InternationalCall";
+"Calls need the internet. Check your connection and try again." = "Kailangan ng internet ang mga tawag. Suriin ang iyong koneksyon at subukan ulit.";
+"End the call?" = "Tapusin ang tawag?";
+"A call is in progress. Quitting ends it." = "May kasalukuyang tawag. Matatapos ito kapag isinara mo ang app.";
+"Keep talking" = "Ituloy ang usapan";
+"End call and quit" = "Tapusin at isara";
+"A call is in progress" = "May kasalukuyang tawag";
+"Hang up first, then try again." = "Ibaba muna ang tawag, saka subukan ulit.";
+"The selected text holds no phone number." = "Walang numero ng telepono sa napiling teksto.";

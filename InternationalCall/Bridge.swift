@@ -1,6 +1,10 @@
 import StoreKit
-import UIKit
 import WebKit
+#if os(macOS)
+import AppKit
+#else
+import UIKit
+#endif
 
 /// The page's door to what only the app can do. A page calls
 /// `window.webkit.messageHandlers.icapp.postMessage({ action, ... })` and gets a Promise of the answer
@@ -21,9 +25,14 @@ import WebKit
 final class Bridge: NSObject {
     /// Runs before the page's own scripts on every page: how the page knows it is in the app, and what it may ask.
     /// "background-calls": this build keeps a live call running with the screen locked or another app in front
-    /// (LiveCall.swift), so the page need not ask the caller to keep the app open.
+    /// (LiveCall.swift), so the page need not ask the caller to keep the app open. "contacts" is the iPhone's picker.
+    #if os(macOS)
+    private static let features = ["store", "share", "review", "intents", "background-calls", "mac"]
+    #else
+    private static let features = ["store", "contacts", "share", "review", "intents", "background-calls"]
+    #endif
     static let pageScript =
-        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\"store\", \"contacts\", \"share\", \"review\", \"intents\", \"background-calls\"] });"
+        "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\(features.map { "\"\($0)\"" }.joined(separator: ", "))] });"
 
     weak var host: WebHost?
 
@@ -49,16 +58,24 @@ final class Bridge: NSObject {
         case "storefront":
             if let country = await StoreBridge.shared.storefront() { return country }
             return NSNull()
+        #if !os(macOS)
         case "pickContact":
             if let picked = await ContactPicker.shared.pick() { return picked }
             return NSNull()
+        #endif
         case "share":
             return share(text: body["text"] as? String, url: (body["url"] as? String).flatMap(URL.init(string:)))
         case "requestReview":
+            #if os(macOS)
+            guard let page = host?.window?.contentViewController else { return false }
+            AppStore.requestReview(in: page)
+            return true
+            #else
             let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             guard let scene = scenes.first(where: { $0.activationState == .foregroundActive }) ?? scenes.first else { return false }
             AppStore.requestReview(in: scene)
             return true
+            #endif
         default:
             throw BridgeError("unknown_action")
         }
@@ -68,11 +85,19 @@ final class Bridge: NSObject {
         var items: [Any] = []
         if let text, !text.isEmpty { items.append(text) }
         if let url { items.append(url) }
+        #if os(macOS)
+        guard !items.isEmpty, let page = host?.window?.contentView else { return false }
+        // Beside the pointer, which is on the page's own Share button.
+        let pointer = page.convert(page.window?.mouseLocationOutsideOfEventStream ?? .zero, from: nil)
+        NSSharingServicePicker(items: items).show(relativeTo: NSRect(origin: pointer, size: CGSize(width: 1, height: 1)), of: page, preferredEdge: .minY)
+        return true
+        #else
         guard !items.isEmpty, let top = UIApplication.shared.topViewController() else { return false }
         let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
         sheet.popoverPresentationController?.sourceView = top.view
         top.present(sheet, animated: true)
         return true
+        #endif
     }
 }
 

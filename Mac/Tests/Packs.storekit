@@ -1,0 +1,76 @@
+{
+  "identifier": "1C5E11AB",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "69000005",
+      "localizations": [
+        {
+          "description": "Calling credit",
+          "displayName": "$5 credit",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "co.internationalcall.credit_5",
+      "referenceName": "credit 5",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "11.99",
+      "familyShareable": false,
+      "internalID": "69000010",
+      "localizations": [
+        {
+          "description": "Calling credit",
+          "displayName": "$10 credit",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "co.internationalcall.credit_10",
+      "referenceName": "credit 10",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "23.99",
+      "familyShareable": false,
+      "internalID": "69000020",
+      "localizations": [
+        {
+          "description": "Calling credit",
+          "displayName": "$20 credit",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "co.internationalcall.credit_20",
+      "referenceName": "credit 20",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "59.99",
+      "familyShareable": false,
+      "internalID": "69000050",
+      "localizations": [
+        {
+          "description": "Calling credit",
+          "displayName": "$50 credit",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "co.internationalcall.credit_50",
+      "referenceName": "credit 50",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

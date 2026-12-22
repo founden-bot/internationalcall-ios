@@ -4,3 +4,15 @@
 "No connection" = "Sin conexión";
 "Calls need the internet. Check your Wi-Fi or mobile data and try again." = "Las llamadas necesitan internet. Revisa tu wifi o tus datos móviles e inténtalo de nuevo.";
 "Try again" = "Reintentar";
+/* The Mac app (Mac/). */
+"Back" = "Atrás";
+"Reload" = "Volver a cargar";
+"InternationalCall Help" = "Ayuda de InternationalCall";
+"Calls need the internet. Check your connection and try again." = "Las llamadas necesitan internet. Revisa tu conexión e inténtalo de nuevo.";
+"End the call?" = "¿Terminar la llamada?";
+"A call is in progress. Quitting ends it." = "Hay una llamada en curso. Si cierras la aplicación, se termina.";
+"Keep talking" = "Seguir hablando";
+"End call and quit" = "Terminar y salir";
+"A call is in progress" = "Hay una llamada en curso";
+"Hang up first, then try again." = "Cuelga primero y vuelve a intentarlo.";
+"The selected text holds no phone number." = "El texto seleccionado no contiene ningún número de teléfono.";

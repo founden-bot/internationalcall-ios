@@ -1,0 +1,31 @@
+# Opens the Mac app on the runner, against the live site, in the sandbox it ships with (ci/test-mac.sh): the page, the
+# microphone, a phone link from another app, buying a pack in Apple's local test store, and the App Store screenshots.
+name: mac-test
+on:
+  push:
+    branches: [main]
+    paths: ["Mac/**", "InternationalCall/**", "ci/test-mac.sh", "ci/shots-mac.txt", "project.yml", ".github/workflows/mac-test.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+      - run: brew install xcodegen
+      - name: Test
+        run: ci/test-mac.sh 2>&1 | tee test.log
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/mac && tail -c 150000 test.log > out/mac/test-log.txt
+          find out/mac -type f -size 0 -delete
+          gh release create "mactest-${{ github.run_number }}" $(find out/mac -type f \( -name '*.png' -o -name '*.txt' \)) --title "Mac test ${{ github.run_number }}" --notes "${{ job.status }} at ${{ github.sha }}" --prerelease

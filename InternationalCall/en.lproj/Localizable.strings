@@ -4,3 +4,15 @@
 "No connection" = "No connection";
 "Calls need the internet. Check your Wi-Fi or mobile data and try again." = "Calls need the internet. Check your Wi-Fi or mobile data and try again.";
 "Try again" = "Try again";
+/* The Mac app (Mac/). */
+"Back" = "Back";
+"Reload" = "Reload";
+"InternationalCall Help" = "InternationalCall Help";
+"Calls need the internet. Check your connection and try again." = "Calls need the internet. Check your connection and try again.";
+"End the call?" = "End the call?";
+"A call is in progress. Quitting ends it." = "A call is in progress. Quitting ends it.";
+"Keep talking" = "Keep talking";
+"End call and quit" = "End call and quit";
+"A call is in progress" = "A call is in progress";
+"Hang up first, then try again." = "Hang up first, then try again.";
+"The selected text holds no phone number." = "The selected text holds no phone number.";

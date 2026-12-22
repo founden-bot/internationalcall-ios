@@ -1,5 +1,5 @@
-# Compiles InternationalCall for iPhone on every push and publishes the unsigned app (and its build log) as a
-# release of this repository. Signing and the App Store upload happen on the company's own Mac (README.md).
+# Compiles InternationalCall for iPhone and for Mac on every push and publishes the unsigned apps (and their build logs)
+# as releases of this repository (build-<n> and mac-<n>). Signing and the App Store upload happen on the company's own Mac (README.md).
 name: build
 on:
   push:
@@ -32,3 +32,25 @@ jobs:
           FILES="errors.txt build-log.txt"
           if [ -f out/InternationalCall.app.zip ]; then FILES="$FILES out/InternationalCall.app.zip"; fi
           gh release create "build-${{ github.run_number }}" $FILES --title "Build ${{ github.run_number }}" --notes "${{ job.status }} at ${{ github.sha }}" --prerelease
+  mac:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
+          sudo xcode-select -s "$X"
+          xcodebuild -version
+      - run: brew install xcodegen
+      - name: Build
+        run: ci/build-mac.sh "${{ github.run_number }}" 2>&1 | tee build.log
+      - name: Publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          grep -E "error:|warning: .*\.swift|BUILD FAILED|ARCHIVE (SUCCEEDED|FAILED)|built mac|x86_64 arm64" build.log | head -200 > errors.txt || true
+          tail -c 150000 build.log > build-log.txt || true
+          FILES="errors.txt build-log.txt"
+          if [ -f out/InternationalCallMac.app.zip ]; then FILES="$FILES out/InternationalCallMac.app.zip"; fi
+          gh release create "mac-${{ github.run_number }}" $FILES --title "Mac build ${{ github.run_number }}" --notes "${{ job.status }} at ${{ github.sha }}" --prerelease

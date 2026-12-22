@@ -80,10 +80,10 @@ final class StoreBridge {
     private var intendedProduct: String?
     static let purchaseIntent = Notification.Name("icPurchaseIntent")
 
-    /// Purchases started on the App Store (StoreKit's PurchaseIntent, iOS 16.4): the app opens the credit screen, which
+    /// Purchases started on the App Store (StoreKit's PurchaseIntent, iOS 16.4 and macOS 14.4): the app opens the credit screen, which
     /// reads the pack once (takeIntendedProduct), shows the local price and waits for an explicit purchase tap.
     func watchPurchaseIntents() async {
-        guard #available(iOS 16.4, *) else { return }
+        guard #available(iOS 16.4, macOS 14.4, *) else { return }
         for await intent in PurchaseIntent.intents {
             intendedProduct = intent.product.id
             NotificationCenter.default.post(name: StoreBridge.purchaseIntent, object: nil)

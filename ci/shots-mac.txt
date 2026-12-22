@@ -1,0 +1,3 @@
+home|call|/
+number|call|/?n=442079460958
+prices|prices|/pricing
