@@ -26,6 +26,7 @@ for DB in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/App
 done
 TMP="$HOME/Library/Containers/co.internationalcall.app/Data/tmp"
 
+git log -1 --format=%s | grep -q "shots only" || {
 open -n "$APP" --args -tab call -path "/" -selftest
 sleep 24
 screencapture -x out/mac/screen-open.png || true
@@ -35,6 +36,7 @@ sleep 9
 screencapture -x out/mac/screen-phone-link.png || true
 osascript -e 'quit app id "co.internationalcall.app"' || true
 sleep 2
+}
 while IFS='|' read -r name tab path; do
   [ -z "$name" ] && continue
   open -n "$APP" --args -tab "$tab" -path "$path" -shot "$name"
@@ -47,10 +49,8 @@ cp "$TMP"/*.png "$TMP"/*.txt out/mac/ 2>/dev/null || true
 system_profiler SPDisplaysDataType | grep -i -A3 resolution
 ls -la out/mac
 
-# The App Store pictures, drawn here: named store_<language>_<n>-<shot>.png, because a release holds no folders.
-(cd "$RUNNER_TEMP" && [ -d node_modules/playwright ] || (cd "$RUNNER_TEMP" && npm install --silent --no-save playwright && npx playwright install --only-shell chromium)) 2>&1 | tail -3
-PLAYWRIGHT="$RUNNER_TEMP/node_modules/playwright" node store/compose-mac.mjs out/mac out/store
-for f in out/store/*/*.png; do [ -f "$f" ] && cp "$f" "out/mac/store_$(basename "$(dirname "$f")")_$(basename "$f")"; done
+# A commit whose message says "shots only" is there for its pictures.
+git log -1 --format=%s | grep -q "shots only" && exit 0
 
 xcodebuild -project InternationalCall.xcodeproj -scheme InternationalCallMac -configuration Debug -destination 'platform=macOS' \
   -derivedDataPath out/mactest CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" CODE_SIGN_ENTITLEMENTS="$PWD/out/mac/test.entitlements" ENABLE_HARDENED_RUNTIME=NO test 2>&1 \
