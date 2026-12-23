@@ -28,6 +28,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from listing import SITE, asc  # noqa: E402
+from search_words import TRANSLATES, WORDS, with_translation  # noqa: E402
 
 APP_STORE_LOCALES = (
     "ar-SA", "bn-BD", "ca", "zh-Hans", "zh-Hant", "hr", "cs", "da", "nl-NL", "en-AU", "en-CA", "en-GB", "en-US",
@@ -804,375 +805,191 @@ InternationalCall không thể gọi các số khẩn cấp (113, 114, 115, 112,
 
 LOCALES = {
     "ar-SA": {
-        "name": "InternationalCall: اتصال دولي",
-        "subtitle": "اتصل بأهلك وبنكك وأرقام 1-800",
-        "keywords": "مكالمات,الخارج,رخيص,هاتف أرضي,جوال,بنك,سفارة,قنصلية,مجاني,أمريكا,السعودية,مصر,العائلة,voip",
         "promo": "اتصل بالبنوك والجهات الحكومية وأرقام 1-800 والهاتف الأرضي لعائلتك من أي بلد. ترى سعر الدقيقة قبل أن يرن، والمكالمة التي لا يُرد عليها لا تكلف شيئًا.",
         "description": AR_SA_DESCRIPTION,
-        "whats_new": "- اشترِ رصيد المكالمات مباشرة من صفحة InternationalCall في App Store.\n- رقم الهاتف الذي تلمسه داخل التطبيق يُفتح الآن في لوحة الاتصال الخاصة بالتطبيق مع سعر الدقيقة، بدلًا من لوحة اتصال هاتفك.",
     },
     "bn-BD": {
-        "name": "InternationalCall: দেশে কল",
-        "subtitle": "ব্যাংক, সরকারি অফিস ও US 1-800",
-        "keywords": "বিদেশ,প্রবাসী,আন্তর্জাতিক,সস্তা,ল্যান্ডফোন,মোবাইল,বাংলাদেশ,দূতাবাস,পরিবার,টোল ফ্রি,আমেরিকা,voip",
         "promo": "যেকোনো দেশ থেকে ব্যাংক, সরকারি অফিস, আমেরিকার 1-800 নম্বর ও পরিবারের ল্যান্ডফোনে কল করুন। রিং হওয়ার আগেই প্রতি মিনিটের রেট দেখুন।",
         "description": BN_BD_DESCRIPTION,
-        "whats_new": "- এখন App Store-এ InternationalCall-এর পেজ থেকেই কলিং ক্রেডিট কিনুন।\n- অ্যাপে ট্যাপ করা ফোন নম্বর এখন ফোনের ডায়ালারের বদলে অ্যাপের নিজস্ব ডায়ালারে প্রতি মিনিটের রেটসহ খোলে।",
     },
     "ca": {
-        "name": "InternationalCall: Trucades",
-        "subtitle": "Truca a casa, bancs i 1-800",
-        "keywords": "trucar,estranger,trucada internacional,fix,mòbil,barat,eua,hisenda,consolat,família,voip,expatriat",
         "promo": "Truca a bancs, oficines de l'administració, números 1-800 i al fix de la família des de qualsevol país. Veus el preu per minut abans que soni.",
         "description": CA_DESCRIPTION,
-        "whats_new": "- Compra saldo per trucar directament des de la pàgina d'InternationalCall a l'App Store.\n- Un número de telèfon que toques a l'app ara s'obre al marcador de l'app, amb el seu preu per minut, en lloc del marcador del telèfon.",
     },
     "zh-Hans": {
-        "name": "InternationalCall: 国际电话",
-        "subtitle": "海外打银行、座机和美国1-800",
-        "keywords": "网络电话,长途电话,留学生,手机,便宜,免费电话,加拿大,新加坡,马来西亚,大使馆,领事馆,税务局,养老金,家人,华人,打电话,银行客服,海外电话,护照,报税,学生贷款,voip",
         "promo": "在任何国家都能拨打银行、政府部门、美国 1-800 免费电话和家人的座机。响铃前就能看到每分钟价格，无人接听不收费。",
         "description": ZH_HANS_DESCRIPTION,
-        "whats_new": "- 现在可以直接在 App Store 的 InternationalCall 页面购买通话余额。\n- 在应用内点按的电话号码现在会在应用自己的拨号盘中打开并显示每分钟价格，而不是在手机的拨号盘中打开。",
     },
     "zh-Hant": {
-        "name": "InternationalCall: 國際電話",
-        "subtitle": "在國外打電話回家、銀行、1-800",
-        "keywords": "長途電話,網路電話,市話,固網,手機,便宜,台灣,香港,美國,加拿大,免付費,免費電話,留學,駐外館處,領事館,報稅,家人,銀行客服,海外電話,護照,學貸,voip",
         "promo": "從任何國家撥打銀行、政府機關、美國 1-800 免付費電話和家裡的市話。響鈴前就能看到每分鐘價格，沒人接聽不收費。",
         "description": ZH_HANT_DESCRIPTION,
-        "whats_new": "- 現在可以直接在 App Store 的 InternationalCall 頁面購買通話餘額。\n- 在 App 內點一下的電話號碼，現在會在 App 自己的撥號鍵盤中開啟並顯示每分鐘價格，而不是在手機的撥號鍵盤中開啟。",
     },
     "hr": {
-        "name": "InternationalCall: Pozivi",
-        "subtitle": "Nazovite kući, banku i 1-800",
-        "keywords": "inozemstvo,međunarodni poziv,jeftino,fiksni,mobitel,konzulat,obitelj,besplatni,sad,voip,hrvatska",
         "promo": "Nazovite banke, urede, brojeve 1-800 i fiksni telefon obitelji iz bilo koje zemlje. Cijenu po minuti vidite prije nego što zazvoni.",
         "description": HR_DESCRIPTION,
-        "whats_new": "- Kredit sada možete kupiti izravno na stranici InternationalCalla u App Storeu.\n- Telefonski broj koji dodirnete u aplikaciji sada se otvara u njezinu brojčaniku s cijenom po minuti, a ne u brojčaniku telefona.",
     },
     "cs": {
-        "name": "InternationalCall: Volání",
-        "subtitle": "Volejte domů, do banky i 1-800",
-        "keywords": "zahraničí,mezinárodní hovor,levně,pevná linka,mobil,finanční úřad,konzulát,rodina,bezplatné,usa,voip",
         "promo": "Volejte bankám, úřadům, na čísla 1-800 a rodině na pevnou linku z jakékoli země. Cenu za minutu uvidíte dřív, než začne zvonit.",
         "description": CS_DESCRIPTION,
-        "whats_new": "- Kredit si teď koupíte přímo na stránce InternationalCall v App Storu.\n- Telefonní číslo, na které v aplikaci klepnete, se teď otevře v jejím vlastním číselníku i s cenou za minutu, ne v číselníku telefonu.",
     },
     "da": {
-        "name": "InternationalCall: Opkald",
-        "subtitle": "Ring hjem, til banken og 1-800",
-        "keywords": "udlandet,international,billig,fastnet,mobil,skat,konsulat,familie,gratisnummer,usa,voip,taletid",
         "promo": "Ring til banker, myndigheder, 1-800-numre og familiens fastnet fra ethvert land. Du ser minutprisen, før det ringer.",
         "description": DA_DESCRIPTION,
-        "whats_new": "- Køb taletid direkte fra InternationalCalls side i App Store.\n- Et telefonnummer, du trykker på i appen, åbner nu i appens eget tastatur med minutprisen i stedet for i telefonens.",
     },
     "nl-NL": {
-        "name": "InternationalCall: Bellen",
-        "subtitle": "Bel naar huis, bank en 1-800",
-        "keywords": "buitenland,internationaal,telefoneren,goedkoop,vaste lijn,beltegoed,belasting,consulaat,familie,voip",
         "promo": "Bel banken, instanties, 1-800-nummers en de vaste lijn van je familie vanuit elk land. Je ziet de prijs per minuut voordat het overgaat.",
         "description": NL_NL_DESCRIPTION,
-        "whats_new": "- Koop beltegoed direct vanaf de pagina van InternationalCall in de App Store.\n- Een telefoonnummer waarop je in de app tikt, opent nu in de eigen kiezer van de app, met de prijs per minuut, in plaats van in de kiezer van je telefoon.",
     },
     "en-AU": {
-        "name": "InternationalCall: Call Home",
-        "subtitle": "Banks, the ATO and Centrelink",
-        "keywords": "overseas,abroad,international,cheap,landline,mobile,expat,medicare,super,tax,usa,toll free,voip",
         "promo": "Call Aussie banks, the ATO, Centrelink and your family's landline from any country. See each number's price before it rings; unanswered calls cost nothing.",
         "description": EN_AU_DESCRIPTION,
-        "whats_new": "- Buy calling credit straight from InternationalCall's page on the App Store.\n- A phone number you tap in the app now opens in the app's own dialler, with its price per minute, instead of your phone's dialler.",
     },
     "en-CA": {
-        "name": "InternationalCall: Call Canada",
-        "subtitle": "Banks, CRA, 1-800 from abroad",
-        "keywords": "overseas,international,cheap,landline,cellphone,service,pension,toll free,usa,snowbird,voip,expat",
         "promo": "Call Canadian 1-800 lines, your bank, the CRA and your family's landline from any country. See each number's price before it rings; unanswered calls cost nothing.",
         "description": EN_CA_DESCRIPTION,
-        "whats_new": "- Buy calling credit straight from InternationalCall's page on the App Store.\n- A phone number you tap in the app now opens in the app's own dialer, with its price per minute, instead of your phone's dialer.",
     },
     "en-GB": {
-        "name": "InternationalCall: Ring Home",
-        "subtitle": "Banks, HMRC, US 1-800 numbers",
-        "keywords": "abroad,overseas,international,cheap,mobile,expat,dwp,pension,freephone,landline,voip,dialler,tax",
         "promo": "Ring home for Christmas and New Year. Choose a contact and check the rate before you call. Your family answers on their usual phone, with no app to install.",
         "description": EN_GB_DESCRIPTION,
-        "whats_new": "- Buy calling credit straight from InternationalCall's page on the App Store.\n- A phone number you tap in the app now opens in the app's own dialler, with its price per minute, instead of your phone's dialler.",
     },
     "fi": {
-        "name": "InternationalCall: Puhelut",
-        "subtitle": "Soita kotiin, pankkiin, 1-800",
-        "keywords": "ulkomailta,ulkomaanpuhelu,halpa,lankapuhelin,suomeen,verotoimisto,kela,konsulaatti,maksuton,usa,voip",
         "promo": "Soita pankkeihin, virastoihin, 1-800-numeroihin ja perheen lankapuhelimeen mistä maasta tahansa. Näet minuuttihinnan ennen kuin puhelin soi.",
         "description": FI_DESCRIPTION,
-        "whats_new": "- Osta puheaikaa suoraan InternationalCallin App Store -sivulta.\n- Sovelluksessa napautettu puhelinnumero avautuu nyt sovelluksen omaan numeronvalitsimeen minuuttihinnan kanssa, ei puhelimesi numeronvalitsimeen.",
     },
     "fr-CA": {
-        "name": "InternationalCall: Appels",
-        "subtitle": "Appelez banques, ARC et 1-800",
-        "keywords": "étranger,appel international,pas cher,fixe,cellulaire,revenu québec,sans frais,canada,caisse,voip",
         "promo": "Appelez votre banque, l'ARC, les numéros sans frais 1-800 et le fixe de votre famille de n'importe quel pays. Le prix à la minute s'affiche avant que ça sonne.",
         "description": FR_CA_DESCRIPTION,
-        "whats_new": "- Achetez du crédit directement à partir de la page d'InternationalCall dans l'App Store.\n- Un numéro de téléphone touché dans l'app s'ouvre maintenant dans le clavier de l'app, avec son prix à la minute, plutôt que dans celui de votre téléphone.",
     },
     "de-DE": {
-        "name": "InternationalCall: Anrufe",
-        "subtitle": "Nach Hause, zur Bank, 1-800",
-        "keywords": "ausland,telefonieren,auslandsgespräch,günstig,festnetz,finanzamt,konsulat,gebührenfrei,usa,voip",
         "promo": "Zu Weihnachten und Silvester zu Hause anrufen. Kontakt wählen, Tarif prüfen und Familie auf dem Festnetz oder Handy erreichen. Sie braucht keine App.",
         "description": DE_DE_DESCRIPTION,
-        "whats_new": "- Kaufen Sie Guthaben direkt auf der Seite von InternationalCall im App Store.\n- Eine Telefonnummer, die Sie in der App antippen, öffnet sich jetzt im eigenen Wählfeld der App mit ihrem Minutenpreis statt im Wählfeld Ihres Telefons.",
     },
     "el": {
-        "name": "InternationalCall: Κλήσεις",
-        "subtitle": "Πάρτε σπίτι, τράπεζα και 1-800",
-        "keywords": "εξωτερικό,διεθνείς,τηλέφωνο,φθηνά,σταθερό,κινητό,εφορία,προξενείο,οικογένεια,δωρεάν,ηπα,voip,ελλάδα",
         "promo": "Καλέστε τράπεζες, δημόσιες υπηρεσίες, αριθμούς 1-800 και το σταθερό της οικογένειας από κάθε χώρα. Βλέπετε την τιμή ανά λεπτό πριν χτυπήσει.",
         "description": EL_DESCRIPTION,
-        "whats_new": "- Αγοράστε υπόλοιπο απευθείας από τη σελίδα του InternationalCall στο App Store.\n- Ένας αριθμός τηλεφώνου που πατάτε μέσα στην εφαρμογή ανοίγει τώρα στο πληκτρολόγιο της εφαρμογής με την τιμή ανά λεπτό, αντί για το πληκτρολόγιο του τηλεφώνου.",
     },
     "gu-IN": {
-        "name": "InternationalCall: વિદેશ કૉલ",
-        "subtitle": "ભારતની બેંક, ઘર અને US 1-800",
-        "keywords": "ગુજરાત,ભારત,સસ્તું,લેન્ડલાઇન,મોબાઇલ,પરિવાર,દૂતાવાસ,પાસપોર્ટ,ટોલ ફ્રી,અમેરિકા,આવકવેરા,nri,isd,voip",
         "promo": "કોઈ પણ દેશથી બેંક, સરકારી કચેરી, અમેરિકાના 1-800 નંબર અને પરિવારના લેન્ડલાઇન પર કૉલ કરો. રિંગ વાગે તે પહેલાં પ્રતિ મિનિટ દર જુઓ.",
         "description": GU_IN_DESCRIPTION,
-        "whats_new": "- હવે App Store પર InternationalCallના પેજ પરથી જ કૉલિંગ ક્રેડિટ ખરીદો.\n- ઍપમાં ટૅપ કરેલો ફોન નંબર હવે ફોનના ડાયલરને બદલે ઍપના પોતાના ડાયલરમાં પ્રતિ મિનિટ દર સાથે ખૂલે છે.",
     },
     "he": {
-        "name": 'InternationalCall: שיחות לחו"ל',
-        "subtitle": 'מחו"ל לארץ: בנק, ביטוח לאומי',
-        "keywords": 'חיוג,ישראל,בינלאומי,זול,קווי,נייד,מס הכנסה,קופת חולים,שגרירות,משפחה,חינם,ארה"ב,פנסיה,voip',
         "promo": "מתקשרים לבנקים, למשרדי ממשלה, למספרי 1-800 ולטלפון הקווי של המשפחה מכל מדינה. רואים את המחיר לדקה לפני שמצלצל.",
         "description": HE_DESCRIPTION,
-        "whats_new": "- קונים קרדיט לשיחות ישירות מהעמוד של InternationalCall ב-App Store.\n- מספר טלפון שנוגעים בו באפליקציה נפתח עכשיו בחייגן של האפליקציה, עם המחיר לדקה, במקום בחייגן של הטלפון.",
     },
     "hi": {
-        "name": "InternationalCall: विदेश कॉल",
-        "subtitle": "भारत के बैंक, घर और US 1-800",
-        "keywords": "अंतरराष्ट्रीय,सस्ता,लैंडलाइन,मोबाइल,आयकर,पीएफ,दूतावास,परिवार,टोल फ्री,अमेरिका,isd,india call,voip",
         "promo": "किसी भी देश से बैंक, सरकारी दफ़्तर, अमेरिका के 1-800 नंबर और परिवार के लैंडलाइन पर कॉल करें। घंटी बजने से पहले प्रति मिनट रेट दिखता है।",
         "description": HI_DESCRIPTION,
-        "whats_new": "- अब App Store पर InternationalCall के पेज से ही कॉलिंग क्रेडिट खरीदें।\n- ऐप में टैप किया गया फ़ोन नंबर अब फ़ोन के डायलर की जगह ऐप के अपने डायलर में प्रति मिनट रेट के साथ खुलता है।",
     },
     "hu": {
-        "name": "InternationalCall: Hívások",
-        "subtitle": "Hazatelefonálás, bank, 1-800",
-        "keywords": "külföldről,nemzetközi hívás,olcsó,vezetékes,mobil,adóhivatal,konzulátus,család,ingyenes,usa,voip",
         "promo": "Hívj bankokat, hivatalokat, 1-800-as számokat és a családod vezetékes telefonját bármely országból. A percdíjat még kicsengés előtt látod.",
         "description": HU_DESCRIPTION,
-        "whats_new": "- Egyenleget most közvetlenül az InternationalCall App Store-oldaláról is vehetsz.\n- Az alkalmazásban megérintett telefonszám most az alkalmazás saját tárcsázójában nyílik meg a percdíjjal, nem a telefonod tárcsázójában.",
     },
     "id": {
-        "name": "InternationalCall: Telepon",
-        "subtitle": "Hubungi rumah, bank dan 1-800",
-        "keywords": "luar negeri,murah,ponsel,indonesia,pmi,bpjs,kedutaan,konsulat,keluarga,bebas pulsa,amerika,voip",
         "promo": "Telepon bank, kantor pemerintah, nomor 1-800, dan telepon rumah keluarga dari negara mana pun. Tarif per menit tampil sebelum berdering; tidak dijawab, tidak bayar.",
         "description": ID_DESCRIPTION,
-        "whats_new": "- Beli saldo telepon langsung dari halaman InternationalCall di App Store.\n- Nomor telepon yang Anda ketuk di aplikasi kini terbuka di papan panggil aplikasi sendiri, lengkap dengan tarif per menit, bukan di papan panggil ponsel.",
     },
     "it": {
-        "name": "InternationalCall: Chiamate",
-        "subtitle": "Chiama casa, banca e 1-800",
-        "keywords": "estero,chiamare,internazionale,fisso,cellulare,economico,inps,consolato,famiglia,numero verde,usa",
         "promo": "Chiama banche, uffici pubblici, numeri verdi 1-800 e il fisso della tua famiglia da qualsiasi paese. Vedi il prezzo al minuto prima che squilli.",
         "description": IT_DESCRIPTION,
-        "whats_new": "- Compra credito direttamente dalla pagina di InternationalCall sull'App Store.\n- Un numero di telefono che tocchi nell'app ora si apre nel tastierino dell'app, con il suo prezzo al minuto, invece che in quello del telefono.",
     },
     "ja": {
-        "name": "InternationalCall: 国際電話・海外通話",
-        "subtitle": "海外から日本へ：銀行・役所・米国1-800",
-        "keywords": "固定電話,携帯,格安,フリーダイヤル,アメリカ,留学,駐在,ワーホリ,大使館,領事館,税務署,年金,実家,家族,ネット電話,ip電話,パスポート,奨学金,通話アプリ,電話代,voip",
         "promo": "銀行、役所、アメリカの1-800番号、実家の固定電話に、どの国からでも電話できます。1分あたりの料金は呼び出し前に表示。出なかった通話は無料です。",
         "description": JA_DESCRIPTION,
-        "whats_new": "- App StoreのInternationalCallのページから、通話クレジットを直接購入できるようになりました。\n- アプリ内でタップした電話番号が、iPhoneの電話アプリではなく、1分あたりの料金とともにアプリ自身のダイヤル画面で開くようになりました。",
     },
     "kn-IN": {
-        "name": "InternationalCall: ವಿದೇಶಿ ಕರೆ",
-        "subtitle": "ಬ್ಯಾಂಕ್, ಕಚೇರಿ, US 1-800",
-        "keywords": "ವಿದೇಶ,ಊರಿಗೆ,ಭಾರತ,ಕರ್ನಾಟಕ,ಲ್ಯಾಂಡ್‌ಲೈನ್,ಮೊಬೈಲ್,ಕುಟುಂಬ,ರಾಯಭಾರ,ಪಾಸ್‌ಪೋರ್ಟ್,ಟೋಲ್ ಫ್ರೀ,ಅಮೆರಿಕ,isd,voip",
         "promo": "ಯಾವುದೇ ದೇಶದಿಂದ ಬ್ಯಾಂಕ್‌ಗಳು, ಸರ್ಕಾರಿ ಕಚೇರಿಗಳು, ಅಮೆರಿಕದ 1-800 ನಂಬರ್‌ಗಳು ಮತ್ತು ಕುಟುಂಬದ ಲ್ಯಾಂಡ್‌ಲೈನ್‌ಗೆ ಕರೆ ಮಾಡಿ. ರಿಂಗ್ ಆಗುವ ಮೊದಲೇ ನಿಮಿಷದ ದರ ನೋಡಿ.",
         "description": KN_IN_DESCRIPTION,
-        "whats_new": "- ಈಗ App Store ನಲ್ಲಿರುವ InternationalCall ಪುಟದಿಂದಲೇ ಕರೆ ಕ್ರೆಡಿಟ್ ಖರೀದಿಸಿ.\n- ಆ್ಯಪ್‌ನಲ್ಲಿ ನೀವು ಟ್ಯಾಪ್ ಮಾಡುವ ಫೋನ್ ನಂಬರ್ ಈಗ ಫೋನ್‌ನ ಡಯಲರ್ ಬದಲು ಆ್ಯಪ್‌ನ ಸ್ವಂತ ಡಯಲರ್‌ನಲ್ಲಿ ನಿಮಿಷದ ದರದೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ.",
     },
     "ko": {
-        "name": "InternationalCall: 국제전화",
-        "subtitle": "해외에서 한국 은행·관공서·미국 1-800",
-        "keywords": "국제통화,해외전화,인터넷전화,집전화,휴대폰,저렴한,통화료,수신자부담,유학,교민,대사관,영사관,세무서,국민연금,가족,해외로밍,은행전화,여권,학자금,voip",
         "promo": "어느 나라에서든 은행, 관공서, 미국 1-800 번호, 가족의 집 전화로 전화하세요. 분당 요금은 벨이 울리기 전에 보이고, 받지 않은 전화는 무료입니다.",
         "description": KO_DESCRIPTION,
-        "whats_new": "- App Store의 InternationalCall 페이지에서 바로 통화 크레딧을 구입할 수 있습니다.\n- 앱에서 탭한 전화번호가 이제 휴대폰의 다이얼 대신 앱 자체 다이얼에서 분당 요금과 함께 열립니다.",
     },
     "ms": {
-        "name": "InternationalCall: Panggilan",
-        "subtitle": "Telefon rumah, bank, 1-800 AS",
-        "keywords": "luar negara,murah,talian tetap,bimbit,malaysia,lhdn,kwsp,kedutaan,keluarga,percuma,amerika,voip",
         "promo": "Hubungi bank, pejabat kerajaan, nombor 1-800 AS dan talian tetap keluarga dari mana-mana negara. Harga seminit dipaparkan sebelum berdering; tidak dijawab, tiada caj.",
         "description": MS_DESCRIPTION,
-        "whats_new": "- Beli kredit panggilan terus dari halaman InternationalCall di App Store.\n- Nombor telefon yang anda ketik dalam aplikasi kini dibuka dalam pendail aplikasi itu sendiri bersama harga seminit, bukan dalam pendail telefon anda.",
     },
     "ml-IN": {
-        "name": "InternationalCall: വിദേശ കോൾ",
-        "subtitle": "ബാങ്ക്, ഓഫീസ്, US 1-800",
-        "keywords": "നാട്ടിലേക്ക്,പ്രവാസി,ഗൾഫ്,കേരളം,ഇന്ത്യ,ലാൻഡ്‌ലൈൻ,മൊബൈൽ,കുടുംബം,എംബസി,പാസ്‌പോർട്ട്,ടോൾ ഫ്രീ,isd,voip",
         "promo": "ഏത് രാജ്യത്തുനിന്നും ബാങ്കുകൾ, സർക്കാർ ഓഫീസുകൾ, അമേരിക്കയിലെ 1-800 നമ്പറുകൾ, വീട്ടിലെ ലാൻഡ്‌ലൈൻ എന്നിവയിലേക്ക് വിളിക്കാം. റിംഗിന് മുമ്പേ മിനിറ്റ് നിരക്ക് കാണാം.",
         "description": ML_IN_DESCRIPTION,
-        "whats_new": "- ഇനി App Store-ലെ InternationalCall പേജിൽ നിന്ന് തന്നെ കോളിംഗ് ക്രെഡിറ്റ് വാങ്ങാം.\n- ആപ്പിൽ നിങ്ങൾ ടാപ്പ് ചെയ്യുന്ന ഫോൺ നമ്പർ ഇനി ഫോണിന്റെ ഡയലറിന് പകരം ആപ്പിന്റെ സ്വന്തം ഡയലറിൽ മിനിറ്റ് നിരക്കോടെ തുറക്കും.",
     },
     "mr-IN": {
-        "name": "InternationalCall: परदेशी कॉल",
-        "subtitle": "भारतातील बँक, घर आणि US 1-800",
-        "keywords": "परदेश,महाराष्ट्र,भारत,स्वस्त,लँडलाइन,मोबाइल,कुटुंब,दूतावास,पासपोर्ट,टोल फ्री,अमेरिका,आयकर,isd,voip",
         "promo": "कोणत्याही देशातून बँका, सरकारी कार्यालये, अमेरिकेचे 1-800 नंबर आणि कुटुंबाच्या लँडलाइनवर कॉल करा. रिंग वाजण्याआधी प्रति मिनिट दर पाहा.",
         "description": MR_IN_DESCRIPTION,
-        "whats_new": "- आता App Store वरील InternationalCall च्या पेजवरूनच कॉलिंग क्रेडिट खरेदी करा.\n- ॲपमध्ये टॅप केलेला फोन नंबर आता फोनच्या डायलरऐवजी ॲपच्या स्वतःच्या डायलरमध्ये प्रति मिनिट दरासह उघडतो.",
     },
     "no": {
-        "name": "InternationalCall: Samtaler",
-        "subtitle": "Ring hjem, til banken og 1-800",
-        "keywords": "utlandet,utenlands,billig,fasttelefon,mobil,skatteetaten,nav,konsulat,familie,gratisnummer,usa,voip",
         "promo": "Ring banker, offentlige kontorer, 1-800-numre og familiens fasttelefon fra hvilket som helst land. Du ser minuttprisen før det ringer.",
         "description": NO_DESCRIPTION,
-        "whats_new": "- Kjøp ringekreditt rett fra InternationalCalls side i App Store.\n- Et telefonnummer du trykker på i appen, åpnes nå i appens eget tastatur med minuttprisen, i stedet for i telefonens.",
     },
     "or-IN": {
-        "name": "InternationalCall: ବିଦେଶ କଲ୍",
-        "subtitle": "ବ୍ୟାଙ୍କ, ଅଫିସ୍, US 1-800",
-        "keywords": "ଘରକୁ,ଓଡ଼ିଶା,ଭାରତ,ଶସ୍ତା,ଲ୍ୟାଣ୍ଡଲାଇନ୍,ମୋବାଇଲ୍,ପରିବାର,ଦୂତାବାସ,ପାସପୋର୍ଟ,ଟୋଲ୍ ଫ୍ରି,ଆମେରିକା,isd,voip",
         "promo": "ଯେକୌଣସି ଦେଶରୁ ବ୍ୟାଙ୍କ, ସରକାରୀ ଅଫିସ୍, ଆମେରିକାର 1-800 ନମ୍ବର ଓ ପରିବାରର ଲ୍ୟାଣ୍ଡଲାଇନ୍‌କୁ କଲ୍ କରନ୍ତୁ। ରିଙ୍ଗ ହେବା ପୂର୍ବରୁ ମିନିଟ୍ ପିଛା ଦର ଦେଖନ୍ତୁ।",
         "description": OR_IN_DESCRIPTION,
-        "whats_new": "- ଏବେ App Storeରେ InternationalCallର ପୃଷ୍ଠାରୁ ହିଁ କଲିଂ କ୍ରେଡିଟ୍ କିଣନ୍ତୁ।\n- ଆପରେ ଟାପ୍ କରାଯାଇଥିବା ଫୋନ୍ ନମ୍ବର ଏବେ ଫୋନର ଡାଏଲର ବଦଳରେ ଆପର ନିଜସ୍ୱ ଡାଏଲରରେ ମିନିଟ୍ ପିଛା ଦର ସହିତ ଖୋଲେ।",
     },
     "pl": {
-        "name": "InternationalCall: Połączenia",
-        "subtitle": "Dzwoń do domu, banku i 1-800",
-        "keywords": "zagranica,rozmowy międzynarodowe,stacjonarny,komórka,urząd skarbowy,zus,konsulat,rodzina,usa,voip",
         "promo": "Dzwoń do banków, urzędów, na numery 1-800 i na telefon stacjonarny rodziny z każdego kraju. Cenę za minutę widzisz, zanim zadzwoni.",
         "description": PL_DESCRIPTION,
-        "whats_new": "- Środki na rozmowy kupisz teraz prosto ze strony InternationalCall w App Store.\n- Numer telefonu dotknięty w aplikacji otwiera się teraz w jej własnej klawiaturze z ceną za minutę, a nie w klawiaturze telefonu.",
     },
     "pt-PT": {
-        "name": "InternationalCall: Chamadas",
-        "subtitle": "Ligue para casa, banco e 1-800",
-        "keywords": "ligar,estrangeiro,internacional,fixo,telemóvel,barato,finanças,consulado,família,emigrante,eua",
         "promo": "Ligue para bancos, serviços públicos, números 1-800 e para o fixo da sua família de qualquer país. Veja o preço por minuto antes de tocar.",
         "description": PT_PT_DESCRIPTION,
-        "whats_new": "- Compre saldo diretamente na página do InternationalCall na App Store.\n- Um número de telefone em que toque na aplicação abre agora no marcador da própria aplicação, com o preço por minuto, em vez do marcador do telefone.",
     },
     "pa-IN": {
-        "name": "InternationalCall: ਵਿਦੇਸ਼ ਕਾਲ",
-        "subtitle": "ਇੰਡੀਆ ਦੇ ਬੈਂਕ, ਘਰ ਅਤੇ US 1-800",
-        "keywords": "ਪੰਜਾਬ,ਭਾਰਤ,ਸਸਤੀ,ਲੈਂਡਲਾਈਨ,ਮੋਬਾਈਲ,ਪਰਿਵਾਰ,ਦੂਤਾਵਾਸ,ਪਾਸਪੋਰਟ,ਟੋਲ ਫ੍ਰੀ,ਅਮਰੀਕਾ,ਕੈਨੇਡਾ,punjab call,isd,voip",
         "promo": "ਕਿਸੇ ਵੀ ਦੇਸ਼ ਤੋਂ ਬੈਂਕਾਂ, ਸਰਕਾਰੀ ਦਫ਼ਤਰਾਂ, ਅਮਰੀਕਾ ਦੇ 1-800 ਨੰਬਰਾਂ ਅਤੇ ਪਰਿਵਾਰ ਦੇ ਲੈਂਡਲਾਈਨ 'ਤੇ ਕਾਲ ਕਰੋ। ਘੰਟੀ ਵੱਜਣ ਤੋਂ ਪਹਿਲਾਂ ਪ੍ਰਤੀ ਮਿੰਟ ਰੇਟ ਵੇਖੋ।",
         "description": PA_IN_DESCRIPTION,
-        "whats_new": "- ਹੁਣ App Store 'ਤੇ InternationalCall ਦੇ ਪੰਨੇ ਤੋਂ ਹੀ ਕਾਲਿੰਗ ਕ੍ਰੈਡਿਟ ਖ਼ਰੀਦੋ।\n- ਐਪ ਵਿੱਚ ਟੈਪ ਕੀਤਾ ਫ਼ੋਨ ਨੰਬਰ ਹੁਣ ਫ਼ੋਨ ਦੇ ਡਾਇਲਰ ਦੀ ਥਾਂ ਐਪ ਦੇ ਆਪਣੇ ਡਾਇਲਰ ਵਿੱਚ ਪ੍ਰਤੀ ਮਿੰਟ ਰੇਟ ਨਾਲ ਖੁੱਲ੍ਹਦਾ ਹੈ।",
     },
     "ro": {
-        "name": "InternationalCall: Apeluri",
-        "subtitle": "Sună acasă, la bancă și 1-800",
-        "keywords": "străinătate,apel internațional,ieftin,fix,mobil,anaf,consulat,familie,gratuit,sua,voip,moldova",
         "promo": "Sună la bănci, instituții publice, numere 1-800 și la telefonul fix al familiei din orice țară. Vezi prețul pe minut înainte să sune.",
         "description": RO_DESCRIPTION,
-        "whats_new": "- Cumperi credit direct de pe pagina InternationalCall din App Store.\n- Un număr de telefon pe care îl atingi în aplicație se deschide acum în tastatura aplicației, cu prețul pe minut, nu în cea a telefonului.",
     },
     "ru": {
-        "name": "InternationalCall: Звонки",
-        "subtitle": "Звоните домой, в банк и 1-800",
-        "keywords": "за границей,международные,стационарный,мобильный,налоговая,консульство,семья,бесплатный,сша,voip",
         "promo": "Звоните в банки, госучреждения, на номера 1-800 и на домашний телефон семьи из любой страны. Цену минуты видно до гудков.",
         "description": RU_DESCRIPTION,
-        "whats_new": "- Покупайте баланс прямо на странице InternationalCall в App Store.\n- Номер телефона, на который вы нажали в приложении, теперь открывается в его собственном наборе номера с ценой минуты, а не в наборе телефона.",
     },
     "sk": {
-        "name": "InternationalCall: Volania",
-        "subtitle": "Volajte domov, do banky, 1-800",
-        "keywords": "zahraničie,medzinárodný hovor,lacno,pevná linka,mobil,daňový úrad,konzulát,rodina,bezplatné,usa,voip",
         "promo": "Volajte bankám, úradom, na čísla 1-800 a rodine na pevnú linku z akejkoľvek krajiny. Cenu za minútu uvidíte skôr, ako začne zvoniť.",
         "description": SK_DESCRIPTION,
-        "whats_new": "- Kredit si teraz kúpite priamo na stránke InternationalCall v App Store.\n- Telefónne číslo, na ktoré v aplikácii ťuknete, sa teraz otvorí v jej vlastnom číselníku aj s cenou za minútu, nie v číselníku telefónu.",
     },
     "sl-SI": {
-        "name": "InternationalCall: Klici",
-        "subtitle": "Kličite domov, banko in 1-800",
-        "keywords": "tujina,mednarodni klic,poceni,stacionarni,mobilni,davčni urad,konzulat,družina,brezplačne,zda,voip",
         "promo": "Pokličite banke, urade, številke 1-800 in stacionarni telefon družine iz katere koli države. Ceno na minuto vidite, preden zazvoni.",
         "description": SL_SI_DESCRIPTION,
-        "whats_new": "- Dobroimetje zdaj kupite neposredno na strani InternationalCall v trgovini App Store.\n- Telefonska številka, ki se je dotaknete v aplikaciji, se zdaj odpre v njeni številčnici s ceno na minuto, ne v številčnici telefona.",
     },
     "sv": {
-        "name": "InternationalCall: Samtal",
-        "subtitle": "Ring hem, banker och 1-800",
-        "keywords": "utlandet,utomlands,billigt,fast telefon,mobil,skatteverket,konsulat,familj,avgiftsfritt,usa,voip",
         "promo": "Ring banker, myndigheter, 1-800-nummer och familjens fasta telefon från vilket land som helst. Du ser minutpriset innan det ringer.",
         "description": SV_DESCRIPTION,
-        "whats_new": "- Köp samtalskredit direkt från InternationalCalls sida i App Store.\n- Ett telefonnummer du trycker på i appen öppnas nu i appens egen knappsats med minutpriset, i stället för i telefonens.",
     },
     "ta-IN": {
-        "name": "InternationalCall: ஊருக்கு அழை",
-        "subtitle": "வங்கி, அரசு அலுவலகம், US 1-800",
-        "keywords": "வெளிநாடு,இந்தியா,தமிழ்நாடு,லேண்ட்லைன்,மொபைல்,தூதரகம்,பாஸ்போர்ட்,டோல் ஃப்ரீ,அமெரிக்கா,isd,voip",
         "promo": "எந்த நாட்டிலிருந்தும் வங்கிகள், அரசு அலுவலகங்கள், அமெரிக்காவின் 1-800 எண்கள், குடும்பத்தின் லேண்ட்லைனை அழையுங்கள். மணி அடிப்பதற்கு முன்பே நிமிடக் கட்டணம் தெரியும்.",
         "description": TA_IN_DESCRIPTION,
-        "whats_new": "- இப்போது App Store இல் உள்ள InternationalCall பக்கத்திலிருந்தே அழைப்புக் கிரெடிட்டை வாங்கலாம்.\n- ஆப்பில் நீங்கள் தட்டும் போன் எண் இனி போனின் டயலருக்குப் பதிலாக ஆப்பின் சொந்த டயலரில் நிமிடக் கட்டணத்துடன் திறக்கும்.",
     },
     "te-IN": {
-        "name": "InternationalCall: ఇంటికి కాల్",
-        "subtitle": "బ్యాంకులు, ఆఫీసులు, US 1-800",
-        "keywords": "విదేశం,ఇండియా,తెలుగు,చౌక,ల్యాండ్‌లైన్,మొబైల్,కుటుంబం,ఎంబసీ,పాస్‌పోర్ట్,టోల్ ఫ్రీ,అమెరికా,isd,voip",
         "promo": "ఏ దేశం నుంచైనా బ్యాంకులు, ప్రభుత్వ ఆఫీసులు, అమెరికా 1-800 నంబర్లు, కుటుంబం ల్యాండ్‌లైన్‌కు కాల్ చేయండి. రింగ్ అయ్యే ముందే నిమిషం ధర చూడండి.",
         "description": TE_IN_DESCRIPTION,
-        "whats_new": "- ఇప్పుడు App Store లోని InternationalCall పేజీ నుంచే కాలింగ్ క్రెడిట్ కొనండి.\n- యాప్‌లో మీరు ట్యాప్ చేసిన ఫోన్ నంబర్ ఇప్పుడు ఫోన్ డయలర్‌కు బదులుగా యాప్ సొంత డయలర్‌లో నిమిషం ధరతో తెరుచుకుంటుంది.",
     },
     "th": {
-        "name": "InternationalCall: โทรกลับไทย",
-        "subtitle": "ธนาคาร หน่วยงานรัฐ และ 1-800",
-        "keywords": "โทรต่างประเทศ,เบอร์บ้าน,มือถือ,อเมริกา,นักเรียนนอก,สถานทูต,ประกันสังคม,สรรพากร,ครอบครัว,โทรฟรี,voip",
         "promo": "โทรหาธนาคาร หน่วยงานราชการ เบอร์ 1-800 และเบอร์บ้านของครอบครัวได้จากทุกประเทศ เห็นราคาต่อนาทีก่อนปลายสายดัง สายที่ไม่มีคนรับไม่เสียเงิน",
         "description": TH_DESCRIPTION,
-        "whats_new": "- ซื้อเครดิตโทรได้โดยตรงจากหน้า InternationalCall ใน App Store\n- เบอร์โทรที่แตะในแอปจะเปิดในแป้นโทรของแอปเองพร้อมราคาต่อนาที แทนแป้นโทรของโทรศัพท์",
     },
     "tr": {
-        "name": "InternationalCall: Yurt Dışı",
-        "subtitle": "Eve, bankaya ve 1-800'e arama",
-        "keywords": "uluslararası,ucuz,sabit hat,cep telefonu,türkiye,vergi dairesi,sgk,konsolosluk,ücretsiz,abd,voip",
         "promo": "Bankaları, devlet dairelerini, 1-800 numaralarını ve ailenizin sabit hattını her ülkeden arayın. Dakika ücretini çalmadan önce görürsünüz.",
         "description": TR_DESCRIPTION,
-        "whats_new": "- Arama kredisini doğrudan InternationalCall'ın App Store sayfasından alın.\n- Uygulamada dokunduğunuz bir telefon numarası artık telefonunuzun tuş takımı yerine, dakika ücretiyle birlikte uygulamanın kendi tuş takımında açılır.",
     },
     "uk": {
-        "name": "InternationalCall: Дзвінки",
-        "subtitle": "Дзвоніть додому, в банк, 1-800",
-        "keywords": "україна,з-за кордону,міжнародні,стаціонарний,мобільний,податкова,консульство,безкоштовний,сша,voip",
         "promo": "Дзвоніть у банки, держустанови, на номери 1-800 і на домашній телефон родини з будь-якої країни. Ціну хвилини видно до гудків.",
         "description": UK_DESCRIPTION,
-        "whats_new": "- Поповнюйте баланс просто на сторінці InternationalCall в App Store.\n- Номер телефону, якого ви торкнулися в застосунку, тепер відкривається в його власному наборі номера з ціною хвилини, а не в наборі телефона.",
     },
     "ur-PK": {
-        "name": "InternationalCall: پاکستان کال",
-        "subtitle": "بینک، سرکاری دفاتر اور 1-800",
-        "keywords": "بیرون ملک,اوورسیز,انٹرنیشنل,سستی,لینڈ لائن,موبائل,نادرا,ایف بی آر,سفارت خانہ,گھر,ٹول فری,امریکہ,voip",
         "promo": "کسی بھی ملک سے بینک، سرکاری دفاتر، امریکی 1-800 نمبر اور گھر کے لینڈ لائن پر کال کریں۔ گھنٹی بجنے سے پہلے فی منٹ ریٹ دیکھیں۔",
         "description": UR_PK_DESCRIPTION,
-        "whats_new": "- اب App Store پر InternationalCall کے صفحے سے ہی کالنگ کریڈٹ خریدیں۔\n- ایپ میں ٹیپ کیا گیا فون نمبر اب فون کے ڈائلر کے بجائے ایپ کے اپنے ڈائلر میں فی منٹ ریٹ کے ساتھ کھلتا ہے۔",
     },
     "vi": {
-        "name": "InternationalCall: Gọi quốc tế",
-        "subtitle": "Về nhà, ngân hàng và số 1-800",
-        "keywords": "điện thoại,nước ngoài,giá rẻ,cố định,di động,việt nam,du học,đại sứ quán,mỹ,miễn phí,gia đình,voip",
         "promo": "Gọi ngân hàng, cơ quan nhà nước, số 1-800 và số cố định của gia đình từ bất kỳ nước nào. Thấy giá mỗi phút trước khi đổ chuông; không ai nghe máy thì không mất tiền.",
         "description": VI_DESCRIPTION,
-        "whats_new": "- Mua tiền gọi ngay trên trang InternationalCall trong App Store.\n- Số điện thoại bạn chạm vào trong ứng dụng giờ mở trong bàn phím gọi của chính ứng dụng, kèm giá mỗi phút, thay vì bàn phím gọi của điện thoại.",
     },
 }
 
-# What's New of version 1.0.1 in the five languages listing.py and locales.py write.
-WHATS_NEW_ELSEWHERE = {
-    "en-US": "- Buy calling credit straight from InternationalCall's page on the App Store.\n- A phone number you tap in the app now opens in the app's own dialer, with its price per minute, instead of your phone's dialer.",
-    "es-MX": "- Compra saldo directamente desde la página de InternationalCall en el App Store.\n- Un número de teléfono que tocas en la app ahora se abre en el marcador de la propia app, con su precio por minuto, en lugar del marcador de tu teléfono.",
-    "es-ES": "- Compra saldo directamente desde la página de InternationalCall en el App Store.\n- Un número de teléfono que tocas en la app ahora se abre en el marcador de la propia app, con su precio por minuto, en lugar del marcador de tu teléfono.",
-    "pt-BR": "- Compre crédito direto na página do InternationalCall na App Store.\n- Um número de telefone tocado no app agora abre no discador do próprio app, com o preço por minuto, em vez do discador do seu telefone.",
-    "fr-FR": "- Achetez du crédit directement depuis la page d'InternationalCall sur l'App Store.\n- Un numéro de téléphone touché dans l'app s'ouvre désormais dans le clavier de l'app, avec son prix à la minute, au lieu de celui de votre téléphone.",
-}
+# Names, subtitles, keywords and What's New have one source, search_words.py (why they read as they do is told there).
+for _code, _t in LOCALES.items():
+    _t.update(WORDS[_code], whats_new=TRANSLATES[_code], description=with_translation(_code, _t["description"]))
+WHATS_NEW_ELSEWHERE = {_code: _news for _code, _news in TRANSLATES.items() if _code not in LOCALES}
 
 # Apple's limits, in characters. Keywords: Apple's search guide says 100 characters; its App Store Connect reference
 # says 100 bytes, which published non-Latin keyword fields exceed, so characters are what the field enforces.
@@ -1202,8 +1019,8 @@ def problems(code: str, t: dict) -> list:
             out.append(f"{code} {field}: names another platform")
         if value != value.strip():
             out.append(f"{code} {field}: leading or trailing whitespace")
-    if "InternationalCall" not in t["name"]:
-        out.append(f"{code} name: lacks InternationalCall")
+    if "International Call" not in t["name"]:
+        out.append(f"{code} name: lacks International Call")
     if "internationalcall.co" not in t["description"].lower():
         out.append(f"{code} description: lacks the account sentence")
     if "112" not in t["description"] and "911" not in t["description"]:
@@ -1214,8 +1031,6 @@ def problems(code: str, t: dict) -> list:
     low = [term.strip().lower() for term in terms]
     if len(set(low)) != len(low):
         out.append(f"{code} keywords: a term repeats")
-    if "internationalcall" in t["keywords"].lower():
-        out.append(f"{code} keywords: repeat the app name")
     title = (t["name"] + " " + t["subtitle"]).lower()
     taken = {w for w in WORD_SPLIT.split(title) if len(w) > 1}
     for term in low:

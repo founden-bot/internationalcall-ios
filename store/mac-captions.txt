@@ -1,0 +1,12 @@
+en-US|number|Call any phone from your Mac|Type a number, see the price per minute, and ring a landline or mobile in 200+ countries.
+en-US|tollfree|US 1‑800 numbers, from anywhere|Toll-free lines most phones abroad cannot reach, at a price you see first.
+en-US|family|Call family on their usual phone|They need no app and no internet.
+en-US|hours|See if they are open before you call|Tax offices, banks and airlines, with their overseas numbers and hours in your own time.
+es-MX|es-mx|Llama a cualquier teléfono desde tu Mac|Escribe el número, ve el precio por minuto y marca a fijos y celulares de más de 200 países.
+es-MX|es-tollfree|Llama al 1‑800 de Estados Unidos|Números gratuitos que casi ningún teléfono alcanza desde fuera del país.
+es-MX|es-family|Llama a tu familia, a su teléfono de siempre|No necesitan internet ni ninguna aplicación.
+es-ES|es-es|Llama a cualquier teléfono desde tu Mac|Escribe el número, ve el precio por minuto y llama a fijos y móviles de más de 200 países.
+es-ES|es-tollfree|Llama al 1‑800 de Estados Unidos|Números gratuitos que casi ningún teléfono alcanza desde fuera del país.
+es-ES|es-family|Llama a tu familia, a su teléfono de siempre|No necesitan internet ni ninguna aplicación.
+pt-BR|pt-br|Ligue para qualquer telefone pelo Mac|Digite o número, veja o preço por minuto e ligue para fixos e celulares em mais de 200 países.
+pt-BR|pt-family|Ligue para a família, no telefone de sempre|Eles não precisam de internet nem de aplicativo.

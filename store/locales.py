@@ -12,6 +12,7 @@ import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from listing import SITE, asc  # noqa: E402
+from search_words import WORDS, with_translation  # noqa: E402
 
 ES_DESCRIPTION = """Llama a casa desde cualquier lugar del mundo: al fijo de tu familia, a tu banco, a una oficina de gobierno o a un número gratuito 800 de Estados Unidos, desde tu iPhone por wifi o datos móviles.
 
@@ -66,34 +67,25 @@ InternationalCall ne peut pas appeler les numéros d'urgence (112, 911). Gardez 
 
 LOCALES = {
     "es-MX": {
-        "name": "InternationalCall: Llamadas",
-        "subtitle": "Llama a casa, bancos y al 800",
-        "keywords": "llamar,extranjero,llamadas internacionales,banco,fijo,barato,eeuu,mexico,consulado,familia,voip",
         "promo": "Llama a casa en Navidad y Año Nuevo por wifi o con tu eSIM de viaje. Elige un contacto y revisa la tarifa. Tu familia contesta en su fijo o celular sin instalar nada.",
         "description": ES_DESCRIPTION,
     },
     "es-ES": {
-        "name": "InternationalCall: Llamadas",
-        "subtitle": "Llama a casa, bancos y al 800",
-        "keywords": "llamar,extranjero,llamadas internacionales,banco,fijo,barato,eeuu,españa,consulado,familia,voip",
         "promo": "Llama a casa en Navidad y Año Nuevo por wifi o con una eSIM. Elige un contacto y consulta la tarifa. Tu familia responde en su fijo o móvil sin instalar nada.",
         "description": ES_DESCRIPTION.replace("celulares", "móviles").replace("celular", "móvil"),
     },
     "pt-BR": {
-        "name": "InternationalCall: Ligações",
-        "subtitle": "Ligue para casa e para o banco",
-        "keywords": "ligar,exterior,ligação internacional,banco,0800,fixo,barato,eua,brasil,consulado,família,voip",
         "promo": "Ligue para casa no Natal e no Ano Novo pelo Wi-Fi ou com um eSIM. Escolha um contato e confira a tarifa. Sua família atende no fixo ou celular, sem instalar nada.",
         "description": PT_DESCRIPTION,
     },
     "fr-FR": {
-        "name": "InternationalCall: Appels",
-        "subtitle": "Appelez chez vous, la banque",
-        "keywords": "appeler,étranger,appel international,banque,numéro vert,fixe,pas cher,usa,expatrié,consulat,voip",
         "promo": "Pour Noël et le Nouvel An, appelez vos proches en Wi-Fi ou avec une eSIM. Vérifiez le tarif avant d’appeler. Ils répondent sur leur fixe ou mobile, sans appli.",
         "description": FR_DESCRIPTION,
     },
 }
+
+for _code, _t in LOCALES.items():  # names, subtitles and keywords have one source: search_words.py
+    _t.update(WORDS[_code], description=with_translation(_code, _t["description"]))
 
 
 def main(app_id: str) -> None:

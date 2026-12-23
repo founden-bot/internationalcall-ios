@@ -32,7 +32,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Your microphone carries your voice on the calls you place.</string>
+	<string>Your microphone carries your voice on the calls you place, and to the translation service on a call you choose to have translated.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

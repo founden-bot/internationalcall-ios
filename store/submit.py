@@ -16,17 +16,17 @@ from listing import asc  # noqa: E402
 DISPLAY = "APP_IPHONE_67"
 
 
-def upload_screenshots(version_id: str, folder: str, locale: str = "en-US") -> None:
+def upload_screenshots(version_id: str, folder: str, locale: str = "en-US", display: str = DISPLAY) -> None:
     loc = next(l for l in asc("GET", f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")["data"]
                if l["attributes"]["locale"] == locale)
     sets = asc("GET", f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]
-    shot_set = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == DISPLAY), None)
+    shot_set = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == display), None)
     if shot_set:
         for old in asc("GET", f"/v1/appScreenshotSets/{shot_set['id']}/appScreenshots")["data"]:
             asc("DELETE", f"/v1/appScreenshots/{old['id']}")
     else:
         shot_set = asc("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
-            "attributes": {"screenshotDisplayType": DISPLAY},
+            "attributes": {"screenshotDisplayType": display},
             "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"]}}}}})["data"]
     for name in sorted(f for f in os.listdir(folder) if f.endswith(".png")):
         data = open(os.path.join(folder, name), "rb").read()
