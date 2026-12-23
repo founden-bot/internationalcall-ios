@@ -3,6 +3,9 @@
 
   sign-and-upload.py <build-number>           # package only (writes the .ipa, prints its path)
   sign-and-upload.py <build-number> --upload  # ... and upload it to App Store Connect through the platform's build door
+  sign-and-upload.py <build-number> --as <version> <new-build-number> [--upload]
+                                              # the same compiled app under a new version, for a version that changes only
+                                              # its store page (a name, say): no compile, so no wait for GitHub's Macs
 
 GitHub's Mac runner compiles the app unsigned (ci/build.sh), so nothing secret is ever on GitHub. Here the app gets an
 ad-hoc signature that only carries its entitlements; the platform's App Store build door signs it for the App Store with
@@ -21,13 +24,18 @@ def run(*args, **kw):
     return subprocess.run(list(args), check=True, capture_output=True, text=True, **kw).stdout
 
 
-def package(build: str, work: str) -> str:
+def package(build: str, work: str, version: str = "", number: str = "") -> str:
     zip_path = os.path.join(work, "app.zip")
     urllib.request.urlretrieve(f"{RELEASES}/build-{build}/InternationalCall.app.zip", zip_path)
     payload = os.path.join(work, "Payload")
     os.makedirs(payload)
     run("ditto", "-x", "-k", zip_path, payload)
     app = os.path.join(payload, "InternationalCall.app")
+    if version:
+        info = os.path.join(app, "Info.plist")
+        run("plutil", "-replace", "CFBundleShortVersionString", "-string", version, info)
+        run("plutil", "-replace", "CFBundleVersion", "-string", number, info)
+        build = number
     run("codesign", "--force", "--sign", "-", "--entitlements",
         os.path.join(HERE, "InternationalCall", "InternationalCall.entitlements"), app)
     run("codesign", "--verify", "--deep", "--strict", app)
@@ -80,6 +88,10 @@ def upload(ipa: str, build: str) -> None:
 if __name__ == "__main__":
     build = sys.argv[1]
     work = tempfile.mkdtemp(prefix=f"ic-ios-{build}-", dir=os.environ.get("TMPDIR"))
-    ipa = package(build, work)
+    version = number = ""
+    if "--as" in sys.argv:
+        version, number = sys.argv[sys.argv.index("--as") + 1:][:2]
+    ipa = package(build, work, version, number)
+    build = number or build
     if "--upload" in sys.argv:
         upload(ipa, build)

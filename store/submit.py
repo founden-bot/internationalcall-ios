@@ -52,7 +52,7 @@ def upload_screenshots(version_id: str, folder: str, locale: str = "en-US", disp
 
 
 def main(app_id: str) -> None:
-    version = next(v for v in asc("GET", f"/v1/apps/{app_id}/appStoreVersions")["data"]
+    version = next(v for v in asc("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS")["data"]
                    if v["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED"))
     if "--screenshots" in sys.argv:
         upload_screenshots(version["id"], sys.argv[sys.argv.index("--screenshots") + 1])

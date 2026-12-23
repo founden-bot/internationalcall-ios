@@ -14,6 +14,8 @@ government offices and landlines, paid with calling credit.
   each run publishes `InternationalCall.app.zip` and its log as a release here.
 - **Ship:** `sign-and-upload.py <n> --upload` in the company's workspace sends the build to the platform's App Store build
   door, which signs it for the App Store and uploads it.
+  A version that changes only its store page (a name, new texts) needs no compile: `sign-and-upload.py <n> --as <version>
+  <next number> --upload` sends the last approved build again under the new version.
 
 ## The Mac app
 
