@@ -1,3 +1,4 @@
+import Intents
 import SwiftUI
 
 /// InternationalCall.co for iPhone. The calling itself is the website's dialer (the same one the site and the Android
@@ -15,6 +16,10 @@ struct InternationalCallApp: App {
                 .onOpenURL { tabs.open($0) }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     if let url = activity.webpageURL { tabs.open(url) }
+                }
+                // The iPhone's calling app (DefaultCalling.swift): a phone number tapped anywhere arrives as a call to start.
+                .onContinueUserActivity(String(describing: INStartCallIntent.self)) { activity in
+                    if let number = DefaultCalling.number(in: activity) { tabs.openDialer(number) }
                 }
                 .task { await StoreBridge.shared.watchTransactions() }
                 .task { await StoreBridge.shared.watchPurchaseIntents() }

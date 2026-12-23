@@ -43,6 +43,12 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>voip</string>
+	</array>
+	<!-- What iOS sends when this is the iPhone's calling app and a phone number is tapped (App.swift). -->
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INStartCallIntent</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict>

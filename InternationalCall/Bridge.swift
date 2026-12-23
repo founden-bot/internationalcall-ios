@@ -18,6 +18,9 @@ import UIKit
 /// - finish { transactionId }         -> true once the server has credited it (the App Store stops listing it)
 /// - storefront                       -> the App Store country (e.g. "USA")
 /// - pickContact                      -> { number, name } from Contacts, or null
+/// - openDefaultApps                  -> opens Settings where the iPhone's calling app is chosen (DefaultCalling.swift)
+/// - callWithPhone { number }         -> the iPhone's own call to a number that was tapped, instead of ours
+/// - phoneBusy                        -> whether the iPhone is on another call, which holds the microphone
 /// - share { text?, url? }            -> true when the share sheet opened
 /// - requestReview                    -> asks Apple to show its rating prompt (Apple decides whether and when)
 /// - purchaseIntent                   -> the pack chosen on the App Store itself (a promoted purchase), once, or null
@@ -26,10 +29,12 @@ final class Bridge: NSObject {
     /// Runs before the page's own scripts on every page: how the page knows it is in the app, and what it may ask.
     /// "background-calls": this build keeps a live call running with the screen locked or another app in front
     /// (LiveCall.swift), so the page need not ask the caller to keep the app open. "contacts" is the iPhone's picker.
+    /// "default-calling": the iPhone can hand this app every phone number that is tapped (DefaultCalling.swift).
     #if os(macOS)
     private static let features = ["store", "share", "review", "intents", "background-calls", "mac"]
     #else
-    private static let features = ["store", "contacts", "share", "review", "intents", "background-calls"]
+    private static let features = ["store", "contacts", "share", "review", "intents", "background-calls", "phone-busy"]
+        + (DefaultCalling.isOffered ? ["default-calling"] : [])
     #endif
     static let pageScript =
         "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\(features.map { "\"\($0)\"" }.joined(separator: ", "))] });"
@@ -62,6 +67,12 @@ final class Bridge: NSObject {
         case "pickContact":
             if let picked = await ContactPicker.shared.pick() { return picked }
             return NSNull()
+        case "openDefaultApps":
+            return await DefaultCalling.openSettings()
+        case "callWithPhone":
+            return await DefaultCalling.callWithPhone(body["number"] as? String ?? "")
+        case "phoneBusy":
+            return LiveCall.shared.phoneIsOnACall
         #endif
         case "share":
             return share(text: body["text"] as? String, url: (body["url"] as? String).flatMap(URL.init(string:)))

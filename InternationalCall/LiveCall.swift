@@ -1,3 +1,4 @@
+import CallKit
 import UIKit
 import WebKit
 
@@ -19,6 +20,15 @@ final class LiveCall {
     /// The web views whose page holds the microphone right now.
     private var capturing = Set<ObjectIdentifier>()
 
+    /// Whether a call of ours is live in one of the tabs.
+    var isLive: Bool { !capturing.isEmpty }
+
+    /// The iPhone's other calls (its own phone calls, other calling apps'), as CallKit reports them.
+    private let otherCalls = CXCallObserver()
+
+    /// Whether the iPhone is on another call right now: it holds the microphone, so a call of ours would be silent.
+    var phoneIsOnACall: Bool { otherCalls.calls.contains { !$0.hasEnded } }
+
     private init() {
         // iOS can reset the idle timer when the app comes back to the front; a call still live puts it back.
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
@@ -34,7 +44,7 @@ final class LiveCall {
     }
 
     private func apply() {
-        let live = !capturing.isEmpty
+        let live = isLive
         if UIApplication.shared.isIdleTimerDisabled != live { UIApplication.shared.isIdleTimerDisabled = live }
         if UIDevice.current.isProximityMonitoringEnabled != live { UIDevice.current.isProximityMonitoringEnabled = live }
     }

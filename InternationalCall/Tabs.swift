@@ -10,6 +10,13 @@ final class Tabs: ObservableObject {
     let prices = WebHost(start: Site.url("/pricing", query: [("app", "ios")]))
     let account = WebHost(start: Site.url("/app", query: [("app", "ios")]))
 
+    /// Names the app as the visit's source (utm_source) on the site's own analytics, beside the Android app's.
+    #if os(macOS)
+    private static let source = "mac-app"
+    #else
+    private static let source = "ios-app"
+    #endif
+
     /// Launch arguments `-tab <call|prices|account>` and `-path </page?query>` open a given tab and Call-tab page: how the
     /// App Store screenshots are taken in the Simulator (ci/screenshots.sh). A normal launch has neither.
     init() {
@@ -18,13 +25,7 @@ final class Tabs: ObservableObject {
             guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
             return args[i + 1]
         }
-        // utm_source names the app as the visit's source on the site's own analytics, beside the Android app's.
-        #if os(macOS)
-        let source = "mac-app"
-        #else
-        let source = "ios-app"
-        #endif
-        var start = Site.url("/", query: [("app", "ios"), ("utm_source", source)])
+        var start = Site.url("/", query: [("app", "ios"), ("utm_source", Self.source)])
         if let path = value("-path"), var components = URLComponents(string: "https://\(Site.host)\(path)") {
             components.queryItems = (components.queryItems ?? []) + [URLQueryItem(name: "app", value: "ios")]
             start = components.url ?? start
@@ -52,7 +53,11 @@ final class Tabs: ObservableObject {
     func openDialer(_ number: String) {
         guard !number.isEmpty else { return }
         selected = .call
-        call.load(Site.url("/", query: [("app", "ios"), ("tel", number)]))
+        #if os(iOS)
+        // A call is live in the dialer: loading the number there would hang it up. The person sees their call instead.
+        if LiveCall.shared.isLive { return }
+        #endif
+        call.load(Site.url("/", query: [("app", "ios"), ("utm_source", Self.source), ("tel", number)]))
     }
 
     func open(_ url: URL) {

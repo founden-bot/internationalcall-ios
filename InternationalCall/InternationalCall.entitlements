@@ -3,6 +3,10 @@
 <plist version="1.0">
 <dict>
 	<!-- Sign-in links from our emails open in the app (apple-app-site-association on the site names the paths). -->
+	<!-- The app can be the iPhone's calling app (Settings, Default Apps, Calling): numbers tapped anywhere then open in our
+	     dialer. Apple asks for this key, the voip background mode (Info.plist) and CallKit (LiveCall.swift). -->
+	<key>com.apple.developer.calling-app</key>
+	<true/>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:internationalcall.co</string>
