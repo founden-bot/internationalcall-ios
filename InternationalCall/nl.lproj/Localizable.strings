@@ -1,0 +1,21 @@
+"Call" = "Bellen";
+"Prices" = "Tarieven";
+"Account" = "Account";
+"No connection" = "Geen verbinding";
+"Calls need the internet. Check your Wi-Fi or mobile data and try again." = "Bellen gaat via internet. Controleer je wifi of mobiele data en probeer het opnieuw.";
+"Try again" = "Opnieuw proberen";
+/* The Mac app (Mac/). */
+"Back" = "Terug";
+"Reload" = "Opnieuw laden";
+"InternationalCall Help" = "Hulp bij InternationalCall";
+"Calls need the internet. Check your connection and try again." = "Bellen gaat via internet. Controleer je verbinding en probeer het opnieuw.";
+"End the call?" = "Gesprek beëindigen?";
+"A call is in progress. Quitting ends it." = "Er is een gesprek bezig. Als je de app sluit, stopt het.";
+"Keep talking" = "Doorpraten";
+"End call and quit" = "Ophangen en sluiten";
+"A call is in progress" = "Er is een gesprek bezig";
+"Hang up first, then try again." = "Hang eerst op en probeer het dan opnieuw.";
+"The selected text holds no phone number." = "De geselecteerde tekst bevat geen telefoonnummer.";
+"Actual Size" = "Ware grootte";
+"Zoom In" = "Inzoomen";
+"Zoom Out" = "Uitzoomen";

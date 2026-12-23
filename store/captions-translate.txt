@@ -1,0 +1,25 @@
+en|translate|Your call, translated live|You each hear your own language
+es-MX|translate|Tu llamada, traducida en vivo|Cada uno oye su propio idioma
+es-ES|translate|Tu llamada, traducida en directo|Cada uno oye su propio idioma
+pt-BR|translate|Sua ligação traduzida ao vivo|Cada um ouve no próprio idioma
+de|translate|Telefonat live übersetzt|Jeder hört seine eigene Sprache
+de|abroad|Aus dem Ausland anrufen|Festnetz, Handy, Banken und Behörden
+de|top|Beide verstehen sich|Wer abnimmt, wird zuerst informiert
+fr|translate|Votre appel traduit en direct|Chacun entend sa propre langue
+fr|abroad|Appelez depuis l’étranger|Fixes, mobiles, banques et administrations
+fr|top|Vous vous comprenez|La personne qui répond est prévenue
+it|translate|La chiamata tradotta dal vivo|Ognuno sente la propria lingua
+it|abroad|Chiama dall’estero|Fissi, cellulari, banche e uffici
+it|top|Vi capite al telefono|Chi risponde viene avvisato prima
+nl|translate|Je gesprek live vertaald|Jullie horen allebei je eigen taal
+nl|abroad|Bellen vanuit het buitenland|Vast, mobiel, banken en overheid
+nl|top|Jullie begrijpen elkaar|Wie opneemt hoort het eerst
+pl|translate|Rozmowa tłumaczona na żywo|Każdy słyszy swój język
+pl|abroad|Dzwoń z zagranicy|Stacjonarne, komórki, banki i urzędy
+pl|top|Rozumiecie się przez telefon|Kto odbierze, dowie się pierwszy
+ja|translate|通話をその場で翻訳|お互いに自分の言語で聞こえます
+ja|abroad|海外から日本へ電話|銀行・役所・固定電話・携帯電話
+ja|top|言葉が違っても話せる|電話に出た方に最初にお知らせします
+ko|translate|통화를 실시간으로 번역|서로 자기 언어로 들을 수 있어요
+ko|abroad|해외에서 한국으로 전화|은행, 관공서, 집전화, 휴대폰
+ko|top|언어가 달라도 통화|전화를 받는 분께 먼저 알려요

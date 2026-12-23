@@ -26,6 +26,13 @@
 		<string>es</string>
 		<string>pt</string>
 		<string>fil</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>nl</string>
+		<string>pl</string>
+		<string>ja</string>
+		<string>ko</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

@@ -185,8 +185,10 @@ def main(version_id: str) -> None:
     if _state(version["attributes"]) not in EDITABLE_VERSION:
         raise SystemExit(f"version {version['attributes']['versionString']} is {_state(version['attributes'])}: not editable")
     app_id = version["relationships"]["app"]["data"]["id"]
-    info_id = next(i["id"] for i in asc("GET", f"/v1/apps/{app_id}/appInfos")["data"] if _state(i["attributes"]) in EDITABLE_INFO)
-    infos = _locales(f"/v1/appInfos/{info_id}/appInfoLocalizations?limit=200")
+    # Names and subtitles belong to the app, not to one version: while the Mac or the iPhone version is in review Apple
+    # locks them for both. The rest is still written then, and running this again once that review ends writes the names.
+    info_id = next((i["id"] for i in asc("GET", f"/v1/apps/{app_id}/appInfos")["data"] if _state(i["attributes"]) in EDITABLE_INFO), None)
+    infos = _locales(f"/v1/appInfos/{info_id}/appInfoLocalizations?limit=200") if info_id else {}
     opened = asc("GET", f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations?limit=200")["data"]
     pages = {page["attributes"]["locale"]: page["id"] for page in opened}
     page_texts = {page["id"]: page["attributes"]["description"] for page in opened}
@@ -194,12 +196,13 @@ def main(version_id: str) -> None:
     def write(code: str) -> str:
         t = WORDS[code]
         try:
-            asc("PATCH", f"/v1/appInfoLocalizations/{infos[code]}", {"data": {"type": "appInfoLocalizations",
-                "id": infos[code], "attributes": {"name": t["name"], "subtitle": t["subtitle"]}}})
+            if info_id:
+                asc("PATCH", f"/v1/appInfoLocalizations/{infos[code]}", {"data": {"type": "appInfoLocalizations",
+                    "id": infos[code], "attributes": {"name": t["name"], "subtitle": t["subtitle"]}}})
             asc("PATCH", f"/v1/appStoreVersionLocalizations/{pages[code]}", {"data": {"type": "appStoreVersionLocalizations",
                 "id": pages[code], "attributes": {"keywords": t["keywords"], "whatsNew": TRANSLATES[code],
                 "description": with_translation(code, page_texts[pages[code]])}}})
-            return f"{code} {t['name']} | {t['subtitle']}"
+            return f"{code} {t['name']} | {t['subtitle']}" if info_id else f"{code} words and description written, NAME LOCKED by a review"
         except SystemExit as refused:  # one refused language must not stop the others; running again retries it
             return f"{code} REFUSED {refused}"
 
@@ -211,6 +214,10 @@ def main(version_id: str) -> None:
 
 
 if __name__ == "__main__":
+    if "--json" in sys.argv:  # for .attachments/android/play-words.mjs: Google Play says the same in each language
+        import json
+        print(json.dumps({c: {"tail": re.split("[:－]", t["name"], maxsplit=1)[1].strip(), "translates": TRANSLATES[c]} for c, t in WORDS.items()}))
+        raise SystemExit(0)
     wrong = problems()
     if wrong:
         raise SystemExit("\n".join(wrong))

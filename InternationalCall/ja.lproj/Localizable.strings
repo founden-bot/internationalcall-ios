@@ -1,0 +1,21 @@
+"Call" = "電話";
+"Prices" = "料金";
+"Account" = "アカウント";
+"No connection" = "接続できません";
+"Calls need the internet. Check your Wi-Fi or mobile data and try again." = "通話にはインターネットが必要です。Wi-Fiまたはモバイルデータ通信を確認して、もう一度お試しください。";
+"Try again" = "もう一度試す";
+/* The Mac app (Mac/). */
+"Back" = "戻る";
+"Reload" = "再読み込み";
+"InternationalCall Help" = "InternationalCallヘルプ";
+"Calls need the internet. Check your connection and try again." = "通話にはインターネットが必要です。接続を確認して、もう一度お試しください。";
+"End the call?" = "通話を終了しますか？";
+"A call is in progress. Quitting ends it." = "通話中です。アプリを終了すると通話も切れます。";
+"Keep talking" = "通話を続ける";
+"End call and quit" = "通話を切って終了";
+"A call is in progress" = "通話中です";
+"Hang up first, then try again." = "先に通話を切ってから、もう一度お試しください。";
+"The selected text holds no phone number." = "選択したテキストに電話番号がありません。";
+"Actual Size" = "実際のサイズ";
+"Zoom In" = "拡大";
+"Zoom Out" = "縮小";

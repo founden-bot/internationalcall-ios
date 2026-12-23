@@ -1,0 +1,21 @@
+"Call" = "Appeler";
+"Prices" = "Tarifs";
+"Account" = "Compte";
+"No connection" = "Pas de connexion";
+"Calls need the internet. Check your Wi-Fi or mobile data and try again." = "Les appels ont besoin d’Internet. Vérifiez votre Wi-Fi ou vos données mobiles et réessayez.";
+"Try again" = "Réessayer";
+/* The Mac app (Mac/). */
+"Back" = "Retour";
+"Reload" = "Recharger";
+"InternationalCall Help" = "Aide InternationalCall";
+"Calls need the internet. Check your connection and try again." = "Les appels ont besoin d’Internet. Vérifiez votre connexion et réessayez.";
+"End the call?" = "Terminer l’appel ?";
+"A call is in progress. Quitting ends it." = "Un appel est en cours. Quitter l’app y met fin.";
+"Keep talking" = "Continuer l’appel";
+"End call and quit" = "Raccrocher et quitter";
+"A call is in progress" = "Un appel est en cours";
+"Hang up first, then try again." = "Raccrochez d’abord, puis réessayez.";
+"The selected text holds no phone number." = "Le texte sélectionné ne contient aucun numéro de téléphone.";
+"Actual Size" = "Taille réelle";
+"Zoom In" = "Zoom avant";
+"Zoom Out" = "Zoom arrière";
