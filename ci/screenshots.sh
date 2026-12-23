@@ -38,6 +38,9 @@ while IFS='|' read -r name tab path; do
   [ -z "$name" ] && continue
   case "$name" in @*) speak "${name#@}" < /dev/null; continue ;; esac
   n=$((n+1))
+  # Opened once before it is shot: the first visit of a page also waits for its files and scrolls while they come in.
+  xcrun simctl launch --terminate-running-process "$UDID" co.internationalcall.app -tab "$tab" -path "$path" < /dev/null
+  sleep "${WARM:-8}"
   xcrun simctl launch --terminate-running-process "$UDID" co.internationalcall.app -tab "$tab" -path "$path" < /dev/null
   sleep "${WAIT:-14}"
   xcrun simctl io "$UDID" screenshot "out/shots/$n-$name.png" < /dev/null

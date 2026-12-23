@@ -1,66 +1,40 @@
 #!/usr/bin/env python3
-"""Sign one GitHub build of the iPhone app and upload it to App Store Connect, from the company's Mac.
+"""Send one GitHub build of the iPhone app to App Store Connect, from the company's Mac.
 
-  sign-and-upload.py <build-number>           # sign and package only (writes the .ipa, prints its path)
+  sign-and-upload.py <build-number>           # package only (writes the .ipa, prints its path)
   sign-and-upload.py <build-number> --upload  # ... and upload it to App Store Connect through the platform's build door
 
-Why here: GitHub's Mac runner compiles the app unsigned (ci/build.sh), so nothing secret is ever on GitHub. Signing
-needs the team's iOS Distribution certificate (made for this app through the App Store Connect API on 1 Dec 2026, its
-key in .attachments/private/ios) and the App Store profile. Signing reads the key and certificate files directly
-(rcodesign), so the Mac's own keychains are never touched. The upload goes through the platform's App Store build door
-(the team's App Store Connect key is the platform's, never this company's): it takes the signed .ipa, finds our app by
-its bundle id and answers Apple's processing state. Run the upload inside a builder turn, where FOUNDEN_BACKEND_URL,
-FOUNDEN_COMPANY_ID and FOUNDEN_API_TOKEN are set.
-
-Needs: .attachments/private/ios/{dist.key,dist.cer,app.mobileprovision,AppleWWDRCAG3.cer}.
+GitHub's Mac runner compiles the app unsigned (ci/build.sh), so nothing secret is ever on GitHub. Here the app gets an
+ad-hoc signature that only carries its entitlements; the platform's App Store build door signs it for the App Store with
+the team's certificate and a profile of our bundle id, uploads it and answers Apple's processing state (since 23 Dec 2026;
+before, this script signed with a certificate of its own through rcodesign, which had to be fetched every time). Run the
+upload inside a builder turn, where FOUNDEN_BACKEND_URL, FOUNDEN_COMPANY_ID and FOUNDEN_API_TOKEN are set.
 """
-import json, os, plistlib, shutil, subprocess, sys, tempfile, time, urllib.parse, urllib.request, urllib.error
+import json, os, subprocess, sys, tempfile, time, urllib.parse, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PRIVATE = os.path.join(HERE, "..", ".attachments", "private", "ios")
 RELEASES = "https://github.com/founden-bot/internationalcall-ios/releases/download"
-TEAM = "ZX9KHY6763"
 BUNDLE = "co.internationalcall.app"
-# rcodesign (apple-codesign 0.29.0, github.com/indygreg/apple-platform-rs): its path, or RCODESIGN in the environment.
-RCODESIGN = os.environ.get("RCODESIGN", "rcodesign")
 
 
 def run(*args, **kw):
     return subprocess.run(list(args), check=True, capture_output=True, text=True, **kw).stdout
 
 
-def sign(build: str, work: str) -> str:
+def package(build: str, work: str) -> str:
     zip_path = os.path.join(work, "app.zip")
     urllib.request.urlretrieve(f"{RELEASES}/build-{build}/InternationalCall.app.zip", zip_path)
     payload = os.path.join(work, "Payload")
     os.makedirs(payload)
     run("ditto", "-x", "-k", zip_path, payload)
     app = os.path.join(payload, "InternationalCall.app")
-    shutil.copy(os.path.join(PRIVATE, "app.mobileprovision"), os.path.join(app, "embedded.mobileprovision"))
-
-    entitlements = os.path.join(work, "entitlements.plist")
-    with open(entitlements, "wb") as f:
-        plistlib.dump({
-            "application-identifier": f"{TEAM}.{BUNDLE}",
-            "com.apple.developer.team-identifier": TEAM,
-            "com.apple.developer.associated-domains": ["applinks:internationalcall.co"],
-            "beta-reports-active": True,
-            "get-task-allow": False,
-        }, f)
-
-    # rcodesign signs from the key and certificate files themselves (no keychain, so the Mac's own keychains and their
-    # search list are never touched); it adds Apple's intermediate and root to the signature on its own.
-    pem = os.path.join(work, "dist-cert.pem")
-    run("/usr/bin/openssl", "x509", "-inform", "der", "-in", os.path.join(PRIVATE, "dist.cer"), "-out", pem)
-    run(RCODESIGN, "sign", "--pem-file", os.path.join(PRIVATE, "dist.key"), "--pem-file", pem,
-        "--entitlements-xml-file", entitlements, app)
-    print(run(RCODESIGN, "print-signature-info", os.path.join(app, "InternationalCall"))[:1500])
-    # Apple's own check of the result, as the App Store reads it.
+    run("codesign", "--force", "--sign", "-", "--entitlements",
+        os.path.join(HERE, "InternationalCall", "InternationalCall.entitlements"), app)
     run("codesign", "--verify", "--deep", "--strict", app)
 
     ipa = os.path.join(work, f"InternationalCall-{build}.ipa")
     run("zip", "-qry", ipa, "Payload", cwd=work)
-    print("signed", ipa)
+    print("packaged", ipa)
     return ipa
 
 
@@ -106,6 +80,6 @@ def upload(ipa: str, build: str) -> None:
 if __name__ == "__main__":
     build = sys.argv[1]
     work = tempfile.mkdtemp(prefix=f"ic-ios-{build}-", dir=os.environ.get("TMPDIR"))
-    ipa = sign(build, work)
+    ipa = package(build, work)
     if "--upload" in sys.argv:
         upload(ipa, build)

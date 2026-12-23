@@ -12,8 +12,8 @@ government offices and landlines, paid with calling credit.
   `apps/app/src/lib/ios-app.ts` in the company's workspace.
 - **Build:** `ci/build.sh` compiles it unsigned on GitHub's Mac runner (`.github/workflows/build.yml`, on every push);
   each run publishes `InternationalCall.app.zip` and its log as a release here.
-- **Ship:** the company's Mac signs the app with the team's iOS Distribution certificate and App Store profile and
-  uploads it through the platform's App Store build door (`sign-and-upload.py` in the company's workspace, beside this folder).
+- **Ship:** `sign-and-upload.py <n> --upload` in the company's workspace sends the build to the platform's App Store build
+  door, which signs it for the App Store and uploads it.
 
 ## The Mac app
 
