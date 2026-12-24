@@ -18,8 +18,10 @@ from search_words import WORDS, with_translation  # noqa: E402
 SITE = "https://internationalcall.co"
 
 SUBTITLE, KEYWORDS = WORDS["en-US"]["subtitle"], WORDS["en-US"]["keywords"]  # their one source is search_words.py
-PROMO = "Call home for Christmas and New Year over Wi-Fi or a travel eSIM. Pick a contact, check the rate and ring their usual phone. They don’t need an app."
+PROMO = "Ring up to 5 family phones in different countries on one call this New Year, landlines included. See each rate first. Calls can’t be made from inside the US."
 DESCRIPTION = """Call home from your iPhone over Wi-Fi or mobile data, including a travel eSIM. Choose a number from Contacts or enter it yourself. Your family can pick up on a regular landline or mobile without installing an app.
+
+Calls can’t be made from inside the United States. Calling US numbers from any other country works.
 
 InternationalCall connects calls to phones in more than 200 countries. You see the rate for the number before you call. You pay only for connected calls, including calls answered by voicemail or an automated menu.
 
@@ -36,24 +38,30 @@ InternationalCall cannot call emergency numbers (911, 112, 999). Always keep a r
 
 DESCRIPTION = with_translation("en-US", DESCRIPTION)
 
-REVIEW_NOTES = """1. What the app does: InternationalCall places phone calls from the iPhone to ordinary phones and landlines in more than 200 countries (banks, government offices, US toll-free numbers, family). The call's audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker for the number to call, the share sheet, and our emailed sign-in links opening in the app.
+# First in every reviewer's note, iPhone and Mac: they often sit in the US, where nobody can call (founder, 24 Dec 2026;
+# apps/app/src/lib/calling/caller-place.ts, which also shows the demo account the credit screen there).
+US_FIRST = """PLEASE READ FIRST. Since 24 December 2026 calls cannot be made from inside the United States or its territories. The app is for people in other countries who call home, a bank or an office, US numbers included. On a US connection the app says "You can't call from inside the US" above the dialer and the Call button stays off. That is how it is meant to work there, not a fault. The demo account still sees the credit screen there, so you can check a purchase; other accounts in the US are sold no credit, as they could not use it. On a connection in any other country all points below work as written. To see a call from the US, write to us here and we send a film.
 
-2. Signing in: Account tab > Sign in with the demo account above. A new account can also be made in the app with any email address (Call tab: enter a number, tap Call, then create the account); no email confirmation is needed.
+"""
 
-3. In-app purchase (four consumable credit packs: $5, $10, $20 and $50 of calling credit): signed in, tap the balance button at the top of the Account tab (it shows the credit and a +), or tap Call on a number the balance does not cover. The credit screen lists the packs with their App Store prices; buying one adds its credit to the account at once (our server checks Apple's signed transaction before crediting it). In the app, credit is sold only through in-app purchase; no other way to pay is shown or linked.
+REVIEW_NOTES = US_FIRST + """1. What the app does: InternationalCall places phone calls from the iPhone to ordinary phones and landlines in more than 200 countries. The audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker, the share sheet, and our emailed sign-in links opening in the app.
 
-4. A test call (the demo account holds more than $5 of credit, over 150 minutes to a US number): on the Call tab enter +1 303 499 7111 (the US National Institute of Standards and Technology's time announcement, which answers every call) and tap Call. iOS asks once for the microphone. The price per minute shows before it rings, and only answered time is charged.
+2. Signing in: Account tab > Sign in with the demo account above. A new account can also be made in the app with any email address; no email confirmation is needed.
 
-5. Contacts: "Pick from Contacts" under the dialer opens Apple's contact picker (CNContactPickerViewController); the app receives only the number tapped and asks for no Contacts permission.
+3. In-app purchase (four consumable packs: $5, $10, $20 and $50 of calling credit): signed in, tap the balance button at the top of the Account tab. The credit screen lists the packs with their App Store prices; buying one adds its credit at once (our server checks Apple's signed transaction first). In the app, credit is sold only through in-app purchase; no other way to pay is shown or linked.
+
+4. A test call (the demo account holds credit for it): on the Call tab enter +1 303 499 7111 (the US National Institute of Standards and Technology's time announcement) and tap Call. iOS asks once for the microphone. The price per minute shows before it rings; only answered time is charged.
+
+5. Contacts: "Pick from Contacts" opens Apple's contact picker (CNContactPickerViewController); the app receives only the number tapped and asks for no Contacts permission.
 
 6. Deleting the account: Account tab > Settings > Delete account (two steps); it erases the sign-in and the account.
 
-7. External services: our own website and API (internationalcall.co); Twilio, which connects the calls to the phone network; Apple's App Store for purchases; and, only on a call where the person switches on "Translate this call", a speech translation service (Krisp), which hears both sides of that call to translate it and keeps nothing. The app names it and says so beside the switch before the call. No advertising, no tracking, no third-party analytics.
+7. External services: our own website and API; Twilio, which connects the calls; Apple's App Store for purchases; and, only on a call where the person switches on "Translate this call", a speech translation service (Krisp). No advertising, no tracking, no third-party analytics.
 
-8. Regions: the app works the same everywhere. A few destination countries cannot be called, which the app says when such a number is typed. Not offered in China mainland.
+8. Regions: no calls from inside the US (first lines). A few destination countries cannot be called, which the app says when such a number is typed. Not offered in China mainland.
 
-9. New since 1.0.3: live translation of a call (1.0.4 changes only the name, to say so). On the Call tab, under the number, the person switches on "Translate this call" and picks two languages ("I speak" and "They speak"). It is off unless they switch it on, for each call. The line under it says that a translation service (Krisp) hears both sides while it is on and that nothing is recorded or kept. The person who answers first hears, in their own language, that the call is translated. To check: sign in with the demo account, enter +1 303 499 7111, switch it on, leave "They speak" on English, pick another language for yourself and tap Call; the time announcement is then heard in that language too. If the translation cannot start or stops, the app says so and the call simply goes on in both people's own voices.
-Audio in the background (since 1.0.1): the audio background mode is used only for a call in progress. If the person locks the iPhone or switches apps mid-call, both directions of the call continue until they hang up. To check: place the test call in point 4, then press the side button; the time announcement keeps playing. The four packs are also promoted on the app's App Store page; tapping one opens the app on the credit screen, and the purchase continues right after signing in."""
+9. Live translation of a call (since 1.0.3): off unless the person switches on "Translate this call" under the number and picks the two languages. Krisp then hears both sides; nothing is recorded or kept, and whoever answers is told first, in their own language.
+Audio in the background (since 1.0.1): used only for a call in progress, which goes on when the iPhone is locked or the person switches apps. The four packs are also promoted on the app's App Store page; tapping one opens the app on the credit screen, and the purchase continues right after signing in."""
 
 
 def door(path: str) -> str:

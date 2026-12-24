@@ -30,6 +30,8 @@ final class WebHost: NSObject {
     private func makeWebView() -> WKWebView {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
+        // An iPad's web view would call itself a Mac; our pages are to know it as the iPad it is.
+        config.defaultWebpagePreferences.preferredContentMode = .mobile
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         // A tab out of sight (another tab chosen, the phone locked, another app in front) keeps running its page: a

@@ -14,8 +14,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from listing import asc  # noqa: E402
 from submit import DISPLAY, upload_screenshots  # noqa: E402
 
-LOCALES = {"en": ["en-US"], "es-MX": ["es-MX"], "es-ES": ["es-ES"], "pt-BR": ["pt-BR"], "de": ["de-DE"], "fr": ["fr-FR", "fr-CA"],
-           "it": ["it"], "nl": ["nl-NL"], "pl": ["pl"], "ja": ["ja"], "ko": ["ko"]}
+# A folder is named after the App Store language it is for; these also serve the languages that read the same.
+LOCALES = {"en": ["en-US"], "de": ["de-DE"], "fr": ["fr-FR", "fr-CA"], "nl": ["nl-NL"],
+           "en-US": ["en-US", "en-CA", "en-GB", "en-AU"], "fr-FR": ["fr-FR", "fr-CA"]}
 
 
 def add_second(version_id: str, path: str, locale: str) -> str:
@@ -59,7 +60,7 @@ def put(version_id: str, folder: str, locale: str) -> str:
 
 if __name__ == "__main__":
     version, root = sys.argv[1:3]
-    jobs = [(os.path.join(root, d), l) for d in sorted(os.listdir(root)) for l in LOCALES.get(d, [])]
-    with ThreadPoolExecutor(4) as pool:
+    jobs = [(os.path.join(root, d), l) for d in sorted(os.listdir(root)) for l in LOCALES.get(d, [d]) if os.path.isdir(os.path.join(root, d))]
+    with ThreadPoolExecutor(6) as pool:
         for line in pool.map(lambda job: put(version, *job), jobs):
             print(line)

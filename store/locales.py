@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from listing import SITE, asc  # noqa: E402
 from search_words import WORDS, with_translation  # noqa: E402
 
-ES_DESCRIPTION = """Llama a casa desde cualquier lugar del mundo: al fijo de tu familia, a tu banco, a una oficina de gobierno o a un número gratuito 800 de Estados Unidos, desde tu iPhone por wifi o datos móviles.
+ES_DESCRIPTION = """Llama a casa desde cualquier país salvo Estados Unidos: al fijo de tu familia, a tu banco, a una oficina de gobierno o a un número gratuito 800 de Estados Unidos, desde tu iPhone por wifi o datos móviles.
 
 InternationalCall hace llamadas reales a celulares y teléfonos fijos de más de 200 países. La persona u oficina a la que llamas contesta en su teléfono de siempre y no necesita ninguna app.
 
@@ -67,7 +67,7 @@ InternationalCall ne peut pas appeler les numéros d'urgence (112, 911). Gardez 
 
 LOCALES = {
     "es-MX": {
-        "promo": "Llama a casa en Navidad y Año Nuevo por wifi o con tu eSIM de viaje. Elige un contacto y revisa la tarifa. Tu familia contesta en su fijo o celular sin instalar nada.",
+        "promo": "Llama a casa en Navidad y Año Nuevo por wifi o con tu eSIM de viaje. Tu familia contesta en su fijo o celular. No se puede llamar desde dentro de Estados Unidos.",
         "description": ES_DESCRIPTION,
     },
     "es-ES": {

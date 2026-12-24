@@ -30,11 +30,13 @@ final class Bridge: NSObject {
     /// "background-calls": this build keeps a live call running with the screen locked or another app in front
     /// (LiveCall.swift), so the page need not ask the caller to keep the app open. "contacts" is the iPhone's picker.
     /// "default-calling": the iPhone can hand this app every phone number that is tapped (DefaultCalling.swift).
+    /// "ipad": the page runs on an iPad, so it says iPad where it would say iPhone.
     #if os(macOS)
     private static let features = ["store", "share", "review", "intents", "background-calls", "mac"]
     #else
     private static let features = ["store", "contacts", "share", "review", "intents", "background-calls", "phone-busy"]
         + (DefaultCalling.isOffered ? ["default-calling"] : [])
+        + (UIDevice.current.userInterfaceIdiom == .pad ? ["ipad"] : [])
     #endif
     static let pageScript =
         "window.__icIosApp = Object.freeze({ version: \"\(Bundle.main.appVersion)\", features: [\(features.map { "\"\($0)\"" }.joined(separator: ", "))] });"
@@ -105,7 +107,12 @@ final class Bridge: NSObject {
         #else
         guard !items.isEmpty, let top = UIApplication.shared.topViewController() else { return false }
         let sheet = UIActivityViewController(activityItems: items, applicationActivities: nil)
-        sheet.popoverPresentationController?.sourceView = top.view
+        // On an iPad the sheet is a bubble that needs a place: the middle of the page, with no arrow.
+        if let bubble = sheet.popoverPresentationController {
+            bubble.sourceView = top.view
+            bubble.sourceRect = CGRect(x: top.view.bounds.midX, y: top.view.bounds.midY, width: 1, height: 1)
+            bubble.permittedArrowDirections = []
+        }
         top.present(sheet, animated: true)
         return true
         #endif

@@ -191,7 +191,7 @@ Geen contract, geen simkaart en geen eigen telefoonnummer nodig. Je tegoed en je
 
 InternationalCall kan geen alarmnummers bellen (112, 911). Houd voor noodgevallen altijd een gewone telefoon bij de hand."""
 
-EN_AU_DESCRIPTION = """Call home from anywhere in the world: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
+EN_AU_DESCRIPTION = """Call home from any country outside the US: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
 
 InternationalCall places real phone calls to mobiles and landlines in more than 200 countries. The person or office you call answers on their ordinary phone and needs no app.
 
@@ -208,7 +208,7 @@ No contract, no SIM card, no phone number of your own needed. Your credit and ca
 
 InternationalCall cannot call emergency numbers (000, 112, 911). Always keep a normal phone for emergencies."""
 
-EN_CA_DESCRIPTION = """Call home from anywhere in the world: your family's landline, your bank, a government office or a Canadian or US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
+EN_CA_DESCRIPTION = """Call home from any country outside the US: your family's landline, your bank, a government office or a Canadian or US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
 
 InternationalCall places real phone calls to cellphones and landlines in more than 200 countries. The person or office you call answers on their ordinary phone and needs no app.
 
@@ -225,7 +225,7 @@ No contract, no SIM card, no phone number of your own needed. Your credit and ca
 
 InternationalCall cannot call emergency numbers (911, 112). Always keep a normal phone for emergencies."""
 
-EN_GB_DESCRIPTION = """Ring home from anywhere in the world: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
+EN_GB_DESCRIPTION = """Ring home from any country outside the US: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
 
 InternationalCall places real phone calls to mobiles and landlines in more than 200 countries. The person or office you ring answers on their ordinary phone and needs no app.
 

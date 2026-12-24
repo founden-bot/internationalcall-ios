@@ -1,0 +1,7 @@
+home|call|/
+toll|call|/?n=18008291040
+france|call|/?n=33199001420
+prices|prices|/
+account|account|/
+directory|call|/call/from-abroad
+banks|call|/call/us-banks-from-abroad

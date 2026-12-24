@@ -1,11 +1,12 @@
-// Wordless artwork for the App Store In-App Events of Lunar New Year 2027 and Ramadan / Eid al-Fitr 2027.
+// Wordless artwork for the App Store In-App Events of Lunar New Year 2027, Ramadan / Eid al-Fitr 2027 and the live call
+// translator (event_translator.py).
 // Apple lays the event's name and short description over the image, so the art carries no type, no app icon and no
 // prices: a calling card with the handset (the app's own mark of a call home) under the festival's sky, lanterns for
 // Lunar New Year, a crescent and lanterns for Eid. The brand blues of site-config.ts carry it; gold is the festive
 // light. Keep the handset and motifs in the upper two thirds, clear of Apple's lower overlay.
 //
 // Run: node ios/store/event-art.mjs <out-dir>  -> lunar-card.png (1920x1080), lunar-details.png (1080x1920),
-//      eid-card.png, eid-details.png.
+//      eid-card.png, eid-details.png, translate-card.png, translate-details.png.
 import { homedir } from "node:os";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -102,6 +103,24 @@ function eid(w, h) {
   </svg>`;
 }
 
+/** Live call translation: the calling card, and what each side says turning into the other's script. */
+function translate(w, h) {
+  const wide = w > h, cw = wide ? 560 : 640, cx = w / 2, cy = wide ? h * 0.46 : h * 0.42;
+  const bubble = (x, y, bw, bh, fill, ink, glyph, tail) => `<g>
+    <path d="${tail === "left" ? `M${x + 60} ${y + bh - 8} L${x + 30} ${y + bh + 66} L${x + 150} ${y + bh - 8}Z` : `M${x + bw - 60} ${y + bh - 8} L${x + bw - 30} ${y + bh + 66} L${x + bw - 150} ${y + bh - 8}Z`}" fill="${fill}"/>
+    <rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="74" fill="${fill}"/>
+    <text x="${x + bw / 2}" y="${y + bh / 2}" dominant-baseline="central" text-anchor="middle" font-family="Helvetica Neue,Hiragino Sans,Geeza Pro,sans-serif" font-weight="700" font-size="${bh * 0.62}" fill="${ink}">${glyph}</text></g>`;
+  const bw = wide ? 330 : 340, bh = wide ? 250 : 260;
+  const left = wide ? [150, 190] : [90, 210], right = wide ? [w - 150 - bw, 330] : [w - 90 - bw, 1080];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs()}
+    <rect width="${w}" height="${h}" fill="url(#sky)"/>
+    <radialGradient id="glow"><stop stop-color="#7FAAFF" stop-opacity=".55"/><stop offset="1" stop-color="#5B93FF" stop-opacity="0"/></radialGradient><circle cx="${cx}" cy="${cy}" r="${cw * 1.35}" fill="url(#glow)"/>
+    ${callCard(cx, cy, cw)}
+    ${bubble(...left, bw, bh, "#FFFFFF", navy, "A", "left")}
+    ${bubble(...right, bw, bh, gold, night, "文", "right")}
+  </svg>`;
+}
+
 const out = process.argv[2];
 if (!out) throw new Error("Pass the output directory.");
 const jobs = [
@@ -109,6 +128,8 @@ const jobs = [
   ["lunar-details.png", 1080, 1920, lunar],
   ["eid-card.png", 1920, 1080, eid],
   ["eid-details.png", 1080, 1920, eid],
+  ["translate-card.png", 1920, 1080, translate],
+  ["translate-details.png", 1080, 1920, translate],
 ];
 const browser = await chromium.launch();
 try {

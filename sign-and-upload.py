@@ -74,15 +74,17 @@ def upload(ipa: str, build: str) -> None:
     # ({"uploads": [{"upload_id", "version", "build", "state", "errors", "warnings"}, ...]}), so follow this one by id
     # (or by its build number) until Apple has processed it.
     mine = answer.get("upload_id") or ((answer.get("uploads") or [{}])[0].get("upload_id"))
-    for _ in range(60):
+    # Apple takes 2 to 30 minutes: follow it for a minute and a half, then say where it stands.
+    for _ in range(6):
         uploads = answer.get("uploads") or [answer]
         this = next((u for u in uploads if (mine and u.get("upload_id") == mine)
                      or (not mine and str(u.get("build")) == str(build))), None)
         if this and this.get("state") in ("COMPLETE", "FAILED"):
             print(build, this["state"], json.dumps({k: this.get(k) for k in ("errors", "warnings")})[:2000])
             return
-        time.sleep(20)
+        time.sleep(15)
         answer = door_call("GET", builds_door(urllib.parse.urlencode({"bundle_id": BUNDLE})))
+    print(build, (this or {}).get("state"), "at Apple: read it again later with GET .../app-store/builds?bundle_id=" + BUNDLE)
 
 
 if __name__ == "__main__":

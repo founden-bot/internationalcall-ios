@@ -24,7 +24,7 @@ jobs:
         run: |
           X=$(ls -d /Applications/Xcode_*.app | grep -v -i beta | sort -V | tail -1)
           sudo xcode-select -s "$X"
-          xcrun simctl list devices available | grep -i iphone | head -20
+          xcrun simctl list devices available | grep -iE "iphone|ipad" | head -40
       - run: ci/xcodegen.sh
       - name: Shoot
         env:

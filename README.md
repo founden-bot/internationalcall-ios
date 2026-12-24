@@ -16,6 +16,13 @@ government offices and landlines, paid with calling credit.
   door, which signs it for the App Store and uploads it.
   A version that changes only its store page (a name, new texts) needs no compile: `sign-and-upload.py <n> --as <version>
   <next number> --upload` sends the last approved build again under the new version.
+- **The iPhone's calling app** (`DefaultCalling.swift`, from 1.0.6): since iOS 18.2 a person chooses which app takes the
+  phone numbers they tap (Settings > Apps > Default Apps > Calling). Apple asks for three things: the entitlement
+  `com.apple.developer.calling-app`, `voip` in `UIBackgroundModes`, and CallKit linked. The capability is a switch on
+  Apple's developer website only (the App Store Connect API does not know it), so the build door refuses the build until
+  it is on. We link CallKit for what it tells us (`CXCallObserver`: the iPhone is on another call, and holds the
+  microphone); our calls are not reported to it, because they run in the web view, whose sound CallKit would take over.
+  iOS never tells an app whether it was chosen. The site's half is `components/DefaultCallingApp.tsx`.
 
 ## The Mac app
 

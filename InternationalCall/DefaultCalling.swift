@@ -10,8 +10,10 @@ import UIKit
 /// instead (callWithPhone): components/DefaultCallingApp.tsx on the site.
 @MainActor
 enum DefaultCalling {
-    /// iOS 18.2 brought the choice; the link to its page in Settings came with 18.3.
+    /// iOS 18.2 brought the choice; the link to its page in Settings came with 18.3. The iPhone's only: an iPad rings no
+    /// phone of its own.
     static var isOffered: Bool {
+        guard UIDevice.current.userInterfaceIdiom == .phone else { return false }
         if #available(iOS 18.3, *) { return true }
         return false
     }

@@ -9,12 +9,14 @@ xcodebuild -project InternationalCall.xcodeproj -scheme InternationalCall -confi
   -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath out/sim \
   CODE_SIGNING_ALLOWED=NO build
 APP=$(find out/sim/Build/Products -name InternationalCall.app -maxdepth 3 | head -1)
-# The named iPhone, or else the newest "Pro Max" the runner has (the 6.9-inch screen the App Store asks for).
+# The named device, or else the newest of the size the App Store asks for: a "Pro Max" (6.9 inch), or for an iPad the
+# 13-inch Pro.
 UDID=$(xcrun simctl list devices available -j | python3 -c "
 import json,sys; d=json.load(sys.stdin)['devices']
 devs=[(rt,x) for rt,r in d.items() if 'iOS' in rt for x in r]
 exact=[x for rt,x in devs if x['name']==sys.argv[1]]
-pick=exact[0] if exact else sorted([(rt,x) for rt,x in devs if 'Pro Max' in x['name']], key=lambda t: (t[0], t[1]['name']))[-1][1]
+kind='iPad Pro 13-inch' if sys.argv[1].startswith('iPad') else 'Pro Max'
+pick=exact[0] if exact else sorted([(rt,x) for rt,x in devs if kind in x['name']], key=lambda t: (t[0], t[1]['name']))[-1][1]
 print(pick['udid'])" "$DEVICE")
 xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b

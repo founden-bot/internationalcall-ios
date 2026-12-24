@@ -17,7 +17,7 @@ DISPLAY = "APP_IPHONE_67"
 
 
 def upload_screenshots(version_id: str, folder: str, locale: str = "en-US", display: str = DISPLAY) -> None:
-    loc = next(l for l in asc("GET", f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations")["data"]
+    loc = next(l for l in asc("GET", f"/v1/appStoreVersions/{version_id}/appStoreVersionLocalizations?limit=200")["data"]
                if l["attributes"]["locale"] == locale)
     sets = asc("GET", f"/v1/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]
     shot_set = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == display), None)

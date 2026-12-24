@@ -10,11 +10,12 @@ final class Tabs: ObservableObject {
     let prices = WebHost(start: Site.url("/pricing", query: [("app", "ios")]))
     let account = WebHost(start: Site.url("/app", query: [("app", "ios")]))
 
-    /// Names the app as the visit's source (utm_source) on the site's own analytics, beside the Android app's.
+    /// Names the app as the visit's source (utm_source) on the site's own analytics, beside the Android app's: the iPad
+    /// apart from the iPhone, since it is a store section of its own.
     #if os(macOS)
     private static let source = "mac-app"
     #else
-    private static let source = "ios-app"
+    private static let source = UIDevice.current.userInterfaceIdiom == .pad ? "ipad-app" : "ios-app"
     #endif
 
     /// Launch arguments `-tab <call|prices|account>` and `-path </page?query>` open a given tab and Call-tab page: how the

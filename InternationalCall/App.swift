@@ -1,7 +1,7 @@
 import Intents
 import SwiftUI
 
-/// InternationalCall.co for iPhone. The calling itself is the website's dialer (the same one the site and the Android
+/// InternationalCall.co for iPhone and iPad. The calling itself is the website's dialer (the same one the site and the Android
 /// app run), shown in one web view per tab; what only an app can do is native: buying calling credit through the App
 /// Store (StoreBridge), picking a number from Contacts (ContactPicker), sharing, and opening our sign-in links
 /// (universal links). ios/README.md says how the pieces fit and how the app is built and shipped.

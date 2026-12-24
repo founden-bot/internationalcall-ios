@@ -15,13 +15,15 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from listing import SITE, asc  # noqa: E402
+from listing import US_FIRST, SITE, asc  # noqa: E402
 import listing, locales, locales_more  # noqa: E402,E401
 from search_words import WORDS  # noqa: E402
 
-PROMO = "Call home for Christmas and New Year from your Mac. Type the number, check the rate and ring their usual phone. They don’t need an app."
+PROMO = "Call home for Christmas and New Year from your Mac. See the rate, then ring their usual phone. Calls can’t be made from inside the US."
 
 DESCRIPTION = """Call any phone in the world from your Mac. Type a number, see the price per minute, and ring a regular landline or mobile in more than 200 countries. The person or office you call picks up their usual phone and needs no app.
+
+Calls can’t be made from inside the United States. Calling US numbers from any other country works.
 
 Made for people who live, study, work or travel abroad:
 
@@ -42,7 +44,7 @@ No SIM card or phone number of your own is required. Your balance and call histo
 
 InternationalCall cannot call emergency numbers (911, 112, 999). Always keep a regular phone for emergencies."""
 
-REVIEW_NOTES = """1. What the app does: InternationalCall places phone calls from the Mac to ordinary phones and landlines in more than 200 countries (banks, government offices, US toll-free numbers, family). The call's audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. It is the Mac version of our iPhone app (same Apple ID and in-app purchases). Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), phone links from other apps opening in the dialer, the Services menu item "Call with InternationalCall", the menus and their shortcuts, the share menu, keeping the Mac awake during a call, and a question before a live call is ended by quitting.
+REVIEW_NOTES = US_FIRST + """1. What the app does: InternationalCall places phone calls from the Mac to ordinary phones and landlines in more than 200 countries (banks, government offices, US toll-free numbers, family). The call's audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. It is the Mac version of our iPhone app (same Apple ID and in-app purchases). Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), phone links from other apps opening in the dialer, the Services menu item "Call with InternationalCall", the menus and their shortcuts, the share menu, keeping the Mac awake during a call, and a question before a live call is ended by quitting.
 
 2. Signing in: Account tab > Sign in with the demo account above. A new account can also be made in the app with any email address (Call tab: enter a number, click Call, then create the account); no email confirmation is needed.
 
@@ -58,7 +60,7 @@ REVIEW_NOTES = """1. What the app does: InternationalCall places phone calls fro
 
 8. External services: our own website and API (internationalcall.co); Twilio, which connects the calls to the phone network; Apple's App Store for purchases. No advertising, no tracking, no third-party analytics.
 
-9. Regions: the app works the same everywhere. A few destination countries cannot be called, which the app says when such a number is typed. Not offered in China mainland."""
+9. Regions: calls cannot be made from inside the US (see the first lines). Everywhere else the app works the same. A few destination countries cannot be called, which the app says when such a number is typed. Not offered in China mainland."""
 
 # Per language: what the iPhone page says -> what the Mac page says, and the Mac's own line in place of the Contacts one.
 CHANGES = {
