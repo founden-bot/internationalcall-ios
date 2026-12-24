@@ -44,9 +44,9 @@ US_FIRST = """PLEASE READ FIRST. Since 24 December 2026 calls cannot be made fro
 
 """
 
-REVIEW_NOTES = US_FIRST + """1. What the app does: InternationalCall places phone calls from the iPhone and, since 1.0.6, the iPad (the same app at the iPad's own size) to ordinary phones and landlines in more than 200 countries. The audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker, the share sheet, and our emailed sign-in links opening in the app.
+REVIEW_NOTES = US_FIRST + """1. What the app does: InternationalCall places phone calls from the iPhone and iPad to ordinary phones and landlines in more than 200 countries. The audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker, the share sheet, and our emailed sign-in links opening in the app.
 
-2. Signing in: Account tab > Sign in with the demo account above. A new account can also be made in the app with any email address; no email confirmation is needed.
+2. Signing in: Account tab > Sign in with the demo account above. A new account takes any email address, with no confirmation.
 
 3. In-app purchase (four consumable packs: $5, $10, $20 and $50 of calling credit): signed in, tap the balance button at the top of the Account tab. The credit screen lists the packs with their App Store prices; buying one adds its credit at once (our server checks Apple's signed transaction first). In the app, credit is sold only through in-app purchase; no other way to pay is shown or linked.
 

@@ -1,4 +1,4 @@
-# InternationalCall.co for iPhone and Mac
+# InternationalCall.co for iPhone, iPad and Mac
 
 The App Store apps of [InternationalCall.co](https://internationalcall.co): cheap calls from abroad to home, banks,
 government offices and landlines, paid with calling credit.
@@ -16,6 +16,12 @@ government offices and landlines, paid with calling credit.
   door, which signs it for the App Store and uploads it.
   A version that changes only its store page (a name, new texts) needs no compile: `sign-and-upload.py <n> --as <version>
   <next number> --upload` sends the last approved build again under the new version.
+- **iPad** (from 1.0.6, 24 Dec 2026): the same target at the iPad's own size (`TARGETED_DEVICE_FAMILY` "1,2", every
+  orientation, Split View; the tabs stand on top). Before, an iPad ran the iPhone app in a small window and iPad search left
+  it out: 103 views and no install from iPads in 16 days. Apple never lets a later version drop a device, so the iPad stays.
+  Web pages load in their phone form (`preferredContentMode = .mobile`), the visit's source is `ipad-app`, the bridge's
+  "ipad" feature lets the site say iPad for iPhone (`isOnIpad`/`sayIpad` in `lib/ios-app.ts`), and the default calling app
+  is offered on an iPhone only. Look at it: `screenshots.yml` with device "iPad Pro 13-inch (M4)" and `ci/shots-ipad.txt`.
 - **The iPhone's calling app** (`DefaultCalling.swift`, from 1.0.6): since iOS 18.2 a person chooses which app takes the
   phone numbers they tap (Settings > Apps > Default Apps > Calling). Apple asks for three things: the entitlement
   `com.apple.developer.calling-app`, `voip` in `UIBackgroundModes`, and CallKit linked. The capability is a switch on

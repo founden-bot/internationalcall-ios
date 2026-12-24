@@ -3,6 +3,7 @@
 //   node compose.mjs iphone <out-folder> [locale ...]   1290x2796 PNG, one folder per App Store language
 //   node compose.mjs ipad   <out-folder> [locale ...]   2064x2752 PNG, the 13-inch iPad's size
 //   node compose.mjs play   <out-folder> [locale ...]   1080x1920 PNG
+//   node compose.mjs tablet <out-folder> [locale ...]   1620x2880 PNG, for Google Play's 7 and 10 inch tablets
 //
 // Words of the pictures: captions.json. Words inside the app: app-words.json, copied from the app's own copy files, so a
 // language the app does not speak shows the English app, which is what its people get. The screens follow
@@ -21,8 +22,8 @@ const APP = JSON.parse(readFileSync(join(here, "app-words.json"), "utf8"));
 const font = (f) => `url(data:font/ttf;base64,${readFileSync(join(og, "fonts", f)).toString("base64")})`;
 const flag = (iso) => `data:image/svg+xml;base64,${readFileSync(join(og, "flags", `${iso}.svg`)).toString("base64")}`;
 const mark = `data:image/svg+xml;base64,${readFileSync(join(here, "../../../apps/app/public/brand/icon.svg")).toString("base64")}`;
-const PLAY = store === "play", PAD = store === "ipad";
-const W = PAD ? 2064 : 1290, H = PAD ? 2752 : PLAY ? 2293.34 : 2796;
+const PLAY = store === "play", TAB = store === "tablet", PAD = TAB || store === "ipad"; // both are the same drawing, the Android one narrower and without tabs
+const W = PAD ? 2064 : 1290, H = TAB ? 3669.33 : PAD ? 2752 : PLAY ? 2293.34 : 2796;
 
 const NUM = { US: "+1 212 555 0142", GB: "+44 20 7946 0142", FR: "+33 1 99 00 14 20" };
 const RATE = { US: 0.0295, GB: 0.0324, FR: 0.0372 };
@@ -49,7 +50,7 @@ const css = `
 @font-face{font-family:PJS;font-weight:700;src:${font("plus-jakarta-sans-700.ttf")}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow:hidden;background:#1E40AF}
-.shot{position:relative;width:${W}px;height:${H}px;overflow:hidden;color:#fff;zoom:${PLAY ? 1080 / W : 1};
+.shot{position:relative;width:${W}px;height:${H}px;overflow:hidden;color:#fff;zoom:${PLAY ? 1080 / W : TAB ? 1620 / W : 1};
   background:radial-gradient(120% 60% at 50% 46%,#4F8BFF 0%,#2563EB 45%,#1D4ED8 100%);
   font-family:PJS,"Helvetica Neue","Hiragino Sans","Apple SD Gothic Neo","PingFang SC","PingFang TC","Kohinoor Devanagari","Thonburi","Geeza Pro","Arial Hebrew",sans-serif}
 .cap{position:absolute;left:70px;right:70px;top:${PLAY ? 84 : 120}px;height:${PLAY ? 610 : 730}px;display:flex;flex-direction:column;justify-content:center;text-align:center}
@@ -112,6 +113,11 @@ ${PAD ? `
 .tabs{display:flex;justify-content:center;height:36px;align-items:center}
 .tabs div{display:flex;gap:4px;background:#fff;border-radius:99px;padding:3px;font-size:11.5px;box-shadow:0 1px 6px rgba(15,23,42,.12)}
 .tabs span{padding:6px 14px;border-radius:99px}.tabs .on{background:#E3ECFD;color:#2563EB;font-weight:700}` : ""}
+${TAB ? `
+.cap{top:150px;height:960px}.cap p{margin-top:44px}
+.phone{top:1240px;height:3000px}.scr{height:2912px}
+.ui{zoom:${1632 / 470};width:470px}
+.flags{margin-top:64px}.flags span{width:150px;height:150px}` : ""}
 `;
 
 // The app's three tabs, from its own Localizable.strings: an iPad shows them on top (as our simulator pictures of 24 Dec 2026).
@@ -150,33 +156,33 @@ const NAMES = ["1-call", "2-translate", "3-toll-free", "4-hold", "5-price"];
 
 const browser = await chromium.launch();
 const jobs = Object.entries(CAPS).filter(([k]) => !only.length || only.includes(k)).flatMap(([k, c]) => screens(c).map((s, i) => ({ k, c, s, i })));
-const page = async () => browser.newPage({ viewport: PLAY ? { width: 1080, height: 1920 } : { width: W, height: H } });
+const page = async () => browser.newPage({ viewport: PLAY ? { width: 1080, height: 1920 } : TAB ? { width: 1620, height: 2880 } : { width: W, height: H } });
 const report = [];
 await Promise.all([0, 1, 2, 3].map(async () => {
   const p = await page();
   for (let job; (job = jobs.shift()); ) {
     const { k, c, s, i } = job;
-    const [h, sub] = (PAD && i === 3 && c.pad4) || c.f[i];
+    const [h, sub] = (i === 3 && (TAB ? c.tab4 : PAD && c.pad4)) || c.f[i];
     const rtl = /^(ar|he)/.test(k), cls = /^(ja|ko|zh)/.test(k) ? "nospace" : /^(th|hi)/.test(k) ? "tall" : "";
     await p.setContent(`<!doctype html><html lang="${k}"><head><meta charset="utf-8"><style>${css}</style></head><body><div class="shot ${cls}"><div class="cap" dir="${rtl ? "rtl" : "ltr"}"><h1>${words(i === 3 ? h.replace(/([?؟;]) /, "$1|") : h)}</h1><p>${words(sub)}</p>${i === 0 ? FLAGS : ""}</div>
       <div class="phone"><div class="scr"><div class="ui"><div class="bar"><span>9:41</span><span><svg width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#020817"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#020817"/><rect x="21.5" y="4" width="1.6" height="4" rx=".8" fill="#020817"/></svg></span></div>
-      ${PAD ? `<div class="tabs"><div>${TABS[c.ui ?? "en"].map((t, n) => `<span class="${n ? "" : "on"}">${t}</span>`).join("")}</div></div>` : ""}<div class="top"><img src="${mark}">InternationalCall.co${ic("menu", 21)}</div>${s}</div><div class="isl"></div></div></div></div></body></html>`, { waitUntil: "load" });
+      ${PAD && !TAB ? `<div class="tabs"><div>${TABS[c.ui ?? "en"].map((t, n) => `<span class="${n ? "" : "on"}">${t}</span>`).join("")}</div></div>` : ""}<div class="top"><img src="${mark}">InternationalCall.co${ic("menu", 21)}</div>${s}</div><div class="isl"></div></div></div></div></body></html>`, { waitUntil: "load" });
     await p.evaluate(() => document.fonts.ready);
     // The biggest letters that keep the claim within three lines, every word whole.
-    const size = await p.evaluate(() => {
+    const size = await p.evaluate((wide) => {
       const h1 = document.querySelector("h1"), cap = document.querySelector(".cap"), sub = document.querySelector(".cap p");
-      for (let px = document.documentElement.lang === "ar-SA" ? 80 : 62; px >= 50; px -= 2) { // the second line on one line where it can be
+      for (let px = document.documentElement.lang === "ar-SA" ? 80 : wide ? 84 : 62; px >= 50; px -= 2) { // the second line on one line where it can be
         sub.style.fontSize = `${px}px`;
         if (sub.offsetHeight < px * 1.8) break;
         if (px === 50) sub.style.fontSize = "60px";
       }
-      for (let px = 200; px > 90; px -= 4) {
+      for (let px = wide ? 250 : 200; px > 90; px -= 4) {
         h1.style.fontSize = `${px}px`;
         const lh = parseFloat(getComputedStyle(h1).lineHeight), lines = Math.round(h1.offsetHeight / lh);
-        if (lines <= 3 && h1.scrollWidth <= h1.clientWidth && h1.offsetHeight + sub.offsetHeight + 34 + (cap.querySelector(".flags") ? 156 : 0) <= cap.clientHeight) return px;
+        if (lines <= 3 && h1.scrollWidth <= h1.clientWidth && h1.offsetHeight + sub.offsetHeight + 34 + (cap.querySelector(".flags") ? (wide ? 214 : 156) : 0) <= cap.clientHeight) return px;
       }
       return 0;
-    });
+    }, TAB);
     const wide = await p.evaluate(() => [...document.querySelectorAll(".no,.nu .n,.go,.ttl,.b big,.ring h2,.fr>div,.btns div")].filter((e) => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline-flex").map((e) => e.className || e.tagName));
     if (!size || wide.length) report.push(`${k} ${NAMES[i]}: letters ${size} too wide ${wide}`);
     mkdirSync(join(out, k), { recursive: true });
