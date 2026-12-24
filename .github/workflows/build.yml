@@ -5,13 +5,17 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: The machine for the iPhone and iPad app (macos-26, macos-15 or macos-15-intel)
+        default: macos-15-intel
 permissions:
   contents: write
 jobs:
   build:
-    # Which of the two starts sooner changes by the day (both carry Xcode 26): on 23 Dec 2026 two macos-26 jobs waited 19
-    # minutes, on 24 Dec a macos-15 one did while macos-26 started within seconds. Switch when one stays queued.
-    runs-on: macos-26
+    # Which machine starts sooner changes by the hour (all carry Xcode 26): on 23 and 24 Dec 2026 jobs waited 19 minutes and
+    # more on macos-26 and macos-15 by turns. When a push stays queued, run it by hand on another machine.
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     steps:
       - uses: actions/checkout@v4
       - name: Newest Xcode
@@ -35,6 +39,7 @@ jobs:
           if [ -f out/InternationalCall.app.zip ]; then FILES="$FILES out/InternationalCall.app.zip"; fi
           gh release create "build-${{ github.run_number }}" $FILES --title "Build ${{ github.run_number }}" --notes "${{ job.status }} at ${{ github.sha }}" --prerelease
   mac:
+    if: github.event_name == 'push'
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4

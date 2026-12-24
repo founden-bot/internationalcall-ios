@@ -38,7 +38,7 @@ APP_STORE_LOCALES = (
 )
 WRITTEN_ELSEWHERE = ("en-US", "es-MX", "es-ES", "pt-BR", "fr-FR")  # listing.py, locales.py
 
-AR_SA_DESCRIPTION = """اتصل بأهلك من أي مكان في العالم: الهاتف الأرضي لعائلتك، أو بنكك، أو جهة حكومية، أو رقم أمريكي مجاني 1-800، من هاتف iPhone عبر الواي فاي أو بيانات الجوال.
+AR_SA_DESCRIPTION = """اتصل بأهلك من أي مكان في العالم: الهاتف الأرضي لعائلتك، أو بنكك، أو جهة حكومية، أو رقم أمريكي مجاني 1-800، من iPhone أو iPad عبر الواي فاي أو بيانات الجوال.
 
 يُجري InternationalCall مكالمات هاتفية حقيقية إلى الهواتف المحمولة والأرضية في أكثر من 200 دولة. يرد الشخص أو المكتب الذي تتصل به من هاتفه العادي، ولا يحتاج إلى أي تطبيق.
 
@@ -55,7 +55,7 @@ AR_SA_DESCRIPTION = """اتصل بأهلك من أي مكان في العالم:
 
 لا يستطيع InternationalCall الاتصال بأرقام الطوارئ (911 و112 و999). احتفظ دائمًا بهاتف عادي لحالات الطوارئ."""
 
-BN_BD_DESCRIPTION = """পৃথিবীর যেকোনো জায়গা থেকে দেশে কল করুন: পরিবারের ল্যান্ডফোন, আপনার ব্যাংক, কোনো সরকারি অফিস বা আমেরিকার টোল-ফ্রি 1-800 নম্বর, আপনার iPhone থেকে Wi-Fi বা মোবাইল ডেটা দিয়ে।
+BN_BD_DESCRIPTION = """পৃথিবীর যেকোনো জায়গা থেকে দেশে কল করুন: পরিবারের ল্যান্ডফোন, আপনার ব্যাংক, কোনো সরকারি অফিস বা আমেরিকার টোল-ফ্রি 1-800 নম্বর, আপনার iPhone/iPad থেকে Wi-Fi বা মোবাইল ডেটা দিয়ে।
 
 InternationalCall 200টিরও বেশি দেশের মোবাইল ও ল্যান্ডফোনে আসল ফোন কল করে। যাঁকে বা যে অফিসে কল করছেন, তাঁরা নিজেদের সাধারণ ফোনেই ধরবেন, কোনো অ্যাপ লাগবে না।
 
@@ -72,7 +72,7 @@ InternationalCall 200টিরও বেশি দেশের মোবাই�
 
 InternationalCall জরুরি নম্বরে (999, 112, 911) কল করতে পারে না। জরুরি প্রয়োজনের জন্য সবসময় একটি সাধারণ ফোন সাথে রাখুন।"""
 
-CA_DESCRIPTION = """Truca a casa des de qualsevol lloc del món: al fix de la teva família, al teu banc, a una oficina de l'administració o a un número gratuït 1-800 dels Estats Units, des del teu iPhone per wifi o dades mòbils.
+CA_DESCRIPTION = """Truca a casa des de qualsevol lloc del món: al fix de la teva família, al teu banc, a una oficina de l'administració o a un número gratuït 1-800 dels Estats Units, des del teu iPhone o iPad per wifi o dades mòbils.
 
 InternationalCall fa trucades telefòniques reals a mòbils i fixos de més de 200 països. La persona o l'oficina a qui truques respon des del seu telèfon de sempre i no necessita cap app.
 
@@ -89,7 +89,7 @@ Sense contracte, sense targeta SIM i sense número propi. El teu saldo i les tev
 
 InternationalCall no pot trucar a números d'emergència (112, 911). Tingues sempre a mà un telèfon normal per a les emergències."""
 
-ZH_HANS_DESCRIPTION = """在世界任何地方都能打国际电话：打给家人的座机、你的银行、政府部门，或美国的 1-800 免费电话，用 iPhone 通过 Wi-Fi 或移动数据就能拨打。
+ZH_HANS_DESCRIPTION = """在世界任何地方都能打国际电话：打给家人的座机、你的银行、政府部门，或美国的 1-800 免费电话，用 iPhone 或 iPad 通过 Wi-Fi 或移动数据就能拨打。
 
 InternationalCall 拨打的是真正的电话，可以打到 200 多个国家和地区的手机和座机。你打给的人或机构用平常的电话直接接听，不需要安装任何应用。
 
@@ -106,7 +106,7 @@ InternationalCall 拨打的是真正的电话，可以打到 200 多个国家和
 
 InternationalCall 无法拨打紧急电话（如 112、911、999）。请始终备好一部普通电话以应对紧急情况。"""
 
-ZH_HANT_DESCRIPTION = """在世界任何地方都能打電話回家：打給家裡的市話、你的銀行、政府機關，或美國的 1-800 免付費電話，用 iPhone 透過 Wi-Fi 或行動數據就能撥打。
+ZH_HANT_DESCRIPTION = """在世界任何地方都能打電話回家：打給家裡的市話、你的銀行、政府機關，或美國的 1-800 免付費電話，用 iPhone 或 iPad 透過 Wi-Fi 或行動數據就能撥打。
 
 InternationalCall 撥打的是真正的電話，可以打到 200 多個國家和地區的手機和市話。你打給的人或機構用平常的電話直接接聽，不需要安裝任何 App。
 
@@ -123,7 +123,7 @@ InternationalCall 撥打的是真正的電話，可以打到 200 多個國家和
 
 InternationalCall 無法撥打緊急電話（如 110、119、999、112、911）。請隨時準備一支一般電話以備緊急情況。"""
 
-HR_DESCRIPTION = """Nazovite kući s bilo kojeg mjesta na svijetu: fiksni telefon obitelji, svoju banku, državni ured ili američki besplatni broj 1-800, sa svog iPhonea putem Wi-Fi mreže ili mobilnih podataka.
+HR_DESCRIPTION = """Nazovite kući s bilo kojeg mjesta na svijetu: fiksni telefon obitelji, svoju banku, državni ured ili američki besplatni broj 1-800, sa svog iPhonea ili iPada putem Wi-Fi mreže ili mobilnih podataka.
 
 InternationalCall obavlja prave telefonske pozive na mobitele i fiksne brojeve u više od 200 zemalja. Osoba ili ured koji zovete javlja se na svoj obični telefon i ne treba nikakvu aplikaciju.
 
@@ -140,7 +140,7 @@ Bez ugovora, bez SIM kartice i bez vlastitog broja. Vaš kredit i pozivi spremlj
 
 InternationalCall ne može zvati brojeve za hitne slučajeve (112, 192, 911). Za hitne slučajeve uvijek imajte pri ruci običan telefon."""
 
-CS_DESCRIPTION = """Volejte domů odkudkoli na světě: na pevnou linku rodiny, do své banky, na úřad nebo na americké bezplatné číslo 1-800, ze svého iPhonu přes Wi-Fi nebo mobilní data.
+CS_DESCRIPTION = """Volejte domů odkudkoli na světě: na pevnou linku rodiny, do své banky, na úřad nebo na americké bezplatné číslo 1-800, ze svého iPhonu nebo iPadu přes Wi-Fi nebo mobilní data.
 
 InternationalCall uskutečňuje skutečné telefonní hovory na mobily a pevné linky ve více než 200 zemích. Člověk nebo úřad, kterému voláte, to zvedne na svém běžném telefonu a nepotřebuje žádnou aplikaci.
 
@@ -157,7 +157,7 @@ Bez smlouvy, bez SIM karty a bez vlastního čísla. Váš kredit a hovory jsou 
 
 InternationalCall neumí volat na tísňová čísla (112, 155, 911). Na tísňová volání mějte vždy po ruce běžný telefon."""
 
-DA_DESCRIPTION = """Ring hjem fra hele verden: til din families fastnettelefon, din bank, et offentligt kontor eller et amerikansk gratisnummer på 1-800, fra din iPhone over wifi eller mobildata.
+DA_DESCRIPTION = """Ring hjem fra hele verden: til din families fastnettelefon, din bank, et offentligt kontor eller et amerikansk gratisnummer på 1-800, fra din iPhone eller iPad over wifi eller mobildata.
 
 InternationalCall foretager rigtige telefonopkald til mobiler og fastnet i mere end 200 lande. Den person eller det kontor, du ringer til, svarer på sin almindelige telefon og skal ikke bruge nogen app.
 
@@ -174,7 +174,7 @@ Ingen kontrakt, intet SIM-kort og intet eget telefonnummer. Din kredit og dine o
 
 InternationalCall kan ikke ringe til alarmnumre (112, 911). Hav altid en almindelig telefon til nødsituationer."""
 
-NL_NL_DESCRIPTION = """Bel naar huis vanaf elke plek ter wereld: de vaste lijn van je familie, je bank, een overheidsinstantie of een gratis 1-800-nummer in de VS, vanaf je iPhone via wifi of mobiele data.
+NL_NL_DESCRIPTION = """Bel naar huis vanaf elke plek ter wereld: de vaste lijn van je familie, je bank, een overheidsinstantie of een gratis 1-800-nummer in de VS, vanaf je iPhone of iPad via wifi of mobiele data.
 
 InternationalCall voert echte telefoongesprekken naar mobiele en vaste nummers in meer dan 200 landen. De persoon of instantie die je belt, neemt gewoon op met de eigen telefoon en heeft geen app nodig.
 
@@ -191,7 +191,7 @@ Geen contract, geen simkaart en geen eigen telefoonnummer nodig. Je tegoed en je
 
 InternationalCall kan geen alarmnummers bellen (112, 911). Houd voor noodgevallen altijd een gewone telefoon bij de hand."""
 
-EN_AU_DESCRIPTION = """Call home from any country outside the US: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
+EN_AU_DESCRIPTION = """Call home from any country outside the US: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone or iPad over Wi-Fi or mobile data.
 
 InternationalCall places real phone calls to mobiles and landlines in more than 200 countries. The person or office you call answers on their ordinary phone and needs no app.
 
@@ -208,7 +208,7 @@ No contract, no SIM card, no phone number of your own needed. Your credit and ca
 
 InternationalCall cannot call emergency numbers (000, 112, 911). Always keep a normal phone for emergencies."""
 
-EN_CA_DESCRIPTION = """Call home from any country outside the US: your family's landline, your bank, a government office or a Canadian or US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
+EN_CA_DESCRIPTION = """Call home from any country outside the US: your family's landline, your bank, a government office or a Canadian or US toll-free 1-800 number, from your iPhone or iPad over Wi-Fi or mobile data.
 
 InternationalCall places real phone calls to cellphones and landlines in more than 200 countries. The person or office you call answers on their ordinary phone and needs no app.
 
@@ -225,7 +225,7 @@ No contract, no SIM card, no phone number of your own needed. Your credit and ca
 
 InternationalCall cannot call emergency numbers (911, 112). Always keep a normal phone for emergencies."""
 
-EN_GB_DESCRIPTION = """Ring home from any country outside the US: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone over Wi-Fi or mobile data.
+EN_GB_DESCRIPTION = """Ring home from any country outside the US: your family's landline, your bank, a government office or a US toll-free 1-800 number, from your iPhone or iPad over Wi-Fi or mobile data.
 
 InternationalCall places real phone calls to mobiles and landlines in more than 200 countries. The person or office you ring answers on their ordinary phone and needs no app.
 
@@ -242,7 +242,7 @@ No contract, no SIM card, no phone number of your own needed. Your credit and ca
 
 InternationalCall cannot call emergency numbers (999, 112, 911). Always keep a normal phone for emergencies."""
 
-FI_DESCRIPTION = """Soita kotiin mistä päin maailmaa tahansa: perheesi lankapuhelimeen, pankkiisi, virastoon tai Yhdysvaltojen maksuttomaan 1-800-numeroon, iPhonellasi Wi-Fin tai mobiilidatan kautta.
+FI_DESCRIPTION = """Soita kotiin mistä päin maailmaa tahansa: perheesi lankapuhelimeen, pankkiisi, virastoon tai Yhdysvaltojen maksuttomaan 1-800-numeroon, iPhonellasi tai iPadillasi Wi-Fin tai mobiilidatan kautta.
 
 InternationalCall soittaa oikeita puheluita matkapuhelimiin ja lankapuhelimiin yli 200 maassa. Henkilö tai virasto, jolle soitat, vastaa tavallisella puhelimellaan eikä tarvitse mitään sovellusta.
 
@@ -259,7 +259,7 @@ Ei sopimusta, ei SIM-korttia eikä omaa puhelinnumeroa. Saldosi ja puhelusi säi
 
 InternationalCall ei voi soittaa hätänumeroihin (112, 911). Pidä hätätilanteita varten aina mukana tavallinen puhelin."""
 
-FR_CA_DESCRIPTION = """Appelez chez vous de n'importe où dans le monde : le fixe de votre famille, votre banque ou votre caisse, un bureau du gouvernement ou un numéro sans frais 1-800 du Canada ou des États-Unis, depuis votre iPhone par Wi-Fi ou données cellulaires.
+FR_CA_DESCRIPTION = """Appelez chez vous de n'importe où dans le monde : le fixe de votre famille, votre banque ou votre caisse, un bureau du gouvernement ou un numéro sans frais 1-800 du Canada ou des États-Unis, depuis votre iPhone ou iPad par Wi-Fi ou données cellulaires.
 
 InternationalCall fait de vrais appels vers les cellulaires et les fixes de plus de 200 pays. La personne ou le bureau que vous appelez répond sur son téléphone habituel et n'a besoin d'aucune application.
 
@@ -276,7 +276,7 @@ Sans contrat, sans carte SIM, sans numéro à vous. Votre crédit et vos appels 
 
 InternationalCall ne peut pas appeler les numéros d'urgence (911, 112). Gardez toujours un téléphone ordinaire pour les urgences."""
 
-DE_DE_DESCRIPTION = """Rufen Sie von überall auf der Welt zu Hause an: das Festnetz Ihrer Familie, Ihre Bank, eine Behörde oder eine gebührenfreie 1-800-Nummer in den USA, von Ihrem iPhone über WLAN oder mobile Daten.
+DE_DE_DESCRIPTION = """Rufen Sie von überall auf der Welt zu Hause an: das Festnetz Ihrer Familie, Ihre Bank, eine Behörde oder eine gebührenfreie 1-800-Nummer in den USA, von Ihrem iPhone oder iPad über WLAN oder mobile Daten.
 
 InternationalCall führt echte Telefonate zu Handys und Festnetzanschlüssen in mehr als 200 Ländern. Die Person oder Stelle, die Sie anrufen, nimmt an ihrem normalen Telefon ab und braucht keine App.
 
@@ -293,7 +293,7 @@ Kein Vertrag, keine SIM-Karte und keine eigene Rufnummer nötig. Ihr Guthaben un
 
 InternationalCall kann keine Notrufnummern anrufen (112, 110, 911). Halten Sie für Notfälle immer ein normales Telefon bereit."""
 
-EL_DESCRIPTION = """Πάρτε τηλέφωνο στο σπίτι από οπουδήποτε στον κόσμο: στο σταθερό της οικογένειάς σας, στην τράπεζά σας, σε μια δημόσια υπηρεσία ή σε έναν αμερικανικό αριθμό χωρίς χρέωση 1-800, από το iPhone σας μέσω Wi-Fi ή δεδομένων κινητής.
+EL_DESCRIPTION = """Πάρτε τηλέφωνο στο σπίτι από οπουδήποτε στον κόσμο: στο σταθερό της οικογένειάς σας, στην τράπεζά σας, σε μια δημόσια υπηρεσία ή σε έναν αμερικανικό αριθμό χωρίς χρέωση 1-800, από το iPhone ή το iPad σας μέσω Wi-Fi ή δεδομένων κινητής.
 
 Το InternationalCall κάνει πραγματικές τηλεφωνικές κλήσεις σε κινητά και σταθερά σε περισσότερες από 200 χώρες. Το άτομο ή η υπηρεσία που καλείτε απαντά από το κανονικό του τηλέφωνο και δεν χρειάζεται καμία εφαρμογή.
 
@@ -310,7 +310,7 @@ EL_DESCRIPTION = """Πάρτε τηλέφωνο στο σπίτι από οπο�
 
 Το InternationalCall δεν μπορεί να καλέσει αριθμούς έκτακτης ανάγκης (112, 100, 911). Έχετε πάντα ένα κανονικό τηλέφωνο για επείγουσες περιπτώσεις."""
 
-GU_IN_DESCRIPTION = """દુનિયામાં ક્યાંયથી પણ ઘરે કૉલ કરો: પરિવારનો લેન્ડલાઇન, તમારી બેંક, કોઈ સરકારી કચેરી કે અમેરિકાનો ટોલ-ફ્રી 1-800 નંબર, તમારા iPhoneથી Wi-Fi કે મોબાઇલ ડેટા દ્વારા.
+GU_IN_DESCRIPTION = """દુનિયામાં ક્યાંયથી પણ ઘરે કૉલ કરો: પરિવારનો લેન્ડલાઇન, તમારી બેંક, કોઈ સરકારી કચેરી કે અમેરિકાનો ટોલ-ફ્રી 1-800 નંબર, તમારા iPhone/iPadથી Wi-Fi કે મોબાઇલ ડેટા દ્વારા.
 
 InternationalCall 200થી વધુ દેશોના મોબાઇલ અને લેન્ડલાઇન નંબર પર સાચા ફોન કૉલ કરે છે. તમે જે વ્યક્તિ કે કચેરીને કૉલ કરો તે પોતાના સામાન્ય ફોન પર જ ઉપાડે છે; તેમને કોઈ ઍપની જરૂર નથી.
 
@@ -327,7 +327,7 @@ InternationalCall 200થી વધુ દેશોના મોબાઇલ અ�
 
 InternationalCall ઇમરજન્સી નંબર (112, 911) પર કૉલ કરી શકતું નથી. ઇમરજન્સી માટે હંમેશા એક સામાન્ય ફોન સાથે રાખો."""
 
-HE_DESCRIPTION = """מתקשרים הביתה מכל מקום בעולם: לטלפון הקווי של המשפחה, לבנק, למשרד ממשלתי או למספר חיוג חינם אמריקאי 1-800, מה-iPhone דרך Wi-Fi או גלישה סלולרית.
+HE_DESCRIPTION = """מתקשרים הביתה מכל מקום בעולם: לטלפון הקווי של המשפחה, לבנק, למשרד ממשלתי או למספר חיוג חינם אמריקאי 1-800, מה-iPhone או מה-iPad דרך Wi-Fi או גלישה סלולרית.
 
 InternationalCall מבצע שיחות טלפון אמיתיות לניידים ולקווים נייחים ביותר מ-200 מדינות. האדם או המשרד שאליו מתקשרים עונה בטלפון הרגיל שלו ולא צריך שום אפליקציה.
 
@@ -344,7 +344,7 @@ InternationalCall מבצע שיחות טלפון אמיתיות לניידים �
 
 InternationalCall לא יכול לחייג למספרי חירום (100, 101, 112, 911). תמיד החזיקו טלפון רגיל למקרי חירום."""
 
-HI_DESCRIPTION = """दुनिया में कहीं से भी घर कॉल करें: परिवार का लैंडलाइन, आपका बैंक, कोई सरकारी दफ़्तर या अमेरिका का टोल-फ़्री 1-800 नंबर, अपने iPhone से Wi-Fi या मोबाइल डेटा पर।
+HI_DESCRIPTION = """दुनिया में कहीं से भी घर कॉल करें: परिवार का लैंडलाइन, आपका बैंक, कोई सरकारी दफ़्तर या अमेरिका का टोल-फ़्री 1-800 नंबर, अपने iPhone या iPad से Wi-Fi या मोबाइल डेटा पर।
 
 InternationalCall 200 से ज़्यादा देशों के मोबाइल और लैंडलाइन नंबरों पर असली फ़ोन कॉल करता है। जिस व्यक्ति या दफ़्तर को आप कॉल करते हैं, वह अपने सामान्य फ़ोन पर ही कॉल उठाता है, उसे किसी ऐप की ज़रूरत नहीं।
 
@@ -361,7 +361,7 @@ InternationalCall 200 से ज़्यादा देशों के मो
 
 InternationalCall इमरजेंसी नंबरों (112, 911) पर कॉल नहीं कर सकता। इमरजेंसी के लिए हमेशा एक सामान्य फ़ोन साथ रखें।"""
 
-HU_DESCRIPTION = """Telefonálj haza a világ bármely pontjáról: a családod vezetékes telefonjára, a bankodba, egy hivatalba vagy egy amerikai ingyenes 1-800-as számra, az iPhone-odról Wi-Fi-n vagy mobilneten.
+HU_DESCRIPTION = """Telefonálj haza a világ bármely pontjáról: a családod vezetékes telefonjára, a bankodba, egy hivatalba vagy egy amerikai ingyenes 1-800-as számra, az iPhone-odról vagy iPadedről Wi-Fi-n vagy mobilneten.
 
 Az InternationalCall valódi telefonhívásokat indít mobil- és vezetékes számokra több mint 200 országban. Akit vagy amelyik hivatalt hívod, a saját megszokott telefonján veszi fel, és nem kell hozzá semmilyen alkalmazás.
 
@@ -378,7 +378,7 @@ Nincs szerződés, nem kell SIM-kártya és saját telefonszám sem. Az egyenleg
 
 Az InternationalCall nem tud segélyhívó számokat hívni (112, 911). Vészhelyzetekre mindig legyen kéznél egy hagyományos telefon."""
 
-ID_DESCRIPTION = """Telepon ke rumah dari mana saja di dunia: telepon rumah keluarga Anda, bank Anda, kantor pemerintah, atau nomor bebas pulsa 1-800 Amerika Serikat, dari iPhone Anda lewat Wi-Fi atau data seluler.
+ID_DESCRIPTION = """Telepon ke rumah dari mana saja di dunia: telepon rumah keluarga Anda, bank Anda, kantor pemerintah, atau nomor bebas pulsa 1-800 Amerika Serikat, dari iPhone atau iPad Anda lewat Wi-Fi atau data seluler.
 
 InternationalCall melakukan panggilan telepon sungguhan ke ponsel dan telepon rumah di lebih dari 200 negara. Orang atau kantor yang Anda hubungi menjawab di telepon biasanya dan tidak perlu aplikasi apa pun.
 
@@ -395,7 +395,7 @@ Tanpa kontrak, tanpa kartu SIM, dan tanpa nomor telepon sendiri. Saldo dan riway
 
 InternationalCall tidak bisa menelepon nomor darurat (112, 110, 911). Selalu siapkan telepon biasa untuk keadaan darurat."""
 
-IT_DESCRIPTION = """Chiama casa da qualsiasi parte del mondo: il fisso della tua famiglia, la tua banca, un ufficio pubblico o un numero verde 1-800 degli Stati Uniti, dal tuo iPhone con il Wi-Fi o i dati mobili.
+IT_DESCRIPTION = """Chiama casa da qualsiasi parte del mondo: il fisso della tua famiglia, la tua banca, un ufficio pubblico o un numero verde 1-800 degli Stati Uniti, dal tuo iPhone o iPad con il Wi-Fi o i dati mobili.
 
 InternationalCall fa vere telefonate verso cellulari e fissi in oltre 200 paesi. La persona o l'ufficio che chiami risponde dal suo solito telefono e non ha bisogno di nessuna app.
 
@@ -412,7 +412,7 @@ Nessun contratto, nessuna SIM e nessun numero tuo. Il tuo credito e le tue chiam
 
 InternationalCall non può chiamare i numeri di emergenza (112, 911). Tieni sempre a portata di mano un telefono normale per le emergenze."""
 
-JA_DESCRIPTION = """世界のどこからでも実家に電話できます。家族の固定電話、銀行、役所、アメリカのフリーダイヤル（1-800番号）にも、iPhoneからWi-Fiやモバイルデータでかけられます。
+JA_DESCRIPTION = """世界のどこからでも実家に電話できます。家族の固定電話、銀行、役所、アメリカのフリーダイヤル（1-800番号）にも、iPhoneやiPadからWi-Fiやモバイルデータでかけられます。
 
 InternationalCallは、200以上の国と地域の携帯電話と固定電話に本物の電話をかけます。かけた相手や窓口はいつもの電話で受けるだけで、アプリは必要ありません。
 
@@ -429,7 +429,7 @@ InternationalCallは、200以上の国と地域の携帯電話と固定電話に
 
 InternationalCallは緊急通報番号（110、119、112、911）には発信できません。緊急時のために、必ず通常の電話もお持ちください。"""
 
-KN_IN_DESCRIPTION = """ಜಗತ್ತಿನ ಎಲ್ಲಿಂದಲಾದರೂ ಮನೆಗೆ ಕರೆ ಮಾಡಿ: ಕುಟುಂಬದ ಲ್ಯಾಂಡ್‌ಲೈನ್, ನಿಮ್ಮ ಬ್ಯಾಂಕ್, ಯಾವುದೇ ಸರ್ಕಾರಿ ಕಚೇರಿ ಅಥವಾ ಅಮೆರಿಕದ ಟೋಲ್-ಫ್ರೀ 1-800 ನಂಬರ್, ನಿಮ್ಮ iPhone ನಿಂದ Wi-Fi ಅಥವಾ ಮೊಬೈಲ್ ಡೇಟಾ ಮೂಲಕ.
+KN_IN_DESCRIPTION = """ಜಗತ್ತಿನ ಎಲ್ಲಿಂದಲಾದರೂ ಮನೆಗೆ ಕರೆ ಮಾಡಿ: ಕುಟುಂಬದ ಲ್ಯಾಂಡ್‌ಲೈನ್, ನಿಮ್ಮ ಬ್ಯಾಂಕ್, ಯಾವುದೇ ಸರ್ಕಾರಿ ಕಚೇರಿ ಅಥವಾ ಅಮೆರಿಕದ ಟೋಲ್-ಫ್ರೀ 1-800 ನಂಬರ್, ನಿಮ್ಮ iPhone/iPad ನಿಂದ Wi-Fi ಅಥವಾ ಮೊಬೈಲ್ ಡೇಟಾ ಮೂಲಕ.
 
 InternationalCall 200ಕ್ಕೂ ಹೆಚ್ಚು ದೇಶಗಳ ಮೊಬೈಲ್ ಮತ್ತು ಲ್ಯಾಂಡ್‌ಲೈನ್ ನಂಬರ್‌ಗಳಿಗೆ ನಿಜವಾದ ಫೋನ್ ಕರೆಗಳನ್ನು ಮಾಡುತ್ತದೆ. ನೀವು ಕರೆ ಮಾಡುವ ವ್ಯಕ್ತಿ ಅಥವಾ ಕಚೇರಿ ತಮ್ಮ ಸಾಮಾನ್ಯ ಫೋನ್‌ನಲ್ಲೇ ಉತ್ತರಿಸುತ್ತಾರೆ; ಅವರಿಗೆ ಯಾವುದೇ ಆ್ಯಪ್ ಬೇಕಿಲ್ಲ.
 
@@ -446,7 +446,7 @@ InternationalCall 200ಕ್ಕೂ ಹೆಚ್ಚು ದೇಶಗಳ ಮೊಬ�
 
 InternationalCall ತುರ್ತು ನಂಬರ್‌ಗಳಿಗೆ (112, 911) ಕರೆ ಮಾಡಲಾಗುವುದಿಲ್ಲ. ತುರ್ತು ಸಂದರ್ಭಗಳಿಗಾಗಿ ಯಾವಾಗಲೂ ಒಂದು ಸಾಮಾನ್ಯ ಫೋನ್ ಇಟ್ಟುಕೊಳ್ಳಿ."""
 
-KO_DESCRIPTION = """세계 어디서나 집에 전화하세요. 가족의 집 전화, 은행, 관공서, 미국의 1-800 수신자 부담 번호까지 iPhone에서 Wi-Fi나 모바일 데이터로 걸 수 있습니다.
+KO_DESCRIPTION = """세계 어디서나 집에 전화하세요. 가족의 집 전화, 은행, 관공서, 미국의 1-800 수신자 부담 번호까지 iPhone이나 iPad에서 Wi-Fi나 모바일 데이터로 걸 수 있습니다.
 
 InternationalCall은 200개가 넘는 나라의 휴대폰과 유선전화로 진짜 전화를 겁니다. 전화를 받는 사람이나 기관은 평소 쓰는 전화로 받으면 되고, 앱이 필요 없습니다.
 
@@ -463,7 +463,7 @@ InternationalCall은 200개가 넘는 나라의 휴대폰과 유선전화로 진
 
 InternationalCall은 긴급 전화(112, 119, 911)를 걸 수 없습니다. 긴급 상황에 대비해 항상 일반 전화를 갖고 계세요."""
 
-MS_DESCRIPTION = """Telefon ke rumah dari mana-mana sahaja di dunia: talian tetap keluarga anda, bank anda, pejabat kerajaan atau nombor bebas tol 1-800 Amerika Syarikat, dari iPhone anda melalui Wi-Fi atau data mudah alih.
+MS_DESCRIPTION = """Telefon ke rumah dari mana-mana sahaja di dunia: talian tetap keluarga anda, bank anda, pejabat kerajaan atau nombor bebas tol 1-800 Amerika Syarikat, dari iPhone atau iPad anda melalui Wi-Fi atau data mudah alih.
 
 InternationalCall membuat panggilan telefon sebenar ke telefon bimbit dan talian tetap di lebih 200 negara. Orang atau pejabat yang anda hubungi menjawab di telefon biasa mereka dan tidak memerlukan sebarang aplikasi.
 
@@ -480,7 +480,7 @@ Tanpa kontrak, tanpa kad SIM dan tanpa nombor telefon sendiri. Kredit dan panggi
 
 InternationalCall tidak boleh membuat panggilan ke nombor kecemasan (999, 112, 911). Sentiasa sediakan telefon biasa untuk kecemasan."""
 
-ML_IN_DESCRIPTION = """ലോകത്ത് എവിടെനിന്നും നാട്ടിലേക്ക് വിളിക്കാം: വീട്ടിലെ ലാൻഡ്‌ലൈൻ, നിങ്ങളുടെ ബാങ്ക്, ഒരു സർക്കാർ ഓഫീസ്, അല്ലെങ്കിൽ അമേരിക്കയിലെ ടോൾ ഫ്രീ 1-800 നമ്പർ, നിങ്ങളുടെ iPhone-ൽ നിന്ന് Wi-Fi അല്ലെങ്കിൽ മൊബൈൽ ഡാറ്റ വഴി.
+ML_IN_DESCRIPTION = """ലോകത്ത് എവിടെനിന്നും നാട്ടിലേക്ക് വിളിക്കാം: വീട്ടിലെ ലാൻഡ്‌ലൈൻ, നിങ്ങളുടെ ബാങ്ക്, ഒരു സർക്കാർ ഓഫീസ്, അല്ലെങ്കിൽ അമേരിക്കയിലെ ടോൾ ഫ്രീ 1-800 നമ്പർ, നിങ്ങളുടെ iPhone/iPad-ൽ നിന്ന് Wi-Fi അല്ലെങ്കിൽ മൊബൈൽ ഡാറ്റ വഴി.
 
 InternationalCall 200-ലധികം രാജ്യങ്ങളിലെ മൊബൈൽ, ലാൻഡ്‌ലൈൻ നമ്പറുകളിലേക്ക് യഥാർത്ഥ ഫോൺ കോളുകൾ ചെയ്യുന്നു. നിങ്ങൾ വിളിക്കുന്ന ആളോ ഓഫീസോ സാധാരണ ഫോണിൽ തന്നെ എടുക്കും; അവർക്ക് ഒരു ആപ്പും വേണ്ട.
 
@@ -497,7 +497,7 @@ InternationalCall 200-ലധികം രാജ്യങ്ങളിലെ മ�
 
 InternationalCall-ന് എമർജൻസി നമ്പറുകളിലേക്ക് (112, 911) വിളിക്കാനാകില്ല. അടിയന്തര ആവശ്യങ്ങൾക്കായി എപ്പോഴും ഒരു സാധാരണ ഫോൺ കരുതുക."""
 
-MR_IN_DESCRIPTION = """जगात कुठूनही घरी कॉल करा: कुटुंबाचा लँडलाइन, तुमची बँक, एखादे सरकारी कार्यालय किंवा अमेरिकेचा टोल-फ्री 1-800 नंबर, तुमच्या iPhone वरून Wi-Fi किंवा मोबाइल डेटाद्वारे.
+MR_IN_DESCRIPTION = """जगात कुठूनही घरी कॉल करा: कुटुंबाचा लँडलाइन, तुमची बँक, एखादे सरकारी कार्यालय किंवा अमेरिकेचा टोल-फ्री 1-800 नंबर, तुमच्या iPhone/iPad वरून Wi-Fi किंवा मोबाइल डेटाद्वारे.
 
 InternationalCall 200 पेक्षा जास्त देशांतील मोबाइल आणि लँडलाइन नंबरवर खरे फोन कॉल करते. तुम्ही ज्या व्यक्तीला किंवा कार्यालयाला कॉल करता ते त्यांच्या नेहमीच्या फोनवरच उचलतात; त्यांना कोणत्याही ॲपची गरज नाही.
 
@@ -514,7 +514,7 @@ InternationalCall 200 पेक्षा जास्त देशांती�
 
 InternationalCall आपत्कालीन नंबरवर (112, 911) कॉल करू शकत नाही. आपत्कालीन परिस्थितीसाठी नेहमी एक साधा फोन जवळ ठेवा."""
 
-NO_DESCRIPTION = """Ring hjem fra hele verden: til familiens fasttelefon, banken din, et offentlig kontor eller et amerikansk gratisnummer på 1-800, fra iPhonen din via wifi eller mobildata.
+NO_DESCRIPTION = """Ring hjem fra hele verden: til familiens fasttelefon, banken din, et offentlig kontor eller et amerikansk gratisnummer på 1-800, fra iPhonen eller iPaden din via wifi eller mobildata.
 
 InternationalCall setter opp ekte telefonsamtaler til mobiler og fasttelefoner i over 200 land. Personen eller kontoret du ringer, svarer på sin vanlige telefon og trenger ingen app.
 
@@ -531,7 +531,7 @@ Ingen kontrakt, uten SIM-kort og uten eget telefonnummer. Kreditten og samtalene
 
 InternationalCall kan ikke ringe nødnumre (112, 113, 911). Ha alltid en vanlig telefon for nødsituasjoner."""
 
-OR_IN_DESCRIPTION = """ଦୁନିଆର ଯେକୌଣସି ସ୍ଥାନରୁ ଘରକୁ କଲ୍ କରନ୍ତୁ: ପରିବାରର ଲ୍ୟାଣ୍ଡଲାଇନ୍, ଆପଣଙ୍କ ବ୍ୟାଙ୍କ, କୌଣସି ସରକାରୀ ଅଫିସ୍ କିମ୍ବା ଆମେରିକାର ଟୋଲ୍-ଫ୍ରି 1-800 ନମ୍ବର, ଆପଣଙ୍କ iPhoneରୁ Wi-Fi କିମ୍ବା ମୋବାଇଲ୍ ଡାଟା ମାଧ୍ୟମରେ।
+OR_IN_DESCRIPTION = """ଦୁନିଆର ଯେକୌଣସି ସ୍ଥାନରୁ ଘରକୁ କଲ୍ କରନ୍ତୁ: ପରିବାରର ଲ୍ୟାଣ୍ଡଲାଇନ୍, ଆପଣଙ୍କ ବ୍ୟାଙ୍କ, କୌଣସି ସରକାରୀ ଅଫିସ୍ କିମ୍ବା ଆମେରିକାର ଟୋଲ୍-ଫ୍ରି 1-800 ନମ୍ବର, ଆପଣଙ୍କ iPhone/iPadରୁ Wi-Fi କିମ୍ବା ମୋବାଇଲ୍ ଡାଟା ମାଧ୍ୟମରେ।
 
 InternationalCall 200ରୁ ଅଧିକ ଦେଶର ମୋବାଇଲ୍ ଓ ଲ୍ୟାଣ୍ଡଲାଇନ୍ ନମ୍ବରକୁ ପ୍ରକୃତ ଫୋନ୍ କଲ୍ କରେ। ଆପଣ ଯେଉଁ ବ୍ୟକ୍ତି ବା ଅଫିସକୁ କଲ୍ କରନ୍ତି, ସେମାନେ ନିଜର ସାଧାରଣ ଫୋନରେ ହିଁ ଉଠାନ୍ତି; ସେମାନଙ୍କୁ କୌଣସି ଆପ୍ ଦରକାର ନାହିଁ।
 
@@ -548,7 +548,7 @@ InternationalCall 200ରୁ ଅଧିକ ଦେଶର ମୋବାଇଲ୍ ଓ 
 
 InternationalCall ଜରୁରୀକାଳୀନ ନମ୍ବର (112, 911)କୁ କଲ୍ କରିପାରିବ ନାହିଁ। ଜରୁରୀ ପରିସ୍ଥିତି ପାଇଁ ସର୍ବଦା ଗୋଟିଏ ସାଧାରଣ ଫୋନ୍ ପାଖରେ ରଖନ୍ତୁ।"""
 
-PL_DESCRIPTION = """Dzwoń do domu z każdego miejsca na świecie: na telefon stacjonarny rodziny, do swojego banku, do urzędu albo na amerykański bezpłatny numer 1-800, ze swojego iPhone'a przez Wi-Fi lub dane komórkowe.
+PL_DESCRIPTION = """Dzwoń do domu z każdego miejsca na świecie: na telefon stacjonarny rodziny, do swojego banku, do urzędu albo na amerykański bezpłatny numer 1-800, ze swojego iPhone'a lub iPada przez Wi-Fi lub dane komórkowe.
 
 InternationalCall wykonuje prawdziwe połączenia telefoniczne na komórki i telefony stacjonarne w ponad 200 krajach. Osoba lub urząd, do którego dzwonisz, odbiera na swoim zwykłym telefonie i nie potrzebuje żadnej aplikacji.
 
@@ -565,7 +565,7 @@ Bez umowy, bez karty SIM i bez własnego numeru. Twoje środki i połączenia s�
 
 InternationalCall nie może dzwonić na numery alarmowe (112, 911). Na nagłe wypadki zawsze miej pod ręką zwykły telefon."""
 
-PT_PT_DESCRIPTION = """Ligue para casa de qualquer parte do mundo: para o telefone fixo da sua família, para o seu banco, para um serviço público ou para um número gratuito 1-800 dos Estados Unidos, a partir do seu iPhone por Wi-Fi ou dados móveis.
+PT_PT_DESCRIPTION = """Ligue para casa de qualquer parte do mundo: para o telefone fixo da sua família, para o seu banco, para um serviço público ou para um número gratuito 1-800 dos Estados Unidos, a partir do seu iPhone ou iPad por Wi-Fi ou dados móveis.
 
 O InternationalCall faz chamadas telefónicas reais para telemóveis e telefones fixos em mais de 200 países. A pessoa ou o serviço para quem liga atende no telefone de sempre e não precisa de nenhuma aplicação.
 
@@ -582,7 +582,7 @@ Sem contrato, sem cartão SIM e sem número próprio. O seu saldo e as suas cham
 
 O InternationalCall não liga para números de emergência (112, 911). Tenha sempre um telefone normal para emergências."""
 
-PA_IN_DESCRIPTION = """ਦੁਨੀਆ ਵਿੱਚ ਕਿਤੋਂ ਵੀ ਘਰ ਕਾਲ ਕਰੋ: ਪਰਿਵਾਰ ਦਾ ਲੈਂਡਲਾਈਨ, ਤੁਹਾਡਾ ਬੈਂਕ, ਕੋਈ ਸਰਕਾਰੀ ਦਫ਼ਤਰ ਜਾਂ ਅਮਰੀਕਾ ਦਾ ਟੋਲ-ਫ੍ਰੀ 1-800 ਨੰਬਰ, ਆਪਣੇ iPhone ਤੋਂ Wi-Fi ਜਾਂ ਮੋਬਾਈਲ ਡਾਟਾ ਰਾਹੀਂ।
+PA_IN_DESCRIPTION = """ਦੁਨੀਆ ਵਿੱਚ ਕਿਤੋਂ ਵੀ ਘਰ ਕਾਲ ਕਰੋ: ਪਰਿਵਾਰ ਦਾ ਲੈਂਡਲਾਈਨ, ਤੁਹਾਡਾ ਬੈਂਕ, ਕੋਈ ਸਰਕਾਰੀ ਦਫ਼ਤਰ ਜਾਂ ਅਮਰੀਕਾ ਦਾ ਟੋਲ-ਫ੍ਰੀ 1-800 ਨੰਬਰ, ਆਪਣੇ iPhone/iPad ਤੋਂ Wi-Fi ਜਾਂ ਮੋਬਾਈਲ ਡਾਟਾ ਰਾਹੀਂ।
 
 InternationalCall 200 ਤੋਂ ਵੱਧ ਦੇਸ਼ਾਂ ਦੇ ਮੋਬਾਈਲ ਅਤੇ ਲੈਂਡਲਾਈਨ ਨੰਬਰਾਂ 'ਤੇ ਅਸਲੀ ਫ਼ੋਨ ਕਾਲਾਂ ਕਰਦਾ ਹੈ। ਜਿਸ ਵਿਅਕਤੀ ਜਾਂ ਦਫ਼ਤਰ ਨੂੰ ਤੁਸੀਂ ਕਾਲ ਕਰਦੇ ਹੋ, ਉਹ ਆਪਣੇ ਆਮ ਫ਼ੋਨ 'ਤੇ ਹੀ ਚੁੱਕਦਾ ਹੈ; ਉਸ ਨੂੰ ਕਿਸੇ ਐਪ ਦੀ ਲੋੜ ਨਹੀਂ।
 
@@ -599,7 +599,7 @@ InternationalCall 200 ਤੋਂ ਵੱਧ ਦੇਸ਼ਾਂ ਦੇ ਮੋਬਾ
 
 InternationalCall ਐਮਰਜੈਂਸੀ ਨੰਬਰਾਂ (112, 911) 'ਤੇ ਕਾਲ ਨਹੀਂ ਕਰ ਸਕਦਾ। ਐਮਰਜੈਂਸੀ ਲਈ ਹਮੇਸ਼ਾ ਇੱਕ ਆਮ ਫ਼ੋਨ ਕੋਲ ਰੱਖੋ।"""
 
-RO_DESCRIPTION = """Sună acasă de oriunde din lume: la telefonul fix al familiei, la banca ta, la o instituție publică sau la un număr gratuit 1-800 din SUA, de pe iPhone, prin Wi-Fi sau date mobile.
+RO_DESCRIPTION = """Sună acasă de oriunde din lume: la telefonul fix al familiei, la banca ta, la o instituție publică sau la un număr gratuit 1-800 din SUA, de pe iPhone sau iPad, prin Wi-Fi sau date mobile.
 
 InternationalCall face apeluri telefonice reale către mobile și telefoane fixe din peste 200 de țări. Persoana sau instituția pe care o suni răspunde la telefonul obișnuit și nu are nevoie de nicio aplicație.
 
@@ -616,7 +616,7 @@ Fără contract, fără cartelă SIM și fără număr propriu. Creditul și ape
 
 InternationalCall nu poate apela numerele de urgență (112, 911). Păstrează mereu un telefon obișnuit pentru urgențe."""
 
-RU_DESCRIPTION = """Звоните домой из любой точки мира: на домашний телефон семьи, в свой банк, в госучреждение или на бесплатный американский номер 1-800, со своего iPhone через Wi-Fi или мобильный интернет.
+RU_DESCRIPTION = """Звоните домой из любой точки мира: на домашний телефон семьи, в свой банк, в госучреждение или на бесплатный американский номер 1-800, со своего iPhone или iPad через Wi-Fi или мобильный интернет.
 
 InternationalCall совершает настоящие телефонные звонки на мобильные и стационарные номера в более чем 200 странах. Человек или учреждение, которому вы звоните, отвечает на свой обычный телефон, и никакое приложение ему не нужно.
 
@@ -633,7 +633,7 @@ InternationalCall совершает настоящие телефонные з�
 
 InternationalCall не может звонить на номера экстренных служб (112, 911). Для экстренных случаев всегда держите под рукой обычный телефон."""
 
-SK_DESCRIPTION = """Volajte domov odkiaľkoľvek na svete: na pevnú linku rodiny, do svojej banky, na úrad alebo na americké bezplatné číslo 1-800, zo svojho iPhonu cez Wi-Fi alebo mobilné dáta.
+SK_DESCRIPTION = """Volajte domov odkiaľkoľvek na svete: na pevnú linku rodiny, do svojej banky, na úrad alebo na americké bezplatné číslo 1-800, zo svojho iPhonu alebo iPadu cez Wi-Fi alebo mobilné dáta.
 
 InternationalCall uskutočňuje skutočné telefonické hovory na mobily a pevné linky vo viac ako 200 krajinách. Človek alebo úrad, ktorému voláte, to zdvihne na svojom bežnom telefóne a nepotrebuje žiadnu aplikáciu.
 
@@ -650,7 +650,7 @@ Bez zmluvy, bez SIM karty a bez vlastného čísla. Váš kredit a hovory sú ul
 
 InternationalCall nedokáže volať na tiesňové čísla (112, 155, 911). Na tiesňové volania majte vždy poruke bežný telefón."""
 
-SL_SI_DESCRIPTION = """Pokličite domov od koder koli na svetu: na stacionarni telefon družine, v svojo banko, na urad ali na ameriško brezplačno številko 1-800, s svojega iPhona prek Wi-Fi omrežja ali mobilnih podatkov.
+SL_SI_DESCRIPTION = """Pokličite domov od koder koli na svetu: na stacionarni telefon družine, v svojo banko, na urad ali na ameriško brezplačno številko 1-800, s svojega iPhona ali iPada prek Wi-Fi omrežja ali mobilnih podatkov.
 
 InternationalCall opravlja prave telefonske klice na mobilne in stacionarne številke v več kot 200 državah. Oseba ali urad, ki ga kličete, se oglasi na svojem običajnem telefonu in ne potrebuje nobene aplikacije.
 
@@ -667,7 +667,7 @@ Brez pogodbe, brez kartice SIM in brez lastne številke. Vaše dobroimetje in kl
 
 InternationalCall ne more klicati številk za klic v sili (112, 113, 911). Za nujne primere imejte vedno pri roki običajen telefon."""
 
-SV_DESCRIPTION = """Ring hem från hela världen: till familjens fasta telefon, din bank, en myndighet eller ett avgiftsfritt 1-800-nummer i USA, från din iPhone via wifi eller mobildata.
+SV_DESCRIPTION = """Ring hem från hela världen: till familjens fasta telefon, din bank, en myndighet eller ett avgiftsfritt 1-800-nummer i USA, från din iPhone eller iPad via wifi eller mobildata.
 
 InternationalCall kopplar riktiga telefonsamtal till mobiler och fasta telefoner i över 200 länder. Personen eller kontoret du ringer svarar i sin vanliga telefon och behöver ingen app.
 
@@ -684,7 +684,7 @@ Inget avtal, inget SIM-kort och inget eget telefonnummer. Din kredit och dina sa
 
 InternationalCall kan inte ringa nödnummer (112, 911). Ha alltid en vanlig telefon för nödsituationer."""
 
-TA_IN_DESCRIPTION = """உலகின் எந்த இடத்திலிருந்தும் ஊருக்கு அழையுங்கள்: குடும்பத்தின் லேண்ட்லைன், உங்கள் வங்கி, ஓர் அரசு அலுவலகம் அல்லது அமெரிக்காவின் டோல்-ஃப்ரீ 1-800 எண், உங்கள் iPhone இலிருந்து Wi-Fi அல்லது மொபைல் டேட்டா மூலம்.
+TA_IN_DESCRIPTION = """உலகின் எந்த இடத்திலிருந்தும் ஊருக்கு அழையுங்கள்: குடும்பத்தின் லேண்ட்லைன், உங்கள் வங்கி, ஓர் அரசு அலுவலகம் அல்லது அமெரிக்காவின் டோல்-ஃப்ரீ 1-800 எண், உங்கள் iPhone/iPad இலிருந்து Wi-Fi அல்லது மொபைல் டேட்டா மூலம்.
 
 InternationalCall 200க்கும் மேற்பட்ட நாடுகளில் உள்ள மொபைல், லேண்ட்லைன் எண்களுக்கு உண்மையான போன் அழைப்புகளைச் செய்கிறது. நீங்கள் அழைக்கும் நபரோ அலுவலகமோ தங்கள் வழக்கமான போனிலேயே எடுப்பார்கள்; அவர்களுக்கு எந்த ஆப்பும் தேவையில்லை.
 
@@ -701,7 +701,7 @@ InternationalCall 200க்கும் மேற்பட்ட நாடுக
 
 InternationalCall அவசர எண்களை (112, 911) அழைக்க முடியாது. அவசரத் தேவைகளுக்கு எப்போதும் ஒரு சாதாரண போனை வைத்திருங்கள்."""
 
-TE_IN_DESCRIPTION = """ప్రపంచంలో ఎక్కడి నుంచైనా ఇంటికి కాల్ చేయండి: కుటుంబం ల్యాండ్‌లైన్, మీ బ్యాంక్, ఏదైనా ప్రభుత్వ ఆఫీసు లేదా అమెరికా టోల్-ఫ్రీ 1-800 నంబర్, మీ iPhone నుంచి Wi-Fi లేదా మొబైల్ డేటాతో.
+TE_IN_DESCRIPTION = """ప్రపంచంలో ఎక్కడి నుంచైనా ఇంటికి కాల్ చేయండి: కుటుంబం ల్యాండ్‌లైన్, మీ బ్యాంక్, ఏదైనా ప్రభుత్వ ఆఫీసు లేదా అమెరికా టోల్-ఫ్రీ 1-800 నంబర్, మీ iPhone/iPad నుంచి Wi-Fi లేదా మొబైల్ డేటాతో.
 
 InternationalCall 200కి పైగా దేశాల్లోని మొబైల్, ల్యాండ్‌లైన్ నంబర్లకు నిజమైన ఫోన్ కాల్స్ చేస్తుంది. మీరు కాల్ చేసే వ్యక్తి లేదా ఆఫీసు తమ మామూలు ఫోన్‌లోనే ఎత్తుతారు; వారికి ఏ యాప్ అవసరం లేదు.
 
@@ -718,7 +718,7 @@ InternationalCall 200కి పైగా దేశాల్లోని మొ�
 
 InternationalCall అత్యవసర నంబర్లకు (112, 911) కాల్ చేయలేదు. అత్యవసర పరిస్థితుల కోసం ఎప్పుడూ ఒక మామూలు ఫోన్ దగ్గర ఉంచుకోండి."""
 
-TH_DESCRIPTION = """โทรกลับบ้านได้จากทุกที่ในโลก ทั้งเบอร์บ้านของครอบครัว ธนาคาร หน่วยงานราชการ หรือเบอร์โทรฟรี 1-800 ของสหรัฐฯ จาก iPhone ของคุณผ่าน Wi-Fi หรือเน็ตมือถือ
+TH_DESCRIPTION = """โทรกลับบ้านได้จากทุกที่ในโลก ทั้งเบอร์บ้านของครอบครัว ธนาคาร หน่วยงานราชการ หรือเบอร์โทรฟรี 1-800 ของสหรัฐฯ จาก iPhone หรือ iPad ของคุณผ่าน Wi-Fi หรือเน็ตมือถือ
 
 InternationalCall โทรออกเป็นสายโทรศัพท์จริงไปยังมือถือและเบอร์บ้านในกว่า 200 ประเทศ คนหรือหน่วยงานที่คุณโทรหารับสายจากโทรศัพท์ปกติได้เลย ไม่ต้องใช้แอปใด ๆ
 
@@ -735,7 +735,7 @@ InternationalCall โทรออกเป็นสายโทรศัพท�
 
 InternationalCall โทรหาเบอร์ฉุกเฉินไม่ได้ (191, 1669, 112, 911) โปรดมีโทรศัพท์ปกติไว้สำหรับเหตุฉุกเฉินเสมอ"""
 
-TR_DESCRIPTION = """Dünyanın her yerinden evi arayın: ailenizin sabit hattını, bankanızı, bir devlet dairesini ya da ABD'deki ücretsiz 1-800 numaralarını, iPhone'unuzdan Wi-Fi veya mobil veriyle.
+TR_DESCRIPTION = """Dünyanın her yerinden evi arayın: ailenizin sabit hattını, bankanızı, bir devlet dairesini ya da ABD'deki ücretsiz 1-800 numaralarını, iPhone veya iPad'inizden Wi-Fi veya mobil veriyle.
 
 InternationalCall, 200'den fazla ülkede cep telefonlarına ve sabit hatlara gerçek telefon aramaları yapar. Aradığınız kişi ya da kurum kendi normal telefonundan açar, hiçbir uygulamaya ihtiyacı yoktur.
 
@@ -752,7 +752,7 @@ Sözleşme, SIM kart ya da size ait bir numara gerekmez. Krediniz ve aramaların
 
 InternationalCall acil durum numaralarını (112, 911) arayamaz. Acil durumlar için her zaman normal bir telefon bulundurun."""
 
-UK_DESCRIPTION = """Дзвоніть додому з будь-якої точки світу: на стаціонарний телефон родини, у свій банк, до державної установи або на безкоштовний американський номер 1-800, зі свого iPhone через Wi-Fi або мобільний інтернет.
+UK_DESCRIPTION = """Дзвоніть додому з будь-якої точки світу: на стаціонарний телефон родини, у свій банк, до державної установи або на безкоштовний американський номер 1-800, зі свого iPhone або iPad через Wi-Fi або мобільний інтернет.
 
 InternationalCall здійснює справжні телефонні дзвінки на мобільні та стаціонарні номери в понад 200 країнах. Людина чи установа, якій ви телефонуєте, відповідає на свій звичайний телефон, і їй не потрібен жоден застосунок.
 
@@ -769,7 +769,7 @@ InternationalCall здійснює справжні телефонні дзві�
 
 InternationalCall не може дзвонити на номери екстрених служб (112, 911). Для екстрених випадків завжди тримайте під рукою звичайний телефон."""
 
-UR_PK_DESCRIPTION = """دنیا میں کہیں سے بھی گھر کال کریں: گھر والوں کا لینڈ لائن، آپ کا بینک، کوئی سرکاری دفتر یا امریکہ کا ٹول فری 1-800 نمبر، اپنے iPhone سے Wi-Fi یا موبائل ڈیٹا پر۔
+UR_PK_DESCRIPTION = """دنیا میں کہیں سے بھی گھر کال کریں: گھر والوں کا لینڈ لائن، آپ کا بینک، کوئی سرکاری دفتر یا امریکہ کا ٹول فری 1-800 نمبر، اپنے iPhone/iPad سے Wi-Fi یا موبائل ڈیٹا پر۔
 
 InternationalCall 200 سے زیادہ ممالک کے موبائل اور لینڈ لائن نمبروں پر اصلی فون کال کرتا ہے۔ جس شخص یا دفتر کو آپ کال کرتے ہیں وہ اپنے عام فون پر ہی جواب دیتا ہے، اسے کسی ایپ کی ضرورت نہیں۔
 
@@ -786,7 +786,7 @@ InternationalCall 200 سے زیادہ ممالک کے موبائل اور لین
 
 InternationalCall ایمرجنسی نمبروں (15، 1122، 112، 911) پر کال نہیں کر سکتا۔ ایمرجنسی کے لیے ہمیشہ ایک عام فون پاس رکھیں۔"""
 
-VI_DESCRIPTION = """Gọi về nhà từ bất cứ đâu trên thế giới: số cố định của gia đình, ngân hàng, cơ quan nhà nước hay số miễn phí 1-800 của Mỹ, từ iPhone của bạn qua Wi-Fi hoặc dữ liệu di động.
+VI_DESCRIPTION = """Gọi về nhà từ bất cứ đâu trên thế giới: số cố định của gia đình, ngân hàng, cơ quan nhà nước hay số miễn phí 1-800 của Mỹ, từ iPhone hoặc iPad của bạn qua Wi-Fi hoặc dữ liệu di động.
 
 InternationalCall thực hiện cuộc gọi điện thoại thật đến số di động và cố định ở hơn 200 quốc gia. Người hoặc cơ quan bạn gọi nghe máy bằng điện thoại thường của họ và không cần ứng dụng nào.
 

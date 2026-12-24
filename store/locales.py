@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from listing import SITE, asc  # noqa: E402
 from search_words import WORDS, with_translation  # noqa: E402
 
-ES_DESCRIPTION = """Llama a casa desde cualquier país salvo Estados Unidos: al fijo de tu familia, a tu banco, a una oficina de gobierno o a un número gratuito 800 de Estados Unidos, desde tu iPhone por wifi o datos móviles.
+ES_DESCRIPTION = """Llama a casa desde cualquier país salvo Estados Unidos: al fijo de tu familia, a tu banco, a una oficina de gobierno o a un número gratuito 800 de Estados Unidos, desde tu iPhone o iPad por wifi o datos móviles.
 
 InternationalCall hace llamadas reales a celulares y teléfonos fijos de más de 200 países. La persona u oficina a la que llamas contesta en su teléfono de siempre y no necesita ninguna app.
 
@@ -31,7 +31,7 @@ Sin contrato, sin SIM y sin número propio. Tu saldo y tus llamadas quedan en tu
 
 InternationalCall no puede llamar a números de emergencia (911, 112). Ten siempre a mano un teléfono normal para emergencias."""
 
-PT_DESCRIPTION = """Ligue para casa de qualquer lugar do mundo: para o fixo da sua família, para o seu banco, para um órgão do governo ou para um número gratuito 800 dos Estados Unidos, do seu iPhone pelo wi-fi ou dados móveis.
+PT_DESCRIPTION = """Ligue para casa de qualquer lugar do mundo: para o fixo da sua família, para o seu banco, para um órgão do governo ou para um número gratuito 800 dos Estados Unidos, do seu iPhone ou iPad pelo wi-fi ou dados móveis.
 
 O InternationalCall faz ligações reais para celulares e telefones fixos em mais de 200 países. A pessoa ou o órgão para quem você liga atende no telefone de sempre e não precisa de nenhum app.
 
@@ -48,7 +48,7 @@ Sem contrato, sem chip e sem número próprio. Seu crédito e suas ligações fi
 
 O InternationalCall não liga para números de emergência (190, 192, 911, 112). Tenha sempre um telefone comum para emergências."""
 
-FR_DESCRIPTION = """Appelez chez vous depuis n'importe où dans le monde : le fixe de votre famille, votre banque, une administration ou un numéro gratuit 800 des États-Unis, depuis votre iPhone en wi-fi ou en données mobiles.
+FR_DESCRIPTION = """Appelez chez vous depuis n'importe où dans le monde : le fixe de votre famille, votre banque, une administration ou un numéro gratuit 800 des États-Unis, depuis votre iPhone ou iPad en wi-fi ou en données mobiles.
 
 InternationalCall passe de vrais appels vers les mobiles et les fixes de plus de 200 pays. La personne ou le service que vous appelez répond sur son téléphone habituel, sans aucune application.
 

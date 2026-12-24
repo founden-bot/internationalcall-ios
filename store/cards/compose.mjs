@@ -114,6 +114,12 @@ ${PAD ? `
 .tabs span{padding:6px 14px;border-radius:99px}.tabs .on{background:#E3ECFD;color:#2563EB;font-weight:700}` : ""}
 `;
 
+// The app's three tabs, from its own Localizable.strings: an iPad shows them on top (as our simulator pictures of 24 Dec 2026).
+const TABS = Object.fromEntries(Object.entries({ en: "en", es: "es", pt: "pt", tl: "fil", de: "de", fr: "fr", it: "it", ja: "ja", ko: "ko", nl: "nl", pl: "pl" }).map(([ui, dir]) => {
+  const words = Object.fromEntries([...readFileSync(join(here, `../../InternationalCall/${dir}.lproj/Localizable.strings`), "utf8").matchAll(/"([^"]+)"\s*=\s*"([^"]+)";/g)].map((m) => [m[1], m[2]]));
+  return [ui, ["Call", "Prices", "Account"].map((k) => words[k] ?? k)];
+}));
+
 const country = (iso, l) => new Intl.DisplayNames([l], { type: "region" }).of(iso);
 const money = (n) => `$${n.toFixed(2)}`; // as lib/calling/pricing.ts writes every amount, in any language
 const call = (w, to, l) => `<div class="who"><img src="${flag(to)}">${country(to, l)}</div><div class="no">${NUM[to]}</div>`;
@@ -150,11 +156,11 @@ await Promise.all([0, 1, 2, 3].map(async () => {
   const p = await page();
   for (let job; (job = jobs.shift()); ) {
     const { k, c, s, i } = job;
-    const [h, sub] = c.f[i];
+    const [h, sub] = (PAD && i === 3 && c.pad4) || c.f[i];
     const rtl = /^(ar|he)/.test(k), cls = /^(ja|ko|zh)/.test(k) ? "nospace" : /^(th|hi)/.test(k) ? "tall" : "";
     await p.setContent(`<!doctype html><html lang="${k}"><head><meta charset="utf-8"><style>${css}</style></head><body><div class="shot ${cls}"><div class="cap" dir="${rtl ? "rtl" : "ltr"}"><h1>${words(i === 3 ? h.replace(/([?؟;]) /, "$1|") : h)}</h1><p>${words(sub)}</p>${i === 0 ? FLAGS : ""}</div>
       <div class="phone"><div class="scr"><div class="ui"><div class="bar"><span>9:41</span><span><svg width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#020817"/><rect x="2" y="2" width="17" height="8" rx="1.6" fill="#020817"/><rect x="21.5" y="4" width="1.6" height="4" rx=".8" fill="#020817"/></svg></span></div>
-      <div class="top"><img src="${mark}">InternationalCall.co${ic("menu", 21)}</div>${s}</div><div class="isl"></div></div></div></div></body></html>`, { waitUntil: "load" });
+      ${PAD ? `<div class="tabs"><div>${TABS[c.ui ?? "en"].map((t, n) => `<span class="${n ? "" : "on"}">${t}</span>`).join("")}</div></div>` : ""}<div class="top"><img src="${mark}">InternationalCall.co${ic("menu", 21)}</div>${s}</div><div class="isl"></div></div></div></div></body></html>`, { waitUntil: "load" });
     await p.evaluate(() => document.fonts.ready);
     // The biggest letters that keep the claim within three lines, every word whole.
     const size = await p.evaluate(() => {

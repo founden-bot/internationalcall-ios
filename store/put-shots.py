@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Puts the composed screenshots of compose-translate.sh on a version of the iPhone app.
 
-  put-shots.py <version-id> <folder>
+  put-shots.py <version-id> <folder> [ipad]
+
+With "ipad" the pictures go in the 13-inch iPad's set (2064x2752), which every iPad shows, and the iPhone's stay as they are.
 
 A language whose folder holds one shot (it already has a set of its own) gets it as its second screenshot, the others
 kept and in their order. A language whose folder holds a whole set gets that set in place of what it had. Languages
@@ -12,7 +14,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from listing import asc  # noqa: E402
-from submit import DISPLAY, upload_screenshots  # noqa: E402
+from submit import DISPLAY as IPHONE, upload_screenshots  # noqa: E402
+
+DISPLAY = "APP_IPAD_PRO_3GEN_129" if "ipad" in sys.argv[3:] else IPHONE
 
 # A folder is named after the App Store language it is for; these also serve the languages that read the same.
 LOCALES = {"en": ["en-US"], "de": ["de-DE"], "fr": ["fr-FR", "fr-CA"], "nl": ["nl-NL"],
@@ -54,7 +58,7 @@ def put(version_id: str, folder: str, locale: str) -> str:
     shots = sorted(f for f in os.listdir(folder) if f.endswith(".png"))
     if len(shots) == 1:
         return add_second(version_id, os.path.join(folder, shots[0]), locale)
-    upload_screenshots(version_id, folder, locale)
+    upload_screenshots(version_id, folder, locale, DISPLAY)
     return f"{locale} {shots}"
 
 

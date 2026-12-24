@@ -19,7 +19,7 @@ SITE = "https://internationalcall.co"
 
 SUBTITLE, KEYWORDS = WORDS["en-US"]["subtitle"], WORDS["en-US"]["keywords"]  # their one source is search_words.py
 PROMO = "Ring up to 5 family phones in different countries on one call this New Year, landlines included. See each rate first. Calls can’t be made from inside the US."
-DESCRIPTION = """Call home from your iPhone over Wi-Fi or mobile data, including a travel eSIM. Choose a number from Contacts or enter it yourself. Your family can pick up on a regular landline or mobile without installing an app.
+DESCRIPTION = """Call home from your iPhone or iPad over Wi-Fi or mobile data, including a travel eSIM. Choose a number from Contacts or enter it yourself. Your family can pick up on a regular landline or mobile without installing an app.
 
 Calls can’t be made from inside the United States. Calling US numbers from any other country works.
 
@@ -32,7 +32,7 @@ InternationalCall connects calls to phones in more than 200 countries. You see t
 
 Choose a prepaid pack in the app. You see the calling credit in US dollars and the price the App Store will charge before you buy. Credit never expires. There is no monthly subscription or connection fee.
 
-No SIM card or phone number of your own is required. Your balance and call history are linked to your InternationalCall.co account.
+You need no SIM card or phone number of your own, so an iPad works too. Your balance and call history are linked to your InternationalCall.co account.
 
 InternationalCall cannot call emergency numbers (911, 112, 999). Always keep a regular phone for emergencies."""
 
@@ -44,7 +44,7 @@ US_FIRST = """PLEASE READ FIRST. Since 24 December 2026 calls cannot be made fro
 
 """
 
-REVIEW_NOTES = US_FIRST + """1. What the app does: InternationalCall places phone calls from the iPhone to ordinary phones and landlines in more than 200 countries. The audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker, the share sheet, and our emailed sign-in links opening in the app.
+REVIEW_NOTES = US_FIRST + """1. What the app does: InternationalCall places phone calls from the iPhone and, since 1.0.6, the iPad (the same app at the iPad's own size) to ordinary phones and landlines in more than 200 countries. The audio goes over the internet (WebRTC) to our telephony provider, which connects it to the phone network. Each tab (Call, Prices, Account) shows a page of our own website, internationalcall.co, in a web view; the native parts are in-app purchase of calling credit (StoreKit 2), Apple's contact picker, the share sheet, and our emailed sign-in links opening in the app.
 
 2. Signing in: Account tab > Sign in with the demo account above. A new account can also be made in the app with any email address; no email confirmation is needed.
 
