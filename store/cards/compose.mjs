@@ -1,6 +1,7 @@
 // The store pictures: one readable claim each, over the app's own screen drawn at the size a shop window needs.
 //
 //   node compose.mjs iphone <out-folder> [locale ...]   1290x2796 PNG, one folder per App Store language
+//   node compose.mjs ipad   <out-folder> [locale ...]   2064x2752 PNG, the 13-inch iPad's size
 //   node compose.mjs play   <out-folder> [locale ...]   1080x1920 PNG
 //
 // Words of the pictures: captions.json. Words inside the app: app-words.json, copied from the app's own copy files, so a
@@ -20,8 +21,8 @@ const APP = JSON.parse(readFileSync(join(here, "app-words.json"), "utf8"));
 const font = (f) => `url(data:font/ttf;base64,${readFileSync(join(og, "fonts", f)).toString("base64")})`;
 const flag = (iso) => `data:image/svg+xml;base64,${readFileSync(join(og, "flags", `${iso}.svg`)).toString("base64")}`;
 const mark = `data:image/svg+xml;base64,${readFileSync(join(here, "../../../apps/app/public/brand/icon.svg")).toString("base64")}`;
-const PLAY = store === "play";
-const W = 1290, H = PLAY ? 2293.34 : 2796;
+const PLAY = store === "play", PAD = store === "ipad";
+const W = PAD ? 2064 : 1290, H = PAD ? 2752 : PLAY ? 2293.34 : 2796;
 
 const NUM = { US: "+1 212 555 0142", GB: "+44 20 7946 0142", FR: "+33 1 99 00 14 20" };
 const RATE = { US: 0.0295, GB: 0.0324, FR: 0.0372 };
@@ -97,6 +98,20 @@ h1{font-weight:700;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
 .pr.big{flex-direction:column;gap:2px;margin-top:14px;font-size:17px}.pr.big b{font-size:48px;line-height:1.15;color:#2563EB}.pr.big span{display:flex;gap:7px;align-items:center}
 .keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
 .keys div{height:54px;border:1px solid #E2E8F0;background:#F5F7FA;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:700}
+${PAD ? `
+/* An iPad held upright, at an 11-inch iPad's proportions: the tabs on top, the call in the middle of the screen. */
+.cap{left:110px;right:110px;top:110px;height:640px}
+.phone{top:830px;width:1720px;height:2500px;border-radius:112px;padding:44px}
+.scr{width:1632px;height:2412px;border-radius:70px}
+.ui{zoom:${1632 / 600};width:600px}
+.isl{display:none}
+.bar{height:25px;padding:0 18px;font-size:9.5px}.bar svg{width:19px;height:auto}
+.top{height:44px;font-size:14px}.top img{width:25px}
+.card{width:352px;margin:18px auto 0}
+.flags{gap:34px}.flags span{width:132px;height:132px}
+.tabs{display:flex;justify-content:center;height:36px;align-items:center}
+.tabs div{display:flex;gap:4px;background:#fff;border-radius:99px;padding:3px;font-size:11.5px;box-shadow:0 1px 6px rgba(15,23,42,.12)}
+.tabs span{padding:6px 14px;border-radius:99px}.tabs .on{background:#E3ECFD;color:#2563EB;font-weight:700}` : ""}
 `;
 
 const country = (iso, l) => new Intl.DisplayNames([l], { type: "region" }).of(iso);

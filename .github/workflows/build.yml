@@ -9,8 +9,9 @@ permissions:
   contents: write
 jobs:
   build:
-    # macos-15 also carries Xcode 26 and starts sooner: on 23 Dec 2026 two macos-26 jobs waited 19 minutes and were cancelled.
-    runs-on: macos-15
+    # Which of the two starts sooner changes by the day (both carry Xcode 26): on 23 Dec 2026 two macos-26 jobs waited 19
+    # minutes, on 24 Dec a macos-15 one did while macos-26 started within seconds. Switch when one stays queued.
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - name: Newest Xcode
