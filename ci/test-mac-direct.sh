@@ -6,7 +6,8 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p out/mac
 ID=co.internationalcall.mac
-brew install --quiet blackhole-2ch >/dev/null 2>&1 && sudo killall coreaudiod || true
+perl -e 'alarm shift; exec @ARGV' 90 brew install --quiet blackhole-2ch >/dev/null 2>&1 && sudo killall coreaudiod || true
+quit() { perl -e 'alarm shift; exec @ARGV' 10 osascript -e "quit app id \"$ID\"" || pkill -x InternationalCall || true; }
 allow_microphone() {
   for DB in "$HOME/Library/Application Support/com.apple.TCC/TCC.db" "/Library/Application Support/com.apple.TCC/TCC.db"; do
     sudo sqlite3 "$DB" "insert or replace into access (service,client,client_type,auth_value,auth_reason,auth_version) values ('kTCCServiceMicrophone','$ID',0,2,2,1);" || true
@@ -24,6 +25,8 @@ DMG=$(ls ci/direct/*.dmg | tail -1)
   spctl -a -vv /Applications/InternationalCall.app
   xcrun stapler validate /Applications/InternationalCall.app
 } 2>&1 | tee out/mac/direct-image.txt
+# A person clicks Open in macOS's question about a downloaded app; here nobody does, so the mark that asks it goes.
+xattr -dr com.apple.quarantine /Applications/InternationalCall.app
 allow_microphone
 open -n /Applications/InternationalCall.app
 sleep 20
@@ -31,7 +34,7 @@ screencapture -x out/mac/direct-open.png || true
 open -b $ID "tel:+1-303-499-7111"
 sleep 10
 screencapture -x out/mac/direct-phone-link.png || true
-osascript -e "quit app id \"$ID\"" || true
+quit
 sleep 2
 
 xcodegen generate --spec project.yml
@@ -45,7 +48,7 @@ open -n "$APP" --args -tab call -path "/" -selftest
 sleep 26
 screencapture -x out/mac/direct-selftest.png || true
 cat "$HOME/Library/Containers/$ID/Data/tmp/selftest.txt" | tee out/mac/direct-selftest.txt
-osascript -e "quit app id \"$ID\"" || true
+quit
 sleep 2
 
 # The pictures for the download sites (store/compose-mac.mjs puts them under their captions).
@@ -53,7 +56,7 @@ while IFS='|' read -r name tab path; do
   [ -z "$name" ] && continue
   open -n "$APP" --args -tab "$tab" -path "$path" -shot "$name"
   sleep 20
-  osascript -e "quit app id \"$ID\"" || true
+  quit
   sleep 2
 done < ci/shots-mac-direct.txt
 cp "$HOME/Library/Containers/$ID/Data/tmp"/*.png "$HOME/Library/Containers/$ID/Data/tmp"/*.txt out/mac/ 2>/dev/null || true
