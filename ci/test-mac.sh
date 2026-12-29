@@ -4,6 +4,8 @@
 # work (Apple's local test store), and the App Store screenshots (ci/shots-mac.txt: name|tab|path). Nothing is dialled.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+# A commit whose message says "direct edition" tests the Mac download instead (test-mac-direct.sh).
+git log -1 --format=%s | grep -q "direct edition" && exec ci/test-mac-direct.sh
 mkdir -p out/mac
 xcodegen generate --spec project.yml
 brew install --quiet blackhole-2ch >/dev/null 2>&1 && sudo killall coreaudiod || true

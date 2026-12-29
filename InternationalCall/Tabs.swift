@@ -7,12 +7,22 @@ final class Tabs: ObservableObject {
 
     @Published var selected: Kind
     let call: WebHost
-    let prices = WebHost(start: Site.url("/pricing", query: [("app", "ios")]))
-    let account = WebHost(start: Site.url("/app", query: [("app", "ios")]))
+    let prices = WebHost(start: Site.url("/pricing", query: Tabs.appQuery))
+    let account = WebHost(start: Site.url("/app", query: Tabs.appQuery))
+
+    /// Says to our pages that a store app opened them. The Mac download (DIRECT, Mac/MacApp.swift) is not one: it takes
+    /// payment on our own checkout, as the website does.
+    #if DIRECT
+    static let appQuery: [(String, String)] = []
+    #else
+    static let appQuery = [("app", "ios")]
+    #endif
 
     /// Names the app as the visit's source (utm_source) on the site's own analytics, beside the Android app's: the iPad
     /// apart from the iPhone, since it is a store section of its own.
-    #if os(macOS)
+    #if DIRECT
+    private static let source = "mac-download"
+    #elseif os(macOS)
     private static let source = "mac-app"
     #else
     private static let source = UIDevice.current.userInterfaceIdiom == .pad ? "ipad-app" : "ios-app"
@@ -26,9 +36,9 @@ final class Tabs: ObservableObject {
             guard let i = args.firstIndex(of: flag), i + 1 < args.count else { return nil }
             return args[i + 1]
         }
-        var start = Site.url("/", query: [("app", "ios"), ("utm_source", Self.source)])
+        var start = Site.url("/", query: Self.appQuery + [("utm_source", Self.source)])
         if let path = value("-path"), var components = URLComponents(string: "https://\(Site.host)\(path)") {
-            components.queryItems = (components.queryItems ?? []) + [URLQueryItem(name: "app", value: "ios")]
+            components.queryItems = (components.queryItems ?? []) + Self.appQuery.map { URLQueryItem(name: $0.0, value: $0.1) }
             start = components.url ?? start
         }
         call = WebHost(start: start)
@@ -46,7 +56,7 @@ final class Tabs: ObservableObject {
     /// The Account tab's credit screen (/app?credit=add): a pack chosen on the App Store is bought there.
     func openCreditScreen() {
         selected = .account
-        account.load(Site.url("/app", query: [("app", "ios"), ("credit", "add")]))
+        account.load(Site.url("/app", query: Self.appQuery + [("credit", "add")]))
     }
 
     /// The Call tab's dialer with a number filled in, as it was written where it came from: the page reads it
@@ -58,7 +68,7 @@ final class Tabs: ObservableObject {
         // A call is live in the dialer: loading the number there would hang it up. The person sees their call instead.
         if LiveCall.shared.isLive { return }
         #endif
-        call.load(Site.url("/", query: [("app", "ios"), ("utm_source", Self.source), ("tel", number)]))
+        call.load(Site.url("/", query: Self.appQuery + [("utm_source", Self.source), ("tel", number)]))
     }
 
     func open(_ url: URL) {

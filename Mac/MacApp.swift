@@ -6,6 +6,8 @@ import SwiftUI
 /// the App Store (StoreBridge.swift, shared), phone links clicked in Mail, Contacts or a browser opening in our dialer
 /// (the tel: scheme in Info.plist), "Call with InternationalCall" on a number selected in any app (NSServices), the
 /// menus and their shortcuts, and a question before a live call is ended by quitting. README.md says how it is built.
+/// DIRECT is the edition people download outside the App Store: no App Store purchases and no page bridge in it, so our
+/// pages treat it as Safari on a Mac and credit is paid for on our own checkout.
 @main
 struct InternationalCallMacApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
@@ -20,14 +22,23 @@ struct InternationalCallMacApp: App {
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
                     if let url = activity.webpageURL { AppDelegate.openWhenFree(url) }
                 }
+                #if !DIRECT
                 .task { await StoreBridge.shared.watchTransactions() }
                 .task { await StoreBridge.shared.watchPurchaseIntents() }
                 .onReceive(NotificationCenter.default.publisher(for: StoreBridge.purchaseIntent)) { _ in tabs.openCreditScreen() }
+                #endif
         }
         .defaultSize(width: 860, height: 800)
         .windowToolbarStyle(.unified)
         .commands {
+            #if DIRECT
+            CommandGroup(replacing: .newItem) {
+                Button(String(localized: "Open Copied Sign-In Link")) { AppDelegate.openCopiedLink() }
+                    .keyboardShortcut("l", modifiers: [.command, .shift])
+            }
+            #else
             CommandGroup(replacing: .newItem) {}
+            #endif
             CommandGroup(before: .toolbar) {
                 ForEach(Array(Tabs.Kind.allCases.enumerated()), id: \.element) { index, kind in
                     Button(kind.title) { tabs.selected = kind }
@@ -48,7 +59,7 @@ struct InternationalCallMacApp: App {
                 Divider()
             }
             CommandGroup(replacing: .help) {
-                Button(String(localized: "InternationalCall Help")) { tabs.open(Site.url("/support", query: [("app", "ios")])) }
+                Button(String(localized: "InternationalCall Help")) { tabs.open(Site.url("/support", query: Tabs.appQuery)) }
             }
         }
     }
@@ -176,6 +187,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     /// A link into the app. Loading it would end a call on the page it opens over, so while one is live it waits for the person.
     static func openWhenFree(_ url: URL) { whenFree { Tabs.shared.open(url) } }
+
+    #if DIRECT
+    /// Our emailed sign-in links open in the person's browser: only the App Store edition may claim them (associated
+    /// domains). File > Open Copied Sign-In Link opens one here instead, so the app itself is signed in.
+    static func openCopiedLink() {
+        let copied = NSPasteboard.general.string(forType: .string)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if let url = URL(string: copied), Site.isOurs(url) { return openWhenFree(url) }
+        let alert = NSAlert()
+        alert.messageText = String(localized: "No InternationalCall.co link is copied")
+        alert.informativeText = String(localized: "In your email, copy the address of the sign-in button, then try again.")
+        alert.runModal()
+    }
+    #endif
 
     static func reloadWhenFree() { whenFree { Tabs.shared.host(Tabs.shared.selected).reload() } }
 

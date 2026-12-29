@@ -61,10 +61,12 @@ final class WebHost: NSObject, ObservableObject {
         if #available(macOS 14.0, *) { config.preferences.inactiveSchedulingPolicy = .none }
         // Safari's tokens keep our pages served as they are to Safari on a Mac; the last one names the app.
         config.applicationNameForUserAgent = "Version/18.0 Safari/605.1.15 InternationalCallMac/\(Bundle.main.appVersion)"
+        #if !DIRECT
         let content = WKUserContentController()
         content.addUserScript(WKUserScript(source: Bridge.pageScript, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         content.addScriptMessageHandler(Bridge(host: self), contentWorld: .page, name: "icapp")
         config.userContentController = content
+        #endif
 
         let web = WKWebView(frame: container.bounds, configuration: config)
         web.autoresizingMask = [.width, .height]
@@ -113,6 +115,10 @@ extension WebHost: @preconcurrency WKNavigationDelegate {
             return decisionHandler(.cancel)
         }
         if let frame = navigationAction.targetFrame, !frame.isMainFrame { return decisionHandler(.allow) }
+        #if DIRECT
+        // Stripe's own payment page, which comes back to ours: in this window, where the person is signed in.
+        if scheme == "https", let host = url.host?.lowercased(), host == "stripe.com" || host.hasSuffix(".stripe.com") { return decisionHandler(.allow) }
+        #endif
         NSWorkspace.shared.open(url)
         decisionHandler(.cancel)
     }
