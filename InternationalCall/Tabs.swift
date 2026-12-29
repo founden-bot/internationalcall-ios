@@ -21,7 +21,8 @@ final class Tabs: ObservableObject {
     /// Names the app as the visit's source (utm_source) on the site's own analytics, beside the Android app's: the iPad
     /// apart from the iPhone, since it is a store section of its own.
     #if DIRECT
-    private static let source = "mac-download"
+    /// The site its disk image came from (ICSource, written into each site's copy by ship-mac-direct.sh).
+    private static let source = Bundle.main.infoDictionary?["ICSource"] as? String ?? "mac-download"
     #elseif os(macOS)
     private static let source = "mac-app"
     #else

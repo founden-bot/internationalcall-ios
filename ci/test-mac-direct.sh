@@ -46,3 +46,15 @@ sleep 26
 screencapture -x out/mac/direct-selftest.png || true
 cat "$HOME/Library/Containers/$ID/Data/tmp/selftest.txt" | tee out/mac/direct-selftest.txt
 osascript -e "quit app id \"$ID\"" || true
+sleep 2
+
+# The pictures for the download sites (store/compose-mac.mjs puts them under their captions).
+while IFS='|' read -r name tab path; do
+  [ -z "$name" ] && continue
+  open -n "$APP" --args -tab "$tab" -path "$path" -shot "$name"
+  sleep 20
+  osascript -e "quit app id \"$ID\"" || true
+  sleep 2
+done < ci/shots-mac-direct.txt
+cp "$HOME/Library/Containers/$ID/Data/tmp"/*.png "$HOME/Library/Containers/$ID/Data/tmp"/*.txt out/mac/ 2>/dev/null || true
+ls -la out/mac
