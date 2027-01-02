@@ -48,3 +48,18 @@ government offices and landlines, paid with calling credit.
   `.attachments/private/ios/mac`; Founden signs the installer it leaves in `.attachments/app-store/` and uploads it);
   `store/mac_listing.py` writes the Mac page in every App Store language,
   `store/compose-mac.mjs` makes its screenshots, and `store/mac_submit.py` sends them and the version to App Review.
+
+## January 2027 Overseas Calling Toolkit & Direct App Links
+
+Calling an overseas bank, tax office (HMRC, IRS, EU tax agencies), embassy, or airline from abroad on hotel Wi-Fi or a data-only travel eSIM? Use our live web tools or native apps with the same prepaid balance (valid 12 months, no monthly subscription):
+
+- **iPhone & Mac App (Apple App Store):** https://apps.apple.com/app/id6841345946
+- **Android App (Google Play):** https://play.google.com/store/apps/details?id=co.internationalcall.app
+- **Web Browser Dialer (207 countries):** https://internationalcall.co
+- **Overseas Call Sheet Builder:** https://internationalcall.co/call-sheet
+- **Hold-Time & Callback-Window Calculator (`.ics` export):** https://internationalcall.co/tools/call-calculator
+- **3,255-Line Direct-Dial Hotline Finder:** https://internationalcall.co/call/hotline-finder
+- **January 2027 Bank, Tax & Embassy Reopening Guide:** https://internationalcall.co/call/january-bank-embassy-tax-calls
+- **24-Country Domestic Toll-Free Reachability Study (86 live PSTN tests):** https://internationalcall.co/call/international-toll-free-from-abroad
+- **Open-Access 2027 Handbook (Zenodo DOI):** https://zenodo.org/records/25891617
+- **Live CC BY 4.0 Feeds & Public MCP Server:** https://internationalcall.co/feeds | `https://internationalcall.co/api/mcp`
